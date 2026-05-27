@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AD9AI — AI Solutions for E-Commerce</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #080808;
+    --white: #f0ede6;
+    --accent: #c8f03c;
+    --grey: #1a1a1a;
+    --mid: #333;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Mono', monospace;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    width: 40px; height: 40px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.3s ease;
+    transform: translate(-50%, -50%);
+    opacity: 0.5;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 48px;
+    mix-blend-mode: difference;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.5px;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--accent); }
+
+  nav a {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+  nav a:hover { opacity: 1; }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(200, 240, 60, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(200, 240, 60, 0.04) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(52px, 8vw, 120px);
+    line-height: 0.92;
+    letter-spacing: -3px;
+    max-width: 900px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    margin-top: 40px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 400px;
+    opacity: 0.6;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--black);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 18px 40px;
+    text-decoration: none;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .hero-cta:hover { transform: translateY(-2px); background: #d4f54a; }
+
+  /* Ticker */
+  .ticker {
+    background: var(--accent);
+    color: var(--black);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 20s linear infinite;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .ticker-inner span { margin: 0 48px; }
+  .ticker-inner span::before { content: '✦'; margin-right: 48px; }
+
+  /* Services */
+  .services {
+    padding: 120px 48px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 64px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .service-card {
+    background: var(--grey);
+    padding: 48px 40px;
+    border-top: 1px solid #222;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { background: #111; }
+
+  .service-num {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 32px;
+    opacity: 0.7;
+  }
+
+  .service-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .service-card p {
+    font-size: 13px;
+    line-height: 1.8;
+    opacity: 0.5;
+  }
+
+  /* About */
+  .about {
+    padding: 120px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    border-top: 1px solid #1a1a1a;
+  }
+
+  .about h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(36px, 4vw, 64px);
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+
+  .about h2 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .about-right p {
+    font-size: 15px;
+    line-height: 1.9;
+    opacity: 0.6;
+    margin-bottom: 24px;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 48px;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 42px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    letter-spacing: 1px;
+    opacity: 0.5;
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+
+  /* Pilot */
+  .pilot {
+    margin: 0 48px;
+    background: var(--accent);
+    color: var(--black);
+    padding: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .pilot h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(32px, 4vw, 56px);
+    line-height: 1;
+    letter-spacing: -2px;
+    max-width: 500px;
+  }
+
+  .pilot-right { flex-shrink: 0; text-align: right; }
+
+  .pilot-right p {
+    font-size: 13px;
+    opacity: 0.7;
+    margin-bottom: 32px;
+    max-width: 280px;
+    line-height: 1.7;
+  }
+
+  .pilot-btn {
+    display: inline-block;
+    background: var(--black);
+    color: var(--accent);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 18px 40px;
+    text-decoration: none;
+    transition: transform 0.2s;
+  }
+  .pilot-btn:hover { transform: translateY(-2px); }
+
+  /* Contact */
+  .contact {
+    padding: 120px 48px;
+    border-top: 1px solid #1a1a1a;
+  }
+
+  .contact h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(36px, 5vw, 72px);
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 64px;
+  }
+
+  .contact h2 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+
+  .contact-info p {
+    font-size: 14px;
+    line-height: 1.8;
+    opacity: 0.5;
+    margin-bottom: 40px;
+  }
+
+  .contact-detail {
+    margin-bottom: 24px;
+  }
+
+  .contact-detail-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+    opacity: 0.7;
+  }
+
+  .contact-detail-value {
+    font-size: 16px;
+    opacity: 0.9;
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+
+  .contact-form input,
+  .contact-form textarea {
+    background: var(--grey);
+    border: 1px solid #222;
+    color: var(--white);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    padding: 18px 24px;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus { border-color: var(--accent); }
+
+  .contact-form textarea { height: 140px; }
+
+  .contact-form button {
+    background: var(--accent);
+    color: var(--black);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 18px;
+    border: none;
+    cursor: none;
+    transition: background 0.2s, transform 0.2s;
+    align-self: flex-start;
+    padding: 18px 48px;
+  }
+  .contact-form button:hover { background: #d4f54a; transform: translateY(-2px); }
+
+  /* Footer */
+  footer {
+    padding: 40px 48px;
+    border-top: 1px solid #1a1a1a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p { font-size: 12px; opacity: 0.3; }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .hero { padding: 0 24px 60px; }
+    .hero-sub { flex-direction: column; align-items: flex-start; gap: 32px; }
+    .services { padding: 80px 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .about { padding: 80px 24px; grid-template-columns: 1fr; gap: 40px; }
+    .pilot { margin: 0 24px; padding: 48px; flex-direction: column; }
+    .contact { padding: 80px 24px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    footer { padding: 32px 24px; flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="#" class="logo">AD9<span>AI</span></a>
+  <a href="#contact">Get in touch</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-label">Warsaw-Based AI Startup</p>
+  <h1>AI that <em>works</em> for your store</h1>
+  <div class="hero-sub">
+    <p class="hero-desc">We help e-commerce businesses automate customer support, recover abandoned carts, and grow faster — with AI that delivers results in 14 days.</p>
+    <a href="#contact" class="hero-cta">Start Free Pilot</a>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>AI Chatbot</span>
+    <span>Cart Recovery</span>
+    <span>Email Automation</span>
+    <span>24/7 Support</span>
+    <span>Free 14-Day Pilot</span>
+    <span>AI Chatbot</span>
+    <span>Cart Recovery</span>
+    <span>Email Automation</span>
+    <span>24/7 Support</span>
+    <span>Free 14-Day Pilot</span>
+  </div>
+</div>
+
+<section class="services">
+  <p class="section-label">What We Do</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <p class="service-num">01</p>
+      <h3>AI Customer Support Chatbot</h3>
+      <p>Handles 80% of customer queries automatically, 24 hours a day. Your team focuses on what matters — the bot handles the rest.</p>
+    </div>
+    <div class="service-card">
+      <p class="service-num">02</p>
+      <h3>Abandoned Cart Recovery</h3>
+      <p>Automated follow-up sequences that bring customers back. Every abandoned cart is a revenue opportunity — we make sure you don't miss it.</p>
+    </div>
+    <div class="service-card">
+      <p class="service-num">03</p>
+      <h3>AI Marketing Automation</h3>
+      <p>Personalized offers at scale. The right message to the right customer at the right time — fully automated, fully yours.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="about-left">
+    <h2>Built by <em>builders,</em> for builders.</h2>
+    <div class="about-stats">
+      <div>
+        <div class="stat-num">14</div>
+        <div class="stat-label">Days to results</div>
+      </div>
+      <div>
+        <div class="stat-num">80%</div>
+        <div class="stat-label">Query automation</div>
+      </div>
+      <div>
+        <div class="stat-num">0</div>
+        <div class="stat-label">Upfront cost</div>
+      </div>
+      <div>
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Always on</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-right">
+    <p>AD9AI is a Warsaw-based AI development startup founded by Aatif Dhiba — a conversational AI developer with years of experience building intelligent systems for businesses.</p>
+    <p>We don't just build chatbots. We build AI systems that integrate into your business, learn your products, and deliver measurable results from day one.</p>
+    <p>Every client starts with a free 14-day pilot. No commitment. No credit card. You see results before spending a single dollar.</p>
+  </div>
+</section>
+
+<div class="pilot">
+  <h2>Free 14-Day Pilot. Zero Risk.</h2>
+  <div class="pilot-right">
+    <p>Fully set up, fully integrated, no commitment. If it doesn't work for your business, you owe us nothing.</p>
+    <a href="#contact" class="pilot-btn">Claim Your Pilot</a>
+  </div>
+</div>
+
+<section class="contact" id="contact">
+  <h2>Let's <em>talk.</em></h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p>Ready to see what AI can do for your store? Reach out and we'll set up your free pilot within 48 hours.</p>
+      <div class="contact-detail">
+        <div class="contact-detail-label">Email</div>
+        <div class="contact-detail-value">aatif.ad9ai@gmail.com</div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-label">Location</div>
+        <div class="contact-detail-value">Warsaw, Poland</div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-label">Response time</div>
+        <div class="contact-detail-value">Within 24 hours</div>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <input type="text" placeholder="Your name" required>
+      <input type="email" placeholder="Your email" required>
+      <input type="text" placeholder="Your company / website">
+      <textarea placeholder="Tell us about your business and what you need"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 AD9AI — Warsaw, Poland</p>
+  <p>AI Solutions for E-Commerce</p>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    setTimeout(() => {
+      ring.style.left = e.clientX + 'px';
+      ring.style.top = e.clientY + 'px';
+    }, 80);
+  });
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%, -50%) scale(2)';
+      ring.style.transform = 'translate(-50%, -50%) scale(1.5)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+      ring.style.transform = 'translate(-50%, -50%) scale(1)';
+    });
+  });
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = 'Message Sent ✓';
+    btn.style.background = '#080808';
+    btn.style.color = '#c8f03c';
+    setTimeout(() => {
+      btn.textContent = 'Send Message';
+      btn.style.background = '';
+      btn.style.color = '';
+      e.target.reset();
+    }, 3000);
+  }
+</script>
+
+</body>
+</html>
