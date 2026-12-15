@@ -19,7 +19,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080f'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='800' fill='%238b7bff' text-anchor='middle'%3E9%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","name":"AD9AI","url":"https://ad9ai.github.io/AD9AI/","email":"aatif.ad9ai@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Warsaw","addressCountry":"PL"},"sameAs":["https://www.youtube.com/@AICraftersAI"],"description":"AI chatbots and automation for e-commerce businesses, in English, Polish, French and Arabic."},
+{"@type":"Organization","name":"AD9AI","url":"https://ad9ai.github.io/AD9AI/","email":"aatif.ad9ai@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Warsaw","addressCountry":"PL"},"sameAs":["https://www.youtube.com/@AICraftersAI","https://www.instagram.com/aicraftersai/","https://www.tiktok.com/@aicraftersai"],"description":"AI chatbots and automation for e-commerce businesses, in English, Polish, French and Arabic."},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What does the free 7-day pilot include?","acceptedAnswer":{"@type":"Answer","text":"We build a demo chatbot trained on your products and policies, you test it, then it answers real customer questions for 7 days. At the end you get a summary of what it handled and you decide whether to continue. No obligation to continue."}},
 {"@type":"Question","name":"What happens when the chatbot does not know the answer?","acceptedAnswer":{"@type":"Answer","text":"It does not guess. It takes a message with the customer's question and contact details so a human can answer, and it can hand over to a person during your working hours."}},
@@ -128,6 +128,10 @@ textarea{min-height:86px;resize:vertical}
 .copyrow button{background:none;border:0;color:var(--accent2);font:inherit;font-weight:700;cursor:pointer;padding:6px 2px;text-decoration:underline}
 footer{padding:40px 0 10px;color:var(--muted);font-size:14.5px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);margin-top:48px}
 footer a{color:var(--muted);font-weight:600}
+.socials{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.socials span{color:var(--muted);font-size:14.5px;font-weight:700}
+.socials a{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--text);font-weight:700;text-decoration:none}
+.socials a:hover,.socials a:focus-visible{border-color:var(--accent2);outline:none}
 .sticky-cta{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;display:none}
 .sticky-cta .btn{width:100%;box-shadow:0 14px 38px rgba(0,0,0,.55),0 0 28px rgba(139,123,255,.45)}
 @media(max-width:760px){.sticky-cta{display:block}.wrap{padding-bottom:110px}}
@@ -164,6 +168,12 @@ footer a{color:var(--muted);font-weight:600}
         <li>Built for e-commerce stores and online shops</li>
         <li>No tech skills needed</li>
       </ul>
+      <nav class="socials" aria-label="AI Crafters social media">
+        <span>Follow AI Crafters:</span>
+        <a href="https://www.youtube.com/@AICraftersAI" target="_blank" rel="noopener" aria-label="AI Crafters on YouTube (@AICraftersAI)">▶ YouTube</a>
+        <a href="https://www.instagram.com/aicraftersai/" target="_blank" rel="noopener" aria-label="AI Crafters on Instagram (@aicraftersai)">◎ Instagram</a>
+        <a href="https://www.tiktok.com/@aicraftersai" target="_blank" rel="noopener" aria-label="AI Crafters on TikTok (@aicraftersai)">♪ TikTok</a>
+      </nav>
     </div>
 
     <div class="demo" id="demo" aria-label="Interactive fictional chatbot demo">
@@ -228,7 +238,7 @@ footer a{color:var(--muted);font-weight:600}
       <div class="step"><b><span class="free">Free</span> 7-day pilot</b><span>The bot answers real customer questions for a week, with human handover whenever it is unsure.</span></div>
       <div class="step"><b>Summary, then you decide</b><span>You get a clear summary of what it handled. Continue only if the numbers make sense for your store.</span></div>
     </div>
-    <p class="micro" style="margin-top:20px">Came from a video? Comment <b>“BOT”</b> on our <a href="https://www.youtube.com/@AICraftersAI" rel="noopener">AI Crafters YouTube videos</a>, <a href="#demo">try the demo above</a>, or <a href="#contact">book your free demo with the 2-minute form ↓</a></p>
+    <p class="micro" style="margin-top:20px">Came from a video? Comment or DM <b>“BOT”</b> to AI Crafters on <a href="https://www.youtube.com/@AICraftersAI" target="_blank" rel="noopener" aria-label="AI Crafters on YouTube (@AICraftersAI)">YouTube</a>, <a href="https://www.instagram.com/aicraftersai/" target="_blank" rel="noopener" aria-label="AI Crafters on Instagram (@aicraftersai)">Instagram</a> or <a href="https://www.tiktok.com/@aicraftersai" target="_blank" rel="noopener" aria-label="AI Crafters on TikTok (@aicraftersai)">TikTok</a>, <a href="#demo">try the demo above</a>, or <a href="#contact">book your free demo with the 2-minute form ↓</a></p>
   </section>
 
   <section id="languages" aria-labelledby="lang-h">
@@ -284,7 +294,7 @@ footer a{color:var(--muted);font-weight:600}
         <input type="text" id="honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <div class="form-actions">
           <button class="btn" type="submit" id="sendbtn">✉️ Send &amp; get my free demo</button>
-          <a class="btn ghost" href="https://www.youtube.com/@AICraftersAI" rel="noopener">▶ Watch AI Crafters</a>
+          <a class="btn ghost" href="https://www.youtube.com/@AICraftersAI" target="_blank" rel="noopener" aria-label="Watch AI Crafters on YouTube (@AICraftersAI)">▶ Watch AI Crafters</a>
         </div>
       </form>
       <p id="formstatus" role="status" aria-live="polite" style="margin:14px 0 0;font-weight:700"></p>
@@ -299,7 +309,7 @@ footer a{color:var(--muted);font-weight:600}
 
   <footer>
     <span>© AD9AI · Warsaw, Poland</span>
-    <span><a href="https://www.youtube.com/@AICraftersAI" rel="noopener">AI Crafters on YouTube</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:aatif.ad9ai@gmail.com?subject=AD9AI%20free%20demo">aatif.ad9ai@gmail.com</a></span>
+    <span>AI Crafters: <a href="https://www.youtube.com/@AICraftersAI" target="_blank" rel="noopener" aria-label="AI Crafters on YouTube (@AICraftersAI)">▶ YouTube</a> · <a href="https://www.instagram.com/aicraftersai/" target="_blank" rel="noopener" aria-label="AI Crafters on Instagram (@aicraftersai)">◎ Instagram</a> · <a href="https://www.tiktok.com/@aicraftersai" target="_blank" rel="noopener" aria-label="AI Crafters on TikTok (@aicraftersai)">♪ TikTok</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:aatif.ad9ai@gmail.com?subject=AD9AI%20free%20demo">aatif.ad9ai@gmail.com</a></span>
   </footer>
 </div>
 
