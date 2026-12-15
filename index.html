@@ -121,7 +121,7 @@ form.lead{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:8px}
 .field.full{grid-column:1/-1}
 label{font-weight:700;font-size:14.5px}
 label span{color:var(--muted);font-weight:500}
-input[type=url],input[type=text],textarea,select{min-height:50px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--text);padding:12px 14px;font-size:16px;font-family:inherit;width:100%}
+input[type=url],input[type=text],input[type=email],textarea,select{min-height:50px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--text);padding:12px 14px;font-size:16px;font-family:inherit;width:100%}
 textarea{min-height:86px;resize:vertical}
 .form-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;grid-column:1/-1}
 .copyrow{color:var(--muted);font-size:14.5px;margin:18px 0 0}
@@ -161,7 +161,7 @@ footer a{color:var(--muted);font-weight:600}
       <ul class="trust">
         <li>EN · PL · FR · AR</li>
         <li>Human handover, no guessing</li>
-        <li>Built for beauty &amp; e-commerce</li>
+        <li>Built for e-commerce stores — starting with beauty &amp; skincare</li>
         <li>No tech skills needed</li>
       </ul>
     </div>
@@ -203,7 +203,7 @@ footer a{color:var(--muted);font-weight:600}
 
   <section id="what" aria-labelledby="what-h">
     <h2 id="what-h">What AD9AI builds for you</h2>
-    <p class="sub">Two tools that work together: one answers your customers, the other helps you find new ones.</p>
+    <p class="sub">One job, done well: answering your customers so you don't have to — day and night.</p>
     <div class="grid">
       <article class="card">
         <h3>🤖 E-commerce chatbot</h3>
@@ -214,17 +214,6 @@ footer a{color:var(--muted);font-weight:600}
           <li>Multilingual replies: EN · PL · FR · AR</li>
           <li>Never guesses — takes a message or hands over to you</li>
           <li>Free demo built for your store before you commit</li>
-        </ul>
-      </article>
-      <article class="card">
-        <h3>✉️ Outreach automation</h3>
-        <p>A multilingual cold-email pipeline, built in-house, for finding new customers and partners.</p>
-        <ul>
-          <li>Lead collection from the web and company sites</li>
-          <li>Founder and decision-maker lookup</li>
-          <li>Email verification before anything is sent</li>
-          <li>Messages written in the prospect's language</li>
-          <li>Timezone-aware sending, duplicates removed, automatic follow-ups</li>
         </ul>
       </article>
     </div>
@@ -239,7 +228,7 @@ footer a{color:var(--muted);font-weight:600}
       <div class="step"><b><span class="free">Free</span> 7-day pilot</b><span>The bot answers real customer questions for a week, with human handover whenever it is unsure.</span></div>
       <div class="step"><b>Summary, then you decide</b><span>You get a clear summary of what it handled. Continue only if the numbers make sense for your store.</span></div>
     </div>
-    <p class="micro" style="margin-top:20px">Came from a video? Comment or DM <b>“BOT”</b> and we will build your free demo. Prefer email? <a href="#contact">Use the 2-minute form ↓</a></p>
+    <p class="micro" style="margin-top:20px">Came from a video? Comment <b>“BOT”</b> on our <a href="https://www.youtube.com/@AICraftersAI" rel="noopener">AI Crafters YouTube videos</a>, <a href="#demo">try the demo above</a>, or <a href="#contact">book your free demo with the 2-minute form ↓</a></p>
   </section>
 
   <section id="languages" aria-labelledby="lang-h">
@@ -264,13 +253,13 @@ footer a{color:var(--muted);font-weight:600}
     <details><summary>Which languages does it speak?</summary><p>English, Polish, French and Arabic. Customers ask in their own language and get an answer in the same language.</p></details>
     <details><summary>Do I need technical skills?</summary><p>No. AD9AI builds and configures the chatbot for your store. You review the answers it gives and tell us what to adjust — that is your whole job.</p></details>
     <details><summary>Is the demo on this page a real store?</summary><p>No. Luna Skin is a fictional beauty shop created only to show how the chatbot answers delivery, returns, product and order questions. Your demo is built from your own store's products and policies.</p></details>
-    <details><summary>What does it cost after the pilot?</summary><p>That depends on your store's volume and what you want the bot to handle, so we agree it with you after the pilot summary — before anything is charged. The demo and the 7-day pilot are free either way.</p></details>
+    <details><summary>What does it cost after the pilot?</summary><p>The demo and the 7-day pilot are free. After that, a simple monthly plan — the exact price is agreed with you after the pilot summary, before anything is charged. No long contract: if it does not earn its keep, you stop.</p></details>
   </section>
 
   <section id="contact" aria-labelledby="contact-h">
     <div class="contact-card">
       <h2 id="contact-h">Get your free demo</h2>
-      <p class="sub" style="margin-bottom:18px">Tell us three things and your email app opens with everything filled in. We reply with your demo plan — no spam, no obligation.</p>
+      <p class="sub" style="margin-bottom:18px">Tell us about your store and hit send — it comes straight to us, no email app needed. We reply with your demo plan — no spam, no obligation.</p>
       <form class="lead" id="leadform">
         <div class="field">
           <label for="store">Your store link <span>(website or Instagram)</span></label>
@@ -280,23 +269,37 @@ footer a{color:var(--muted);font-weight:600}
           <label for="sell">What do you sell?</label>
           <input id="sell" type="text" placeholder="e.g. natural skincare">
         </div>
+        <div class="field">
+          <label for="name">Your name <span>(optional)</span></label>
+          <input id="name" type="text" placeholder="e.g. Anna" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="email">Your email <span>(so we can reply)</span></label>
+          <input id="email" type="email" placeholder="e.g. anna@yourstore.pl" autocomplete="email">
+        </div>
         <div class="field full">
           <label for="pain">Biggest customer-question pain <span>(optional)</span></label>
           <textarea id="pain" placeholder="e.g. Customers ask about Saturday delivery and returns every night, and I answer everything myself."></textarea>
         </div>
+        <input type="text" id="honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <div class="form-actions">
-          <button class="btn" type="submit">✉️ Send &amp; get my free demo</button>
+          <button class="btn" type="submit" id="sendbtn">✉️ Send &amp; get my free demo</button>
           <a class="btn ghost" href="https://www.youtube.com/@AICraftersAI" rel="noopener">▶ Watch AI Crafters</a>
         </div>
       </form>
-      <p class="copyrow">Email app didn't open? Write to <b>aatif.ad9ai@gmail.com</b> <button type="button" id="copyemail">Copy email</button> <span id="copied" role="status" aria-live="polite"></span></p>
+      <p id="formstatus" role="status" aria-live="polite" style="margin:14px 0 0;font-weight:700"></p>
+      <p class="copyrow">Prefer email? Write to <b>aatif.ad9ai@gmail.com</b> <button type="button" id="copyemail">Copy email</button> <span id="copied" role="status" aria-live="polite"></span></p>
     </div>
+  </section>
+
+  <section aria-label="Also from AD9AI" style="padding:8px 0 0">
+    <p class="micro">Also from AD9AI: <a href="outreach.html">multilingual outreach automation →</a></p>
   </section>
   </main>
 
   <footer>
     <span>© AD9AI · Warsaw, Poland</span>
-    <span><a href="https://www.youtube.com/@AICraftersAI" rel="noopener">AI Crafters on YouTube</a> · <a href="mailto:aatif.ad9ai@gmail.com?subject=AD9AI%20free%20demo">aatif.ad9ai@gmail.com</a></span>
+    <span><a href="https://www.youtube.com/@AICraftersAI" rel="noopener">AI Crafters on YouTube</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:aatif.ad9ai@gmail.com?subject=AD9AI%20free%20demo">aatif.ad9ai@gmail.com</a></span>
   </footer>
 </div>
 
@@ -351,18 +354,58 @@ footer a{color:var(--muted);font-weight:600}
     chips[c].addEventListener('click',function(){ask(this.getAttribute('data-q'));});
   }
 
-  /* ---------- Lead form -> prefilled email (no fake backend) ---------- */
+  /* ---------- Lead form -> FormSubmit AJAX, mailto fallback ---------- */
   var lead=document.getElementById('leadform');
   lead.addEventListener('submit',function(e){
     e.preventDefault();
     var store=document.getElementById('store').value.trim();
     var sell=document.getElementById('sell').value.trim();
     var pain=document.getElementById('pain').value.trim();
-    var body="Hi AD9AI,\n\nI want a free demo chatbot for my store, and the free 7-day pilot.\n\nMy store: "+(store||"(add your store link)")+
-      "\nWhat I sell: "+(sell||"(add what you sell)")+
+    var name=document.getElementById('name').value.trim();
+    var email=document.getElementById('email').value.trim();
+    var honey=document.getElementById('honey').value.trim();
+    var status=document.getElementById('formstatus');
+    var btn=document.getElementById('sendbtn');
+    if(honey){status.textContent="Thanks! We will reply with your demo plan.";return;}
+    if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      status.textContent="That email looks incomplete — check it so we can reply to you.";
+      document.getElementById('email').focus();return;
+    }
+    var body="Hi AD9AI,\n\nI want a free demo chatbot for my store, and the free 7-day pilot.\n\nMy store: "+(store||"(not given)")+
+      "\nWhat I sell: "+(sell||"(not given)")+
       "\nBiggest customer-question pain: "+(pain||"(optional)")+
+      "\nName: "+(name||"(not given)")+"\nReply email: "+(email||"(not given)")+
       "\n\nPlease build my free demo and tell me the next steps.\n\nThanks!";
-    window.location.href="mailto:aatif.ad9ai@gmail.com?subject="+encodeURIComponent("AD9AI free demo for my store")+"&body="+encodeURIComponent(body);
+    function mailtoFallback(){
+      status.textContent="Sending in the browser didn't work — opening your email app instead. If nothing opens, write to aatif.ad9ai@gmail.com.";
+      window.location.href="mailto:aatif.ad9ai@gmail.com?subject="+encodeURIComponent("AD9AI free demo for my store")+"&body="+encodeURIComponent(body);
+    }
+    btn.disabled=true;btn.textContent="Sending…";status.textContent="";
+    fetch("https://formsubmit.co/ajax/aatif.ad9ai@gmail.com",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({
+        _subject:"AD9AI free demo for my store",
+        _template:"table",
+        _replyto:email||undefined,
+        name:name||"(not given)",
+        email:email||"(not given)",
+        store:store||"(not given)",
+        sells:sell||"(not given)",
+        pain:pain||"(optional)",
+        message:body
+      })
+    }).then(function(r){
+      if(!r.ok)throw new Error("bad response");
+      return r.json().catch(function(){return {};});
+    }).then(function(){
+      status.textContent="✅ Sent! We will reply with your demo plan. Check your inbox (and spam folder) for our answer.";
+      btn.textContent="✅ Sent";
+      lead.reset();
+    }).catch(function(){
+      btn.disabled=false;btn.textContent="✉️ Send & get my free demo";
+      mailtoFallback();
+    });
   });
   var copyBtn=document.getElementById('copyemail');
   copyBtn.addEventListener('click',function(){
