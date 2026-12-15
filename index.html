@@ -135,6 +135,11 @@ footer a{color:var(--muted);font-weight:600}
 .sticky-cta{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;display:none}
 .sticky-cta .btn{width:100%;box-shadow:0 14px 38px rgba(0,0,0,.55),0 0 28px rgba(139,123,255,.45)}
 @media(max-width:760px){.sticky-cta{display:block}.wrap{padding-bottom:110px}}
+
+.services-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.svc{display:block;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-decoration:none;color:var(--text);backdrop-filter:blur(12px)}
+.svc:hover{border-color:var(--accent)}.svc .icon{font-size:28px;margin-bottom:10px}.svc h3{margin:0 0 6px;font-size:19px}.svc p{margin:0 0 12px;color:var(--muted)}.svc .from{font-weight:800;color:var(--good)}.svc .go{color:var(--accent2);font-weight:700}
+.pricebox{background:var(--panel2);border:1px solid var(--accent);border-radius:22px;padding:30px 26px}.pricebox .big{font-size:clamp(26px,5vw,36px);font-weight:900}.pricebox p{color:var(--muted)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chatlog{scroll-behavior:auto}}
 </style>
 </head>
@@ -147,6 +152,8 @@ footer a{color:var(--muted);font-weight:600}
     <div class="navlinks">
       <a href="#demo">Try the demo</a>
       <a href="#pilot">Free pilot</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
       <a class="btn small" href="#contact">Get my free demo</a>
     </div>
@@ -200,6 +207,19 @@ footer a{color:var(--muted);font-weight:600}
   </header>
 
   <main>
+
+  <section id="services" aria-labelledby="services-h">
+    <h2 id="services-h">More ways AD9AI helps your store</h2>
+    <p class="sub">The chatbot is the easiest first step. These are the other doors — each with a clear starting price:</p>
+    <div class="services-grid">
+      <a class="svc" href="websites.html"><div class="icon" aria-hidden="true">🧊</div><h3>3D Websites</h3><p>A storefront that moves — interactive 3D design on your own custom domain, chatbot built in.</p><p class="from">From 2,990 PLN one-off</p><span class="go">See 3D Websites →</span></a>
+      <a class="svc" href="branding.html"><div class="icon" aria-hidden="true">🎨</div><h3>Branding</h3><p>Logo + identity that looks premium: colours, fonts, social kit, packaging-ready files.</p><p class="from">From 1,490 PLN one-off</p><span class="go">See Branding →</span></a>
+      <a class="svc" href="software.html"><div class="icon" aria-hidden="true">🖥️</div><h3>Control Software</h3><p>Update your site, products and prices yourself from a simple dashboard — no code.</p><p class="from">From 2,490 PLN + 99 PLN/month</p><span class="go">See Control Software →</span></a>
+      <a class="svc" href="outreach.html"><div class="icon" aria-hidden="true">🎯</div><h3>AI Outreach</h3><p>Find + message the right stores: audited, personalised outreach in 4 languages.</p><p class="from">From 990 PLN + 1,490 PLN/month</p><span class="go">See AI Outreach →</span></a>
+    </div>
+    <p class="micro" style="margin-top:16px">Bundle: <b>Website + Chatbot + Branding from 4,990 PLN</b> — the full store upgrade, less than buying separately.</p>
+  </section>
+
   <section id="pain" aria-labelledby="pain-h">
     <h2 id="pain-h">The questions never stop. <em>Your day should.</em></h2>
     <p class="sub">Every unanswered message is a customer deciding between you and the shop that replied first. These are the conversations a chatbot takes off your plate:</p>
@@ -255,6 +275,16 @@ footer a{color:var(--muted);font-weight:600}
     </div>
   </section>
 
+
+  <section id="pricing" aria-labelledby="pricing-h">
+    <div class="pricebox">
+      <h2 id="pricing-h">Chatbot pricing — simple and honest</h2>
+      <p class="big">Free demo in 1 day · Free 7-day pilot · then from 990 PLN setup + 249 PLN/month</p>
+      <p>The monthly plan covers the AI answering costs, hosting, updates to your products/policies and support. No long contract: if it does not earn its keep after the pilot summary, you stop. Final quote confirmed before anything is charged.</p>
+      <a class="btn" href="#contact">Start with the free demo</a>
+    </div>
+  </section>
+
   <section id="faq" aria-labelledby="faq-h">
     <h2 id="faq-h">Questions, answered honestly</h2>
     <p class="sub">No fake testimonials, no invented numbers. This is exactly how it works:</p>
@@ -263,7 +293,7 @@ footer a{color:var(--muted);font-weight:600}
     <details><summary>Which languages does it speak?</summary><p>English, Polish, French and Arabic. Customers ask in their own language and get an answer in the same language.</p></details>
     <details><summary>Do I need technical skills?</summary><p>No. AD9AI builds and configures the chatbot for your store. You review the answers it gives and tell us what to adjust — that is your whole job.</p></details>
     <details><summary>Is the demo on this page a real store?</summary><p>No. Luna Skin is a fictional beauty shop created only to show how the chatbot answers delivery, returns, product and order questions. Your demo is built from your own store's products and policies.</p></details>
-    <details><summary>What does it cost after the pilot?</summary><p>The demo and the 7-day pilot are free. After that, a simple monthly plan — the exact price is agreed with you after the pilot summary, before anything is charged. No long contract: if it does not earn its keep, you stop.</p></details>
+    <details><summary>What does it cost after the pilot?</summary><p>The demo (built within 1 day) and the 7-day pilot are free. After that: from 990 PLN one-off setup + 249 PLN/month, covering AI answering costs, hosting, product/policy updates and support. Final quote confirmed after the pilot summary, before anything is charged. No long contract: if it does not earn its keep, you stop.</p></details>
   </section>
 
   <section id="contact" aria-labelledby="contact-h">
@@ -302,13 +332,12 @@ footer a{color:var(--muted);font-weight:600}
     </div>
   </section>
 
-  <section aria-label="Also from AD9AI" style="padding:8px 0 0">
-    <p class="micro">Also from AD9AI: <a href="outreach.html">multilingual outreach automation →</a></p>
-  </section>
+
   </main>
 
   <footer>
     <span>© AD9AI · Warsaw, Poland</span>
+    <span><a href="./">AI Chatbot</a> · <a href="websites.html">3D Websites</a> · <a href="branding.html">Branding</a> · <a href="software.html">Control Software</a> · <a href="outreach.html">AI Outreach</a></span>
     <span>AI Crafters: <a href="https://www.youtube.com/@AICraftersAI" target="_blank" rel="noopener" aria-label="AI Crafters on YouTube (@AICraftersAI)">▶ YouTube</a> · <a href="https://www.instagram.com/aicraftersai/" target="_blank" rel="noopener" aria-label="AI Crafters on Instagram (@aicraftersai)">◎ Instagram</a> · <a href="https://www.tiktok.com/@aicraftersai" target="_blank" rel="noopener" aria-label="AI Crafters on TikTok (@aicraftersai)">♪ TikTok</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:aatif.ad9ai@gmail.com?subject=AD9AI%20free%20demo">aatif.ad9ai@gmail.com</a></span>
   </footer>
 </div>
