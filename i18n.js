@@ -1609,3 +1609,148 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
+
+/* Pricing currency by language + creative 3D Nine variants.
+   PLN is the base rate in the copy above. Display currency:
+   pl = PLN (zł), en/ar = USD ($), de/fr = EUR (€).
+   Approx. conversion: $1 ≈ 4.00 PLN, €1 ≈ 4.30 PLN,
+   rounded to the nearest 5 (under 1,000) or 25. This layer runs
+   after the translation above, which restores the PLN base text
+   on every language switch, so conversion never compounds. */
+(function () {
+  "use strict";
+  var RATES = { en: 4, ar: 4, de: 4.3, fr: 4.3 };
+  var origMeta = new WeakMap();
+
+  function fmtNum(n, lang) {
+    var sep = lang === "de" ? "." : lang === "fr" ? "\u202F" : lang === "pl" ? "\u00A0" : ",";
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+  }
+  function parsePln(s) { return parseInt(s.replace(/[^\d]/g, ""), 10); }
+  function convertAmount(pln, lang) {
+    if (lang === "pl") return fmtNum(pln, lang) + " zł";
+    var v = pln / RATES[lang];
+    v = v >= 1000 ? Math.round(v / 25) * 25 : Math.round(v / 5) * 5;
+    if (lang === "de" || lang === "fr") return fmtNum(v, lang) + " €";
+    return "$" + fmtNum(v, lang);
+  }
+  function localizeText(text, lang) {
+    if (!text || (text.indexOf("PLN") === -1 && text.indexOf("zł") === -1)) return text;
+    text = text.replace(/(\d[\d\s.,\u00A0\u202F]*?)\s*[–—-]\s*(\d[\d\s.,\u00A0\u202F]*?)\s*(?:PLN|zł)/g,
+      function (m, a, b) {
+        var lo = convertAmount(parsePln(a), lang);
+        var hi = convertAmount(parsePln(b), lang);
+        if (lang === "de" || lang === "fr" || lang === "pl") lo = lo.replace(/\s*(?:€|zł)$/, "");
+        return lo + "–" + hi;
+      });
+    text = text.replace(/(\d[\d\s.,\u00A0\u202F]*?)\s*(?:PLN|zł)/g,
+      function (m, a) { return convertAmount(parsePln(a), lang); });
+    if (lang === "pl") text = text.replace(/\bPLN\b/g, "zł");
+    else if (lang === "de" || lang === "fr") text = text.replace(/\bPLN\b/g, "EUR");
+    else text = text.replace(/\bPLN\b/g, "USD");
+    return text;
+  }
+  function localizePricing(lang) {
+    if (!RATES[lang] && lang !== "pl") lang = "en";
+    document.title = localizeText(document.title, lang);
+    document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').forEach(function (m) {
+      if (!origMeta.has(m)) origMeta.set(m, m.getAttribute("content") || "");
+      m.setAttribute("content", localizeText(origMeta.get(m), lang));
+    });
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentElement;
+        if (!p || p.closest("script, style, #chatlog, .lang-switch, .nine-stage")) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (n) { n.nodeValue = localizeText(n.nodeValue, lang); });
+    document.querySelectorAll("[placeholder], [aria-label], [title], img[alt]").forEach(function (el) {
+      if (el.closest(".lang-switch, .nine-stage")) return;
+      ["placeholder", "aria-label", "title", "alt"].forEach(function (a) {
+        var v = el.getAttribute(a);
+        if (v) el.setAttribute(a, localizeText(v, lang));
+      });
+    });
+  }
+
+  /* Creative 3D Nine: one variant per service page, animated CSS,
+     sharp extruded layers, no blur / no backdrop-filter. */
+  var NINE_CSS = [
+    ".nine-stage{position:relative;height:190px;margin:28px auto 8px;max-width:560px;width:100%;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(96,165,250,.35);border-radius:24px;background:linear-gradient(rgba(96,165,250,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(96,165,250,.10) 1px,transparent 1px),linear-gradient(160deg,#0f172a,#020617);background-size:28px 28px,28px 28px,100% 100%;perspective:900px}",
+    ".nine-orbit{position:absolute;width:230px;height:230px;border:1px solid rgba(147,197,253,.55);border-radius:50%;animation:nineSpin 14s linear infinite}",
+    ".nine-orbit.o2{width:295px;height:295px;border-style:dashed;opacity:.65;animation-duration:24s;animation-direction:reverse}",
+    ".nine-core{position:relative;width:112px;height:150px;font:800 150px/1 Inter,system-ui,-apple-system,sans-serif;letter-spacing:-.06em;text-align:center;transform-style:preserve-3d;animation:nineFloat 5s ease-in-out infinite}",
+    ".nine-core span{position:absolute;inset:0}",
+    ".nine-depth{color:#1e3a8a}",
+    ".nine-depth.d1{transform:translate(5px,5px)}",
+    ".nine-depth.d2{color:#172554;transform:translate(10px,10px)}",
+    ".nine-depth.d3{color:#0b1533;transform:translate(15px,15px)}",
+    ".nine-face{background:linear-gradient(135deg,#ffffff 0%,#93c5fd 38%,#2563eb 70%,#f97316 118%);-webkit-background-clip:text;background-clip:text;color:transparent}",
+    ".nine-caption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.32em;color:#bfdbfe}",
+    ".nine--prism .nine-face{background:linear-gradient(120deg,#67e8f9,#818cf8 45%,#e879f9);-webkit-background-clip:text;background-clip:text}",
+    ".nine--prism .nine-orbit{border-radius:34px;border-color:rgba(232,121,249,.55)}",
+    ".nine--prism .nine-depth{color:#4c1d95}",
+    ".nine--chrome .nine-face{background:linear-gradient(180deg,#ffffff 0%,#cbd5e1 34%,#64748b 52%,#f8fafc 68%,#f59e0b 112%);-webkit-background-clip:text;background-clip:text}",
+    ".nine--chrome .nine-orbit{border:3px double rgba(245,158,11,.65)}",
+    ".nine--chrome .nine-depth{color:#334155}",
+    ".nine--wire .nine-face{background:none;color:transparent;-webkit-text-stroke:2px #60a5fa}",
+    ".nine--wire .nine-orbit{border-radius:10px;border-style:dashed;border-color:rgba(96,165,250,.65)}",
+    ".nine--wire .nine-depth{color:transparent;-webkit-text-stroke:1px rgba(37,99,235,.55)}",
+    ".nine--signal .nine-face{background:linear-gradient(135deg,#fef3c7,#fb923c 42%,#dc2626 95%);-webkit-background-clip:text;background-clip:text}",
+    ".nine--signal .nine-orbit{border-color:rgba(251,146,60,.65);animation:ninePulse 3.2s ease-out infinite}",
+    ".nine--signal .nine-orbit.o2{animation-delay:1.1s}",
+    ".nine--signal .nine-depth{color:#7f1d1d}",
+    "@keyframes nineFloat{0%,100%{transform:rotateY(-15deg) rotateX(5deg) translateY(0)}50%{transform:rotateY(15deg) rotateX(-4deg) translateY(-9px)}}",
+    "@keyframes nineSpin{from{transform:rotateX(68deg) rotateZ(0deg)}to{transform:rotateX(68deg) rotateZ(360deg)}}",
+    "@keyframes ninePulse{0%{transform:scale(.62);opacity:.9}100%{transform:scale(1.18);opacity:0}}",
+    "@media (max-width:720px){.nine-stage{height:150px;margin:20px auto 4px;border-radius:20px}.nine-core{width:84px;height:112px;font-size:112px}.nine-orbit{width:180px;height:180px}.nine-orbit.o2{width:228px;height:228px}.nine-caption{bottom:9px;font-size:10px}nav,.demo,.card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}",
+    "@media (prefers-reduced-motion:reduce){.nine-core,.nine-orbit{animation:none}}"
+  ].join(" ");
+
+  function buildNine() {
+    var page = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
+    if (!page) page = "index";
+    var variants = {
+      index: ["orbit", "AD9AI · 9 ORBIT"],
+      websites: ["prism", "9 PRISM"],
+      branding: ["chrome", "9 CHROME"],
+      software: ["wire", "9 WIREFRAME"],
+      outreach: ["signal", "9 SIGNAL"]
+    };
+    var v = variants[page];
+    if (!v || document.querySelector(".nine-stage")) return;
+    var hero = document.querySelector(".hero") || document.querySelector("header") || document.querySelector("main section");
+    if (!hero) return;
+    var style = document.createElement("style");
+    style.textContent = NINE_CSS;
+    document.head.appendChild(style);
+    var stage = document.createElement("div");
+    stage.className = "nine-stage nine--" + v[0];
+    stage.setAttribute("aria-hidden", "true");
+    stage.innerHTML =
+      '<div class="nine-orbit"></div><div class="nine-orbit o2"></div>' +
+      '<div class="nine-core"><span class="nine-depth d3">9</span>' +
+      '<span class="nine-depth d2">9</span><span class="nine-depth d1">9</span>' +
+      '<span class="nine-face">9</span></div>' +
+      '<div class="nine-caption">' + v[1] + "</div>";
+    if (page === "index" && hero.firstElementChild) hero.firstElementChild.appendChild(stage);
+    else hero.appendChild(stage);
+  }
+
+  function start() {
+    buildNine();
+    var saved = null;
+    try { saved = localStorage.getItem("ad9ai-lang"); } catch (e) {}
+    localizePricing(saved || "en");
+    document.querySelectorAll(".lang-switch button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        localizePricing(b.getAttribute("data-lang"));
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
