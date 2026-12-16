@@ -51,7 +51,7 @@ nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;
 .navlinks{display:flex;gap:18px;align-items:center;font-size:15px}
 .navlinks a{color:var(--muted);text-decoration:none;font-weight:600}
 .navlinks a:hover{color:var(--text)}
-@media(max-width:720px){.navlinks a:not(.btn){display:none}}
+@media(max-width:720px){.navlinks a:not(.btn){display:none}nav{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;text-shadow:0 1px 14px rgba(0,0,0,.9)}.tag,.trust li{background:transparent;text-shadow:0 1px 12px rgba(0,0,0,.9)}.demo{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;text-shadow:0 1px 12px rgba(0,0,0,.9)}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;background:var(--accent);color:var(--accent-text);padding:13px 24px;border:0;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none;cursor:pointer;box-shadow:0 0 28px rgba(139,123,255,.4);text-align:center}
 .btn:hover{filter:brightness(1.08)}
 .btn.ghost{background:rgba(255,255,255,.04);color:var(--text);border:1px solid var(--line);box-shadow:none}
@@ -160,6 +160,14 @@ nav{flex-wrap:wrap}
 @media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr)}}
 </style>
 <meta name="google-site-verification" content="fwliueGQwhfFkwNKX386nhQH7uoXLyv_eIF2xZFAelI" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YMJH37CNSV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YMJH37CNSV');
+</script>
 </head>
 <body>
 <a class="skip" href="#demo">Skip to the demo</a>
