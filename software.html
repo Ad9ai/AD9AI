@@ -35,7 +35,7 @@ input,textarea{min-height:50px;border-radius:12px;border:1px solid var(--line);b
 footer{padding:34px 0 10px;color:var(--muted);font-size:14.5px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);margin-top:44px}footer a{color:var(--muted);font-weight:600}
 :focus-visible{outline:3px solid var(--accent2);outline-offset:2px}</style></head><body><div class="wrap"><nav aria-label="Main"><a class="logo" href="./" aria-label="AD9AI home">AD<b>9</b>AI<small>Chatbots &amp; more for e-commerce</small></a>
 <div class="navlinks"><a href="./">Chatbot</a><a href="websites.html">3D Websites</a><a href="branding.html">Branding</a><a href="software.html">Control Software</a><a href="outreach.html">AI Outreach</a><a class="btn small" href="#contact">Start free</a></div></nav>
-<header><span class="tag"><b>AD9AI service</b> · Warsaw, Poland · English / Polish</span>
+<header><span class="tag"><b>AD9AI service</b> · Warsaw, Poland · EN / PL / DE / FR / AR</span>
 <h1>Update your site yourself. <em>No code.</em></h1><p class="lead">A simple control panel for your website or store: change text, products and prices, see new leads and orders — <strong>without calling a developer</strong> for every comma.</p>
 <div class="price"><b>From 5,990 PLN netto + VAT</b> setup <b>+ 599 PLN/month</b><span>Dashboard login · edit text/products/prices · leads view · hosting + backups + small fixes in the monthly plan. Bigger features quoted before work.</span></div>
 <div class="cta"><a class="btn" href="#contact">Ask for this service</a><a class="btn ghost" href="./">Or start with the free chatbot demo →</a></div>
@@ -73,4 +73,5 @@ fetch('https://formsubmit.co/ajax/aatif.ad9ai@gmail.com',{method:'POST',headers:
 .then(function(r){if(!r.ok)throw 0;status.textContent='✅ Sent! We will reply with next steps. Check your inbox (and spam folder).';btn.textContent='✅ Sent';f.reset()})
 .catch(function(){btn.disabled=false;btn.textContent='✉️ Send enquiry';status.textContent='Sending in the browser did not work — opening your email app instead.';window.location.href='mailto:aatif.ad9ai@gmail.com?subject='+encodeURIComponent('AD9AI enquiry: '+service)+'&body='+encodeURIComponent(body)});
 });
-</script></body></html>
+</script><script src="i18n.js" defer></script>
+</body></html>
