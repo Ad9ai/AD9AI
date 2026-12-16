@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ad9ai.github.io/AD9AI/sitemap.xml
+Sitemap: https://ad9ai.com/sitemap.xml
