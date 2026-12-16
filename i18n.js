@@ -1660,7 +1660,7 @@
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
         var p = n.parentElement;
-        if (!p || p.closest("script, style, #chatlog, .lang-switch, .nine-stage")) return NodeFilter.FILTER_REJECT;
+        if (!p || p.closest("script, style, #chatlog, .lang-switch")) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
     });
@@ -1668,7 +1668,7 @@
     while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(function (n) { n.nodeValue = localizeText(n.nodeValue, lang); });
     document.querySelectorAll("[placeholder], [aria-label], [title], img[alt]").forEach(function (el) {
-      if (el.closest(".lang-switch, .nine-stage")) return;
+      if (el.closest(".lang-switch")) return;
       ["placeholder", "aria-label", "title", "alt"].forEach(function (a) {
         var v = el.getAttribute(a);
         if (v) el.setAttribute(a, localizeText(v, lang));
@@ -1676,72 +1676,104 @@
     });
   }
 
-  /* Creative 3D Nine: one variant per service page, animated CSS,
-     sharp extruded layers, no blur / no backdrop-filter. */
-  var NINE_CSS = [
-    ".nine-stage{position:relative;height:190px;margin:28px auto 8px;max-width:560px;width:100%;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(96,165,250,.35);border-radius:24px;background:linear-gradient(rgba(96,165,250,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(96,165,250,.10) 1px,transparent 1px),linear-gradient(160deg,#0f172a,#020617);background-size:28px 28px,28px 28px,100% 100%;perspective:900px}",
-    ".nine-orbit{position:absolute;width:230px;height:230px;border:1px solid rgba(147,197,253,.55);border-radius:50%;animation:nineSpin 14s linear infinite}",
-    ".nine-orbit.o2{width:295px;height:295px;border-style:dashed;opacity:.65;animation-duration:24s;animation-direction:reverse}",
-    ".nine-core{position:relative;width:112px;height:150px;font:800 150px/1 Inter,system-ui,-apple-system,sans-serif;letter-spacing:-.06em;text-align:center;transform-style:preserve-3d;animation:nineFloat 5s ease-in-out infinite}",
-    ".nine-core span{position:absolute;inset:0}",
-    ".nine-depth{color:#1e3a8a}",
-    ".nine-depth.d1{transform:translate(5px,5px)}",
-    ".nine-depth.d2{color:#172554;transform:translate(10px,10px)}",
-    ".nine-depth.d3{color:#0b1533;transform:translate(15px,15px)}",
-    ".nine-face{background:linear-gradient(135deg,#ffffff 0%,#93c5fd 38%,#2563eb 70%,#f97316 118%);-webkit-background-clip:text;background-clip:text;color:transparent}",
-    ".nine-caption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.32em;color:#bfdbfe}",
-    ".nine--prism .nine-face{background:linear-gradient(120deg,#67e8f9,#818cf8 45%,#e879f9);-webkit-background-clip:text;background-clip:text}",
-    ".nine--prism .nine-orbit{border-radius:34px;border-color:rgba(232,121,249,.55)}",
-    ".nine--prism .nine-depth{color:#4c1d95}",
-    ".nine--chrome .nine-face{background:linear-gradient(180deg,#ffffff 0%,#cbd5e1 34%,#64748b 52%,#f8fafc 68%,#f59e0b 112%);-webkit-background-clip:text;background-clip:text}",
-    ".nine--chrome .nine-orbit{border:3px double rgba(245,158,11,.65)}",
-    ".nine--chrome .nine-depth{color:#334155}",
-    ".nine--wire .nine-face{background:none;color:transparent;-webkit-text-stroke:2px #60a5fa}",
-    ".nine--wire .nine-orbit{border-radius:10px;border-style:dashed;border-color:rgba(96,165,250,.65)}",
-    ".nine--wire .nine-depth{color:transparent;-webkit-text-stroke:1px rgba(37,99,235,.55)}",
-    ".nine--signal .nine-face{background:linear-gradient(135deg,#fef3c7,#fb923c 42%,#dc2626 95%);-webkit-background-clip:text;background-clip:text}",
-    ".nine--signal .nine-orbit{border-color:rgba(251,146,60,.65);animation:ninePulse 3.2s ease-out infinite}",
-    ".nine--signal .nine-orbit.o2{animation-delay:1.1s}",
-    ".nine--signal .nine-depth{color:#7f1d1d}",
-    "@keyframes nineFloat{0%,100%{transform:rotateY(-15deg) rotateX(5deg) translateY(0)}50%{transform:rotateY(15deg) rotateX(-4deg) translateY(-9px)}}",
-    "@keyframes nineSpin{from{transform:rotateX(68deg) rotateZ(0deg)}to{transform:rotateX(68deg) rotateZ(360deg)}}",
-    "@keyframes ninePulse{0%{transform:scale(.62);opacity:.9}100%{transform:scale(1.18);opacity:0}}",
-    "@media (max-width:720px){.nine-stage{height:150px;margin:20px auto 4px;border-radius:20px}.nine-core{width:84px;height:112px;font-size:112px}.nine-orbit{width:180px;height:180px}.nine-orbit.o2{width:228px;height:228px}.nine-caption{bottom:9px;font-size:10px}nav,.demo,.card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}",
-    "@media (prefers-reduced-motion:reduce){.nine-core,.nine-orbit{animation:none}}"
-  ].join(" ");
-
-  function buildNine() {
-    var page = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
-    if (!page) page = "index";
-    var variants = {
-      index: ["orbit", "AD9AI · 9 ORBIT"],
-      websites: ["prism", "9 PRISM"],
-      branding: ["chrome", "9 CHROME"],
-      software: ["wire", "9 WIREFRAME"],
-      outreach: ["signal", "9 SIGNAL"]
+  /* Service pages: same full-screen Three.js 3D background as homepage
+     (canvas#bg, tube Nine + wire shell + orbit ring + stars), themed per
+     service. No boxed/flat variant blocks. Homepage keeps its own scene. */
+  function initServiceBg() {
+    var page = (location.pathname.split("/").pop() || "").replace(/\.html$/, "");
+    var themes = {
+      websites: { nine: 0x818cf8, emissive: 0x3b1470, shell: 0xe879f9, ring: 0x67e8f9, light: 0xe879f9 },
+      branding: { nine: 0xcbd5e1, emissive: 0x57400a, shell: 0xf59e0b, ring: 0xf8fafc, light: 0xf59e0b },
+      software: { nine: 0x60a5fa, emissive: 0x0b2a6b, shell: 0x57e6a9, ring: 0x60a5fa, light: 0x57e6a9 },
+      outreach: { nine: 0xfb923c, emissive: 0x6b1503, shell: 0xfb923c, ring: 0xfef3c7, light: 0xdc2626 }
     };
-    var v = variants[page];
-    if (!v || document.querySelector(".nine-stage")) return;
-    var hero = document.querySelector(".hero") || document.querySelector("header") || document.querySelector("main section");
-    if (!hero) return;
+    var th = themes[page];
+    if (!th || document.getElementById("bg")) return;
     var style = document.createElement("style");
-    style.textContent = NINE_CSS;
+    style.textContent =
+      "#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none;opacity:.85;left:0;right:auto}" +
+      ".wrap{position:relative;z-index:1}" +
+      "@media(max-width:720px){nav,.card,.demo-box,.contact-card,details{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}";
     document.head.appendChild(style);
-    var stage = document.createElement("div");
-    stage.className = "nine-stage nine--" + v[0];
-    stage.setAttribute("aria-hidden", "true");
-    stage.innerHTML =
-      '<div class="nine-orbit"></div><div class="nine-orbit o2"></div>' +
-      '<div class="nine-core"><span class="nine-depth d3">9</span>' +
-      '<span class="nine-depth d2">9</span><span class="nine-depth d1">9</span>' +
-      '<span class="nine-face">9</span></div>' +
-      '<div class="nine-caption">' + v[1] + "</div>";
-    if (page === "index" && hero.firstElementChild) hero.firstElementChild.appendChild(stage);
-    else hero.appendChild(stage);
+    var canvas = document.createElement("canvas");
+    canvas.id = "bg"; canvas.setAttribute("aria-hidden", "true");
+    document.body.insertBefore(canvas, document.body.firstChild);
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    function loadThree() {
+      var sc = document.createElement("script");
+      sc.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+      sc.async = true; sc.onload = initBg;
+      sc.onerror = function () { canvas.style.display = "none"; };
+      document.head.appendChild(sc);
+    }
+    if ("requestIdleCallback" in window) requestIdleCallback(loadThree, { timeout: 2500 });
+    else setTimeout(loadThree, 600);
+    function initBg() {
+      if (!window.THREE) { canvas.style.display = "none"; return; }
+      var renderer;
+      try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }); }
+      catch (e) { canvas.style.display = "none"; return; }
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+      var scene = new THREE.Scene();
+      var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+      camera.position.z = 10;
+      var pts = [], i, a;
+      pts.push(new THREE.Vector3(-0.9, -1.9, 0), new THREE.Vector3(0.15, -2.35, 0), new THREE.Vector3(0.9, -1.4, 0), new THREE.Vector3(1.0, -0.2, 0));
+      for (i = 0; i <= 22; i++) { a = (i / 22) * Math.PI * 2 * 0.985; pts.push(new THREE.Vector3(Math.cos(a), 0.95 + Math.sin(a), 0)); }
+      var curve = new THREE.CatmullRomCurve3(pts);
+      var nine = new THREE.Mesh(
+        new THREE.TubeGeometry(curve, 200, 0.34, 16, false),
+        new THREE.MeshStandardMaterial({ color: th.nine, metalness: .65, roughness: .22, emissive: th.emissive, emissiveIntensity: .5, transparent: true, opacity: .9 })
+      );
+      var g = new THREE.Group(); nine.position.y = -0.1; g.add(nine);
+      var shell = new THREE.Mesh(new THREE.IcosahedronGeometry(3.7, 1), new THREE.MeshBasicMaterial({ color: th.shell, wireframe: true, transparent: true, opacity: .12 }));
+      var ring = new THREE.Mesh(new THREE.TorusGeometry(4.7, 0.015, 8, 140), new THREE.MeshBasicMaterial({ color: th.ring, transparent: true, opacity: .45 }));
+      ring.rotation.x = 1.2; g.add(shell, ring); scene.add(g);
+      var n = window.innerWidth < 760 ? 420 : 900, arr = new Float32Array(n * 3);
+      for (i = 0; i < n; i++) {
+        var r = 6 + Math.random() * 10, t2 = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+        arr[i * 3] = r * Math.sin(ph) * Math.cos(t2); arr[i * 3 + 1] = r * Math.sin(ph) * Math.sin(t2); arr[i * 3 + 2] = r * Math.cos(ph) - 4;
+      }
+      var pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(arr, 3));
+      var stars = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xcfd5ff, size: 0.045, transparent: true, opacity: .75 }));
+      scene.add(stars);
+      scene.add(new THREE.AmbientLight(0xffffff, .55));
+      var l1 = new THREE.PointLight(th.nine, 2.2, 40); l1.position.set(5, 5, 7); scene.add(l1);
+      var l2 = new THREE.PointLight(th.light, 1.6, 40); l2.position.set(-6, -3, 5); scene.add(l2);
+      var mx = 0, my = 0, sp = 0, wide = true, tx = 3.1, ty = 0, ts = .95;
+      function size() {
+        var w = window.innerWidth, h = window.innerHeight;
+        renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+        wide = w >= 880;
+      }
+      size(); window.addEventListener("resize", size);
+      window.addEventListener("pointermove", function (e) { mx = e.clientX / window.innerWidth - .5; my = e.clientY / window.innerHeight - .5; }, { passive: true });
+      function onScroll() { var m = document.documentElement.scrollHeight - window.innerHeight; sp = m > 0 ? window.scrollY / m : 0; }
+      window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+      var clock = new THREE.Clock(), running = true;
+      document.addEventListener("visibilitychange", function () { running = !document.hidden; if (running) frame(); });
+      function frame() {
+        if (!running) return;
+        var t = clock.getElapsedTime();
+        if (wide) { tx = sp < .45 ? 3.2 : -3.2; ty = .2; ts = .95; } else { tx = 0; ty = 2.4 - sp * 1.1; ts = .62; }
+        g.position.x += (tx - g.position.x) * .05;
+        g.position.y += (ty - g.position.y) * .05;
+        var s2 = g.scale.x + (ts - g.scale.x) * .05; g.scale.setScalar(s2);
+        g.rotation.y = t * .32 + sp * Math.PI * 3 + mx * .8;
+        g.rotation.x = my * .5;
+        ring.rotation.z = t * .38;
+        shell.rotation.y = -t * .11;
+        stars.rotation.y = t * .018 + sp * .6;
+        camera.position.z = 10 - sp * 1.4;
+        renderer.render(scene, camera);
+        requestAnimationFrame(frame);
+      }
+      frame();
+    }
   }
 
   function start() {
-    buildNine();
+    initServiceBg();
     var saved = null;
     try { saved = localStorage.getItem("ad9ai-lang"); } catch (e) {}
     localizePricing(saved || "en");
