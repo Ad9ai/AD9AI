@@ -15,6 +15,22 @@ h1{font-size:clamp(30px,6vw,44px);margin:34px 0 8px}h2{margin-top:32px}
 p,li{color:var(--muted)}b,strong{color:var(--text)}
 footer{color:var(--muted);font-size:14.5px;border-top:1px solid var(--line);padding-top:24px;margin-top:44px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
 footer a{color:var(--muted);font-weight:600}
+
+/* RTL / mobile overflow fix 2026-12-16 */
+html,body{overflow-x:clip;max-width:100%}
+body{position:relative}
+.wrap{width:100%}
+img,canvas,video{max-width:100%}
+#bg{left:0;right:auto}
+nav{flex-wrap:wrap}
+.navlinks{flex-wrap:wrap;justify-content:flex-end}
+[dir="rtl"] .navlinks{justify-content:flex-start}
+.hero>*,.grid>*,.steps>*,.services-grid>*,form.lead>*{min-width:0}
+.card ul{padding-left:0;padding-inline-start:19px}
+[dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3{letter-spacing:0;line-height:1.35}
+[dir="rtl"] .logo small,[dir="rtl"] .fictional,[dir="rtl"] .msg.typing{letter-spacing:0}
+.lang-switch{direction:ltr;max-width:100%}
+@media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>

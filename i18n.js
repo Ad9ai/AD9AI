@@ -1573,7 +1573,7 @@
   function buildSwitcher() {
     var style = document.createElement("style");
     style.textContent =
-      ".lang-switch{display:inline-flex;gap:4px;align-items:center;margin-inline-start:10px;flex-wrap:wrap}" +
+      ".lang-switch{display:inline-flex;gap:4px;align-items:center;margin-inline-start:10px;flex-wrap:wrap;direction:ltr;max-width:100%}" +
       ".lang-switch button{background:transparent;border:1px solid rgba(255,255,255,.22);color:inherit;" +
       "border-radius:999px;padding:5px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;opacity:.75}" +
       ".lang-switch button:hover{opacity:1}" +
