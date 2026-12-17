@@ -31,9 +31,9 @@
 </script>
 <style>
 :root{
-  --bg:#07080f;--panel:rgba(18,21,34,.72);--panel2:rgba(24,28,46,.85);--text:#f2f3fa;--muted:#b6bdd2;--line:rgba(255,255,255,.14);
-  --accent:#8b7bff;--accent2:#5ee0ff;--accent-text:#0a0c14;--good:#57e6a9;--radius:18px;
-  color-scheme:dark;
+ --bg:#07080f;--panel:rgba(18,21,34,.72);--panel2:rgba(24,28,46,.85);--text:#f2f3fa;--muted:#b6bdd2;--line:rgba(255,255,255,.14);
+ --accent:#8b7bff;--accent2:#5ee0ff;--accent-text:#0a0c14;--good:#57e6a9;--radius:18px;
+ color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -96,7 +96,7 @@ h2 em{font-style:normal;color:var(--accent)}
 .sub{color:var(--muted);font-size:17px;margin:0 0 26px;max-width:640px}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 .card{background:var(--panel);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-.card .icon{font-size:26px;line-height:1;margin-bottom:12px}
+.card .icon{font-size:13px;font-weight:900;letter-spacing:.12em;color:var(--accent2);line-height:1;margin-bottom:12px}
 .card h3{margin:0 0 8px;font-size:19px}
 .card p{margin:0;color:var(--muted)}
 .card ul{margin:12px 0 0;padding-left:19px;color:var(--muted)}
@@ -139,7 +139,7 @@ footer a{color:var(--muted);font-weight:600}
 
 .services-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .svc{display:block;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-decoration:none;color:var(--text);backdrop-filter:blur(12px)}
-.svc:hover{border-color:var(--accent)}.svc .icon{font-size:28px;margin-bottom:10px}.svc h3{margin:0 0 6px;font-size:19px}.svc p{margin:0 0 12px;color:var(--muted)}.svc .from{font-weight:800;color:var(--good)}.svc .go{color:var(--accent2);font-weight:700}
+.svc:hover{border-color:var(--accent)}.svc .icon{font-size:13px;font-weight:900;letter-spacing:.12em;color:var(--accent2);margin-bottom:10px}.svc h3{margin:0 0 6px;font-size:19px}.svc p{margin:0 0 12px;color:var(--muted)}.svc .from{font-weight:800;color:var(--good)}.svc .go{color:var(--accent2);font-weight:700}
 .pricebox{background:var(--panel2);border:1px solid var(--accent);border-radius:22px;padding:30px 26px}.pricebox .big{font-size:clamp(26px,5vw,36px);font-weight:900}.pricebox p{color:var(--muted)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chatlog{scroll-behavior:auto}}
 
@@ -163,81 +163,81 @@ nav{flex-wrap:wrap}
 <!-- Google Analytics 4, consent-gated: loads only after Accept -->
 <script>
 (function(){
-  "use strict";
-  var KEY="ad9ai-analytics-consent", GA_ID="G-YMJH37CNSV", loaded=false;
-  var T={
-    en:{msg:"We use Google Analytics cookies only if you accept. Reject and no analytics cookies are set; the site works the same.",accept:"Accept",reject:"Reject",privacy:"Privacy",cookies:"Cookies",label:"Cookie consent"},
-    pl:{msg:"Używamy plików cookie Google Analytics tylko za Twoją zgodą. Po odrzuceniu nie ustawiamy plików cookie analitycznych, a strona działa tak samo.",accept:"Akceptuję",reject:"Odrzucam",privacy:"Prywatność",cookies:"Pliki cookie",label:"Zgoda na pliki cookie"},
-    de:{msg:"Wir verwenden Google-Analytics-Cookies nur mit Ihrer Zustimmung. Bei Ablehnung werden keine Analyse-Cookies gesetzt; die Website funktioniert genauso.",accept:"Akzeptieren",reject:"Ablehnen",privacy:"Datenschutz",cookies:"Cookies",label:"Cookie-Einwilligung"},
-    fr:{msg:"Nous utilisons les cookies Google Analytics uniquement avec votre accord. En cas de refus, aucun cookie d'analyse n'est déposé et le site fonctionne de la même façon.",accept:"Accepter",reject:"Refuser",privacy:"Confidentialité",cookies:"Cookies",label:"Consentement aux cookies"},
-    ar:{msg:"نستخدم ملفات تعريف ارتباط Google Analytics فقط بموافقتك. عند الرفض لا يتم تعيين أي ملفات تحليلات ويعمل الموقع بالطريقة نفسها.",accept:"قبول",reject:"رفض",privacy:"الخصوصية",cookies:"ملفات تعريف الارتباط",label:"الموافقة على ملفات تعريف الارتباط"}
-  };
-  function lang(){var l=(document.documentElement.lang||"en").slice(0,2);return T[l]?l:"en";}
-  function getChoice(){var m=document.cookie.match(new RegExp("(?:^|; )"+KEY+"=(accepted|rejected)"));return m?m[1]:null;}
-  function setChoice(v){document.cookie=KEY+"="+v+"; Max-Age=15552000; Path=/; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"");}
-  function clearGaCookies(){
-    var names=document.cookie.split(";").map(function(c){return c.split("=")[0].trim();});
-    var hosts=["",location.hostname,"."+location.hostname.replace(/^www\./,"")];
-    names.forEach(function(n){
-      if(n==="_ga"||n.indexOf("_ga_")===0||n==="_gid"||n.indexOf("_gat")===0){
-        hosts.forEach(function(h){document.cookie=n+"=; Max-Age=0; Path=/"+(h?"; Domain="+h:"");});
-      }
-    });
-  }
-  function loadGa(){
-    if(loaded)return;loaded=true;
-    window.dataLayer=window.dataLayer||[];
-    window.gtag=function(){dataLayer.push(arguments);};
-    gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted"});
-    gtag("js",new Date());
-    gtag("config",GA_ID,{anonymize_ip:true});
-    var s=document.createElement("script");s.async=true;
-    s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;
-    document.head.appendChild(s);
-  }
-  function el(tag,text,css){var e=document.createElement(tag);if(text)e.textContent=text;if(css)e.style.cssText=css;return e;}
-  var banner=null,reopen=null;
-  function render(){
-    var t=T[lang()];
-    if(banner){banner.querySelector("[data-msg]").textContent=t.msg;
-      banner.querySelector("[data-accept]").textContent=t.accept;
-      banner.querySelector("[data-reject]").textContent=t.reject;
-      banner.querySelector("[data-privacy]").textContent=t.privacy;
-      banner.setAttribute("aria-label",t.label);}
-    if(reopen)reopen.textContent=t.cookies;
-  }
-  function showBanner(){
-    if(banner||!document.body)return;
-    var t=T[lang()];
-    banner=el("div","","position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:640px;margin:0 auto;background:#12142a;color:#eef0f7;border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.5);font:15px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif");
-    banner.setAttribute("role","region");banner.setAttribute("aria-label",t.label);banner.id="ad9ai-cookie-banner";
-    var p=el("p",t.msg,"margin:0 0 12px");p.setAttribute("data-msg","");banner.appendChild(p);
-    var row=el("div","","display:flex;gap:10px;flex-wrap:wrap;align-items:center");
-    var btnCss="flex:1 1 140px;padding:11px 18px;border-radius:999px;border:2px solid #8b7bff;background:#8b7bff;color:#0a0c14;font:inherit;font-weight:800;cursor:pointer";
-    var acc=el("button",t.accept,btnCss);acc.type="button";acc.setAttribute("data-accept","");
-    var rej=el("button",t.reject,btnCss);rej.type="button";rej.setAttribute("data-reject","");
-    acc.addEventListener("click",function(){setChoice("accepted");hideBanner();loadGa();showReopen();});
-    rej.addEventListener("click",function(){setChoice("rejected");clearGaCookies();hideBanner();showReopen();});
-    var link=el("a",t.privacy,"color:#b7adff;font-weight:700");link.href="privacy.html";link.setAttribute("data-privacy","");
-    row.appendChild(acc);row.appendChild(rej);row.appendChild(link);banner.appendChild(row);
-    document.body.appendChild(banner);
-  }
-  function hideBanner(){if(banner){banner.remove();banner=null;}}
-  function showReopen(){
-    if(reopen||!document.body)return;
-    reopen=el("button",T[lang()].cookies,"position:fixed;left:12px;bottom:12px;z-index:9998;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,12,20,.85);color:#eef0f7;font:600 13px system-ui,sans-serif;cursor:pointer");
-    reopen.type="button";reopen.id="ad9ai-cookie-settings";
-    reopen.addEventListener("click",showBanner);
-    document.body.appendChild(reopen);
-  }
-  function init(){
-    var choice=getChoice();
-    if(choice==="accepted")loadGa();
-    if(choice)showReopen();else showBanner();
-    if(window.MutationObserver)new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
-  }
-  if(getChoice()==="accepted")loadGa();
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+ "use strict";
+ var KEY="ad9ai-analytics-consent", GA_ID="G-YMJH37CNSV", loaded=false;
+ var T={
+ en:{msg:"We use Google Analytics cookies only if you accept. Reject and no analytics cookies are set; the site works the same.",accept:"Accept",reject:"Reject",privacy:"Privacy",cookies:"Cookies",label:"Cookie consent"},
+ pl:{msg:"Używamy plików cookie Google Analytics tylko za Twoją zgodą. Po odrzuceniu nie ustawiamy plików cookie analitycznych, a strona działa tak samo.",accept:"Akceptuję",reject:"Odrzucam",privacy:"Prywatność",cookies:"Pliki cookie",label:"Zgoda na pliki cookie"},
+ de:{msg:"Wir verwenden Google-Analytics-Cookies nur mit Ihrer Zustimmung. Bei Ablehnung werden keine Analyse-Cookies gesetzt; die Website funktioniert genauso.",accept:"Akzeptieren",reject:"Ablehnen",privacy:"Datenschutz",cookies:"Cookies",label:"Cookie-Einwilligung"},
+ fr:{msg:"Nous utilisons les cookies Google Analytics uniquement avec votre accord. En cas de refus, aucun cookie d'analyse n'est déposé et le site fonctionne de la même façon.",accept:"Accepter",reject:"Refuser",privacy:"Confidentialité",cookies:"Cookies",label:"Consentement aux cookies"},
+ ar:{msg:"نستخدم ملفات تعريف ارتباط Google Analytics فقط بموافقتك. عند الرفض لا يتم تعيين أي ملفات تحليلات ويعمل الموقع بالطريقة نفسها.",accept:"قبول",reject:"رفض",privacy:"الخصوصية",cookies:"ملفات تعريف الارتباط",label:"الموافقة على ملفات تعريف الارتباط"}
+ };
+ function lang(){var l=(document.documentElement.lang||"en").slice(0,2);return T[l]?l:"en";}
+ function getChoice(){var m=document.cookie.match(new RegExp("(?:^|; )"+KEY+"=(accepted|rejected)"));return m?m[1]:null;}
+ function setChoice(v){document.cookie=KEY+"="+v+"; Max-Age=15552000; Path=/; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"");}
+ function clearGaCookies(){
+ var names=document.cookie.split(";").map(function(c){return c.split("=")[0].trim();});
+ var hosts=["",location.hostname,"."+location.hostname.replace(/^www\./,"")];
+ names.forEach(function(n){
+ if(n==="_ga"||n.indexOf("_ga_")===0||n==="_gid"||n.indexOf("_gat")===0){
+ hosts.forEach(function(h){document.cookie=n+"=; Max-Age=0; Path=/"+(h?"; Domain="+h:"");});
+ }
+ });
+ }
+ function loadGa(){
+ if(loaded)return;loaded=true;
+ window.dataLayer=window.dataLayer||[];
+ window.gtag=function(){dataLayer.push(arguments);};
+ gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted"});
+ gtag("js",new Date());
+ gtag("config",GA_ID,{anonymize_ip:true});
+ var s=document.createElement("script");s.async=true;
+ s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;
+ document.head.appendChild(s);
+ }
+ function el(tag,text,css){var e=document.createElement(tag);if(text)e.textContent=text;if(css)e.style.cssText=css;return e;}
+ var banner=null,reopen=null;
+ function render(){
+ var t=T[lang()];
+ if(banner){banner.querySelector("[data-msg]").textContent=t.msg;
+ banner.querySelector("[data-accept]").textContent=t.accept;
+ banner.querySelector("[data-reject]").textContent=t.reject;
+ banner.querySelector("[data-privacy]").textContent=t.privacy;
+ banner.setAttribute("aria-label",t.label);}
+ if(reopen)reopen.textContent=t.cookies;
+ }
+ function showBanner(){
+ if(banner||!document.body)return;
+ var t=T[lang()];
+ banner=el("div","","position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:640px;margin:0 auto;background:#12142a;color:#eef0f7;border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.5);font:15px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif");
+ banner.setAttribute("role","region");banner.setAttribute("aria-label",t.label);banner.id="ad9ai-cookie-banner";
+ var p=el("p",t.msg,"margin:0 0 12px");p.setAttribute("data-msg","");banner.appendChild(p);
+ var row=el("div","","display:flex;gap:10px;flex-wrap:wrap;align-items:center");
+ var btnCss="flex:1 1 140px;padding:11px 18px;border-radius:999px;border:2px solid #8b7bff;background:#8b7bff;color:#0a0c14;font:inherit;font-weight:800;cursor:pointer";
+ var acc=el("button",t.accept,btnCss);acc.type="button";acc.setAttribute("data-accept","");
+ var rej=el("button",t.reject,btnCss);rej.type="button";rej.setAttribute("data-reject","");
+ acc.addEventListener("click",function(){setChoice("accepted");hideBanner();loadGa();showReopen();});
+ rej.addEventListener("click",function(){setChoice("rejected");clearGaCookies();hideBanner();showReopen();});
+ var link=el("a",t.privacy,"color:#b7adff;font-weight:700");link.href="privacy.html";link.setAttribute("data-privacy","");
+ row.appendChild(acc);row.appendChild(rej);row.appendChild(link);banner.appendChild(row);
+ document.body.appendChild(banner);
+ }
+ function hideBanner(){if(banner){banner.remove();banner=null;}}
+ function showReopen(){
+ if(reopen||!document.body)return;
+ reopen=el("button",T[lang()].cookies,"position:fixed;left:12px;bottom:12px;z-index:9998;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,12,20,.85);color:#eef0f7;font:600 13px system-ui,sans-serif;cursor:pointer");
+ reopen.type="button";reopen.id="ad9ai-cookie-settings";
+ reopen.addEventListener("click",showBanner);
+ document.body.appendChild(reopen);
+ }
+ function init(){
+ var choice=getChoice();
+ if(choice==="accepted")loadGa();
+ if(choice)showReopen();else showBanner();
+ if(window.MutationObserver)new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+ }
+ if(getChoice()==="accepted")loadGa();
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 </script>
 </head>
@@ -245,391 +245,391 @@ nav{flex-wrap:wrap}
 <a class="skip" href="#demo">Skip to the demo</a>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="wrap">
-  <nav aria-label="Main">
-    <a class="logo" href="#top" aria-label="AD9AI home">AD<b>9</b>AI<small>Chatbots for e-commerce</small></a>
-    <div class="navlinks">
-      <a href="#demo">Try the demo</a>
-      <a href="#pilot">Free pilot</a>
-      <a href="#services">Services</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-      <a class="btn small" href="#contact">Get my free demo</a>
-    </div>
-  </nav>
+ <nav aria-label="Main">
+ <a class="logo" href="#top" aria-label="AD9AI home">AD<b>9</b>AI<small>Chatbots for e-commerce</small></a>
+ <div class="navlinks">
+ <a href="#demo">Try the demo</a>
+ <a href="#pilot">Free pilot</a>
+ <a href="#services">Services</a>
+ <a href="#pricing">Pricing</a>
+ <a href="#faq">FAQ</a>
+ <a class="btn small" href="#contact">Get my free demo</a>
+ </div>
+ </nav>
 
-  <header class="hero" id="top">
-    <div>
-      <span class="tag"><b>Free 7-day pilot</b> · Warsaw · AI for e-commerce</span>
-      <h1>Your store answers customers. <em>Even at 2 a.m.</em></h1>
-      <p class="lead">AD9AI builds an AI chatbot for your e-commerce store that answers delivery, returns, product and order questions <strong>around the clock, in your customer's language</strong> — and hands over to a human when it should.</p>
-      <div class="cta">
-        <a class="btn" href="#contact">Get a free demo for my store</a>
-        <a class="btn ghost" href="#demo">Try the demo bot ↓</a>
-      </div>
-      <p class="micro">Free demo built from <b>your</b> products and policies, then a <b>free 7-day pilot</b>. You decide after you see the summary.</p>
-      <ul class="trust">
-        <li>EN · PL · DE · FR · AR</li>
-        <li>Human handover, no guessing</li>
-        <li>Built for e-commerce stores and online shops</li>
-        <li>No tech skills needed</li>
-      </ul>
-      <nav class="socials" aria-label="AI Crafters social media">
-        <span>Follow AI Crafters:</span>
-        <a href="https://www.youtube.com/@AICraftersAI" target="_blank" rel="noopener" aria-label="AI Crafters on YouTube (@AICraftersAI)">▶ YouTube</a>
-        <a href="https://www.instagram.com/aicraftersai/" target="_blank" rel="noopener" aria-label="AI Crafters on Instagram (@aicraftersai)">◎ Instagram</a>
-        <a href="https://www.tiktok.com/@aicraftersai" target="_blank" rel="noopener" aria-label="AI Crafters on TikTok (@aicraftersai)">♪ TikTok</a>
-      </nav>
-    </div>
+ <header class="hero" id="top">
+ <div>
+ <span class="tag"><b>Free 7-day pilot</b> · Warsaw · AI for e-commerce</span>
+ <h1>Your store answers customers. <em>Even at 2 a.m.</em></h1>
+ <p class="lead">AD9AI builds an AI chatbot for your e-commerce store that answers delivery, returns, product and order questions <strong>around the clock, in your customer's language</strong> — and hands over to a human when it should.</p>
+ <div class="cta">
+ <a class="btn" href="#contact">Get a free demo for my store</a>
+ <a class="btn ghost" href="#demo">Try the demo bot ↓</a>
+ </div>
+ <p class="micro">Free demo built from <b>your</b> products and policies, then a <b>free 7-day pilot</b>. You decide after you see the summary.</p>
+ <ul class="trust">
+ <li>EN · PL · DE · FR · AR</li>
+ <li>Human handover, no guessing</li>
+ <li>Built for e-commerce stores and online shops</li>
+ <li>No tech skills needed</li>
+ </ul>
+ <nav class="socials" aria-label="AI Crafters social media">
+ <span>Follow AI Crafters:</span>
+ <a href="https://www.youtube.com/@AICraftersAI" target="_blank" rel="noopener" aria-label="AI Crafters on YouTube (@AICraftersAI)">YouTube</a>
+ <a href="https://www.instagram.com/aicraftersai/" target="_blank" rel="noopener" aria-label="AI Crafters on Instagram (@aicraftersai)">Instagram</a>
+ <a href="https://www.tiktok.com/@aicraftersai" target="_blank" rel="noopener" aria-label="AI Crafters on TikTok (@aicraftersai)">TikTok</a>
+ </nav>
+ </div>
 
-    <div class="demo" id="demo" aria-label="Interactive fictional chatbot demo">
-      <div class="demo-head">
-        <div class="avatar" aria-hidden="true">9</div>
-        <div><b>Luna Skin assistant</b><span><span class="dot" aria-hidden="true"></span>Online · answers in seconds</span></div>
-        <span class="fictional">Fictional demo</span>
-      </div>
-      <div class="chatlog" id="chatlog" role="log" aria-live="polite" aria-label="Demo conversation"></div>
-      <div class="chips" aria-label="Example questions">
-        <button class="chip" type="button" data-q="Do you deliver on Saturday?">🚚 Saturday delivery?</button>
-        <button class="chip" type="button" data-q="How do returns work?">↩️ Returns</button>
-        <button class="chip" type="button" data-q="Which cream is good for sensitive skin?">🧴 Sensitive skin</button>
-        <button class="chip" type="button" data-q="Where is my order?">📦 My order</button>
-        <button class="chip" type="button" data-q="I want to talk to a human">🙋 Talk to a human</button>
-      </div>
-      <form class="chatform" id="chatform">
-        <label class="skip" for="chatinput">Ask the demo chatbot a question</label>
-        <input id="chatinput" type="text" autocomplete="off" placeholder="Ask about delivery, returns, products…">
-        <button class="btn small" type="submit">Send</button>
-      </form>
-      <p class="demo-note">Luna Skin is a fictional beauty shop, made up to show how it works. Your bot is trained on your real products, prices and policies.</p>
-    </div>
-  </header>
+ <div class="demo" id="demo" aria-label="Interactive fictional chatbot demo">
+ <div class="demo-head">
+ <div class="avatar" aria-hidden="true">9</div>
+ <div><b>Luna Skin assistant</b><span><span class="dot" aria-hidden="true"></span>Online · answers in seconds</span></div>
+ <span class="fictional">Fictional demo</span>
+ </div>
+ <div class="chatlog" id="chatlog" role="log" aria-live="polite" aria-label="Demo conversation"></div>
+ <div class="chips" aria-label="Example questions">
+ <button class="chip" type="button" data-q="Do you deliver on Saturday?"> Saturday delivery?</button>
+ <button class="chip" type="button" data-q="How do returns work?">↩️ Returns</button>
+ <button class="chip" type="button" data-q="Which cream is good for sensitive skin?"> Sensitive skin</button>
+ <button class="chip" type="button" data-q="Where is my order?"> My order</button>
+ <button class="chip" type="button" data-q="I want to talk to a human">Talk to a human</button>
+ </div>
+ <form class="chatform" id="chatform">
+ <label class="skip" for="chatinput">Ask the demo chatbot a question</label>
+ <input id="chatinput" type="text" autocomplete="off" placeholder="Ask about delivery, returns, products…">
+ <button class="btn small" type="submit">Send</button>
+ </form>
+ <p class="demo-note">Luna Skin is a fictional beauty shop, made up to show how it works. Your bot is trained on your real products, prices and policies.</p>
+ </div>
+ </header>
 
-  <main>
+ <main>
 
-  <section id="services" aria-labelledby="services-h">
-    <h2 id="services-h">More ways AD9AI helps your store</h2>
-    <p class="sub">The chatbot is the easiest first step. These are the other doors — each with a clear starting price:</p>
-    <div class="services-grid">
-      <a class="svc" href="websites.html"><div class="icon" aria-hidden="true">🧊</div><h3>3D Websites</h3><p>A storefront that moves — interactive 3D design on your own custom domain, chatbot built in.</p><p class="from">From 5,490 PLN netto + VAT one-off</p><span class="go">See 3D Websites →</span></a>
-      <a class="svc" href="branding.html"><div class="icon" aria-hidden="true">🎨</div><h3>Branding</h3><p>Logo + identity that looks premium: colours, fonts, social kit, packaging-ready files.</p><p class="from">From 2,990 PLN netto + VAT one-off</p><span class="go">See Branding →</span></a>
-      <a class="svc" href="software.html"><div class="icon" aria-hidden="true">🖥️</div><h3>Control Software</h3><p>Update your site, products and prices yourself from a simple dashboard — no code.</p><p class="from">From 5,990 PLN netto + VAT + 599 PLN/month</p><span class="go">See Control Software →</span></a>
-      <a class="svc" href="outreach.html"><div class="icon" aria-hidden="true">🎯</div><h3>AI Outreach</h3><p>Find + message the right stores: audited, personalised outreach in 5 languages.</p><p class="from">From 1,990 PLN netto + VAT + 2,990 PLN/month</p><span class="go">See AI Outreach →</span></a>
-    </div>
-    <p class="micro" style="margin-top:16px">Bundle: <b>Website + Chatbot + Branding from 9,990 PLN netto + VAT + 999 PLN/month</b> — the full store upgrade, less than buying separately.</p>
-  </section>
+ <section id="services" aria-labelledby="services-h">
+ <h2 id="services-h">More ways AD9AI helps your store</h2>
+ <p class="sub">The chatbot is the easiest first step. These are the other doors — each with a clear starting price:</p>
+ <div class="services-grid">
+ <a class="svc" href="websites.html"><div class="icon" aria-hidden="true">01</div><h3>3D Websites</h3><p>A storefront that moves — interactive 3D design on your own custom domain, chatbot built in.</p><p class="from">From 5,490 PLN netto + VAT one-off</p><span class="go">See 3D Websites →</span></a>
+ <a class="svc" href="branding.html"><div class="icon" aria-hidden="true">02</div><h3>Branding</h3><p>Logo + identity that looks premium: colours, fonts, social kit, packaging-ready files.</p><p class="from">From 2,990 PLN netto + VAT one-off</p><span class="go">See Branding →</span></a>
+ <a class="svc" href="software.html"><div class="icon" aria-hidden="true">03</div><h3>Control Software</h3><p>Update your site, products and prices yourself from a simple dashboard — no code.</p><p class="from">From 5,990 PLN netto + VAT + 599 PLN/month</p><span class="go">See Control Software →</span></a>
+ <a class="svc" href="outreach.html"><div class="icon" aria-hidden="true">04</div><h3>AI Outreach</h3><p>Find + message the right stores: audited, personalised outreach in 5 languages.</p><p class="from">From 1,990 PLN netto + VAT + 2,990 PLN/month</p><span class="go">See AI Outreach →</span></a>
+ </div>
+ <p class="micro" style="margin-top:16px">Bundle: <b>Website + Chatbot + Branding from 9,990 PLN netto + VAT + 999 PLN/month</b> — the full store upgrade, less than buying separately.</p>
+ </section>
 
-  <section id="pain" aria-labelledby="pain-h">
-    <h2 id="pain-h">The questions never stop. <em>Your day should.</em></h2>
-    <p class="sub">Every unanswered message is a customer deciding between you and the shop that replied first. These are the conversations a chatbot takes off your plate:</p>
-    <div class="grid">
-      <article class="card"><div class="icon" aria-hidden="true">🌙</div><h3>Night questions</h3><p>“Do you deliver on Saturday?” at 2 a.m. The bot answers in seconds instead of the customer waiting — or leaving — until morning.</p></article>
-      <article class="card"><div class="icon" aria-hidden="true">💬</div><h3>The same DMs, daily</h3><p>Delivery times, return rules, “is it good for sensitive skin?” — answered instantly, the same correct way, every time.</p></article>
-      <article class="card"><div class="icon" aria-hidden="true">🛒</div><h3>Almost-bought carts</h3><p>A question at checkout is a sale asking for help. A fast, helpful answer at that moment saves orders you never knew you lost.</p></article>
-      <article class="card"><div class="icon" aria-hidden="true">🌍</div><h3>Customers in 5 languages</h3><p>English, Polish, German, French and Arabic. Customers ask in their own words and get an answer in their own language.</p></article>
-    </div>
-  </section>
+ <section id="pain" aria-labelledby="pain-h">
+ <h2 id="pain-h">The questions never stop. <em>Your day should.</em></h2>
+ <p class="sub">Every unanswered message is a customer deciding between you and the shop that replied first. These are the conversations a chatbot takes off your plate:</p>
+ <div class="grid">
+ <article class="card"><div class="icon" aria-hidden="true">05</div><h3>Night questions</h3><p>“Do you deliver on Saturday?” at 2 a.m. The bot answers in seconds instead of the customer waiting — or leaving — until morning.</p></article>
+ <article class="card"><div class="icon" aria-hidden="true">06</div><h3>The same DMs, daily</h3><p>Delivery times, return rules, “is it good for sensitive skin?” — answered instantly, the same correct way, every time.</p></article>
+ <article class="card"><div class="icon" aria-hidden="true">07</div><h3>Almost-bought carts</h3><p>A question at checkout is a sale asking for help. A fast, helpful answer at that moment saves orders you never knew you lost.</p></article>
+ <article class="card"><div class="icon" aria-hidden="true">08</div><h3>Customers in 5 languages</h3><p>English, Polish, German, French and Arabic. Customers ask in their own words and get an answer in their own language.</p></article>
+ </div>
+ </section>
 
-  <section id="what" aria-labelledby="what-h">
-    <h2 id="what-h">What AD9AI builds for you</h2>
-    <p class="sub">One job, done well: answering your customers so you don't have to — day and night.</p>
-    <div class="grid">
-      <article class="card">
-        <h3>🤖 E-commerce chatbot</h3>
-        <p>A custom assistant for your store, trained on what you actually sell.</p>
-        <ul>
-          <li>Trained on your products, prices and policies</li>
-          <li>Delivery, returns, product advice, order questions</li>
-          <li>Multilingual replies: EN · PL · DE · FR · AR</li>
-          <li>Never guesses — takes a message or hands over to you</li>
-          <li>Free demo built for your store before you commit</li>
-        </ul>
-      </article>
-    </div>
-  </section>
+ <section id="what" aria-labelledby="what-h">
+ <h2 id="what-h">What AD9AI builds for you</h2>
+ <p class="sub">One job, done well: answering your customers so you don't have to — day and night.</p>
+ <div class="grid">
+ <article class="card">
+ <h3> E-commerce chatbot</h3>
+ <p>A custom assistant for your store, trained on what you actually sell.</p>
+ <ul>
+ <li>Trained on your products, prices and policies</li>
+ <li>Delivery, returns, product advice, order questions</li>
+ <li>Multilingual replies: EN · PL · DE · FR · AR</li>
+ <li>Never guesses — takes a message or hands over to you</li>
+ <li>Free demo built for your store before you commit</li>
+ </ul>
+ </article>
+ </div>
+ </section>
 
-  <section id="pilot" aria-labelledby="pilot-h">
-    <h2 id="pilot-h">Start free. <em>Decide with data.</em></h2>
-    <p class="sub">No big upfront commitment and no pressure. You see the bot working on your own store first — that is the whole pitch.</p>
-    <div class="steps">
-      <div class="step"><b>Tell us about your store</b><span>Send your store link and the questions customers ask you most. Two minutes, using the form below.</span></div>
-      <div class="step"><b><span class="free">Free</span> demo, built for you</b><span>We build a demo chatbot from your products and policies so you can test real answers yourself.</span></div>
-      <div class="step"><b><span class="free">Free</span> 7-day pilot</b><span>The bot answers real customer questions for a week, with human handover whenever it is unsure.</span></div>
-      <div class="step"><b>Summary, then you decide</b><span>You get a clear summary of what it handled. Continue only if the numbers make sense for your store.</span></div>
-    </div>
-    <p class="micro" style="margin-top:20px">Came from a video? Comment or DM <b>“BOT”</b> to AI Crafters on <a href="https://www.youtube.com/@AICraftersAI" target="_blank" rel="noopener" aria-label="AI Crafters on YouTube (@AICraftersAI)">YouTube</a>, <a href="https://www.instagram.com/aicraftersai/" target="_blank" rel="noopener" aria-label="AI Crafters on Instagram (@aicraftersai)">Instagram</a> or <a href="https://www.tiktok.com/@aicraftersai" target="_blank" rel="noopener" aria-label="AI Crafters on TikTok (@aicraftersai)">TikTok</a>, <a href="#demo">try the demo above</a>, or <a href="#contact">book your free demo with the 2-minute form ↓</a></p>
-  </section>
+ <section id="pilot" aria-labelledby="pilot-h">
+ <h2 id="pilot-h">Start free. <em>Decide with data.</em></h2>
+ <p class="sub">No big upfront commitment and no pressure. You see the bot working on your own store first — that is the whole pitch.</p>
+ <div class="steps">
+ <div class="step"><b>Tell us about your store</b><span>Send your store link and the questions customers ask you most. Two minutes, using the form below.</span></div>
+ <div class="step"><b><span class="free">Free</span> demo, built for you</b><span>We build a demo chatbot from your products and policies so you can test real answers yourself.</span></div>
+ <div class="step"><b><span class="free">Free</span> 7-day pilot</b><span>The bot answers real customer questions for a week, with human handover whenever it is unsure.</span></div>
+ <div class="step"><b>Summary, then you decide</b><span>You get a clear summary of what it handled. Continue only if the numbers make sense for your store.</span></div>
+ </div>
+ <p class="micro" style="margin-top:20px">Came from a video? Comment or DM <b>“BOT”</b> to AI Crafters on <a href="https://www.youtube.com/@AICraftersAI" target="_blank" rel="noopener" aria-label="AI Crafters on YouTube (@AICraftersAI)">YouTube</a>, <a href="https://www.instagram.com/aicraftersai/" target="_blank" rel="noopener" aria-label="AI Crafters on Instagram (@aicraftersai)">Instagram</a> or <a href="https://www.tiktok.com/@aicraftersai" target="_blank" rel="noopener" aria-label="AI Crafters on TikTok (@aicraftersai)">TikTok</a>, <a href="#demo">try the demo above</a>, or <a href="#contact">book your free demo with the 2-minute form ↓</a></p>
+ </section>
 
-  <section id="languages" aria-labelledby="lang-h">
-    <h2 id="lang-h">Five languages, one assistant</h2>
-    <p class="sub">Reach customers and prospects in the language they actually use — with a human checking the answers that matter. AI drafts, a human checks.</p>
-    <div class="langs"><span>🇬🇧 English</span><span>🇵🇱 Polski</span><span>🇩🇪 Deutsch</span><span>🇫🇷 Français</span><span>العربية</span></div>
-  </section>
+ <section id="languages" aria-labelledby="lang-h">
+ <h2 id="lang-h">Five languages, one assistant</h2>
+ <p class="sub">Reach customers and prospects in the language they actually use — with a human checking the answers that matter. AI drafts, a human checks.</p>
+ <div class="langs"><span> English</span><span> Polski</span><span> Deutsch</span><span> Français</span><span>العربية</span></div>
+ </section>
 
-  <section aria-labelledby="pl-h">
-    <div class="pl" lang="pl">
-      <h2 id="pl-h">Masz sklep internetowy w Polsce?</h2>
-      <p>Zbudujemy dla Twojego sklepu chatbota, który odpowiada klientom po polsku (i w 4 innych językach) przez całą dobę — o dostawie, zwrotach i produktach. Najpierw darmowe demo na Twoich produktach, potem darmowy 7-dniowy pilotaż. Decydujesz po podsumowaniu.</p>
-      <a class="btn" href="mailto:aatif.ad9ai@gmail.com?subject=Darmowe%20demo%20chatbota%20AD9AI%20dla%20mojego%20sklepu&amp;body=Cze%C5%9B%C4%87%20AD9AI%2C%0A%0AM%C3%B3j%20sklep%3A%20%0ASprzedaj%C4%99%3A%20%0ANajcz%C4%99stsze%20pytania%20klient%C3%B3w%3A%20%0A%0AProsz%C4%99%20o%20darmowe%20demo%20i%207-dniowy%20pilota%C5%BC.">Poproś o darmowe demo</a>
-    </div>
-  </section>
-
-
-  <section id="pricing" aria-labelledby="pricing-h">
-    <div class="pricebox">
-      <h2 id="pricing-h">Chatbot pricing — simple and honest</h2>
-      <p class="big">Free demo in 1 day · Free 7-day pilot · then from 2,490 PLN netto + VAT setup + 749 PLN/month</p>
-      <p>The monthly plan covers the AI answering costs, hosting, updates to your products/policies and support. No long contract: if it does not earn its keep after the pilot summary, you stop. Final quote confirmed before anything is charged.</p>
-      <a class="btn" href="#contact">Start with the free demo</a>
-    </div>
-  </section>
-
-  <section id="faq" aria-labelledby="faq-h">
-    <h2 id="faq-h">Questions, answered honestly</h2>
-    <p class="sub">No fake testimonials, no invented numbers. This is exactly how it works:</p>
-    <details><summary>What does the free 7-day pilot include?</summary><p>We build a demo chatbot trained on your products and policies, you test it, then it answers real customer questions for 7 days. At the end you get a summary of what it handled and you decide whether to continue. No obligation to continue.</p></details>
-    <details><summary>What happens when the chatbot doesn't know the answer?</summary><p>It does not guess. It takes a message with the customer's question and contact details so a human can answer, and it can hand over to a person during your working hours.</p></details>
-    <details><summary>Which languages does it speak?</summary><p>English, Polish, German, French and Arabic. Customers ask in their own language and get an answer in the same language.</p></details>
-    <details><summary>Do I need technical skills?</summary><p>No. AD9AI builds and configures the chatbot for your store. You review the answers it gives and tell us what to adjust — that is your whole job.</p></details>
-    <details><summary>Is the demo on this page a real store?</summary><p>No. Luna Skin is a fictional beauty shop created only to show how the chatbot answers delivery, returns, product and order questions. Your demo is built from your own store's products and policies.</p></details>
-    <details><summary>What does it cost after the pilot?</summary><p>The demo (built within 1 day) and the 7-day pilot are free. After that: from 2,490 PLN netto + VAT one-off setup + 749 PLN/month, covering the paid AI/platform software, hosting, product/policy updates and support (up to 1,000 conversations/month). Final quote confirmed after the pilot summary, before anything is charged. No long contract: if it does not earn its keep, you stop.</p></details>
-  </section>
-
-  <section id="contact" aria-labelledby="contact-h">
-    <div class="contact-card">
-      <h2 id="contact-h">Get your free demo</h2>
-      <p class="sub" style="margin-bottom:18px">Tell us about your store and hit send — it comes straight to us, no email app needed. We reply with your demo plan — no spam, no obligation.</p>
-      <form class="lead" id="leadform">
-        <div class="field">
-          <label for="store">Your store link <span>(website or Instagram)</span></label>
-          <input id="store" type="text" inputmode="url" placeholder="e.g. yourstore.pl or @yourstore" autocomplete="url">
-        </div>
-        <div class="field">
-          <label for="sell">What do you sell?</label>
-          <input id="sell" type="text" placeholder="e.g. clothing, electronics, home goods">
-        </div>
-        <div class="field">
-          <label for="name">Your name <span>(optional)</span></label>
-          <input id="name" type="text" placeholder="e.g. Anna" autocomplete="name">
-        </div>
-        <div class="field">
-          <label for="email">Your email <span>(so we can reply)</span></label>
-          <input id="email" type="email" placeholder="e.g. anna@yourstore.pl" autocomplete="email">
-        </div>
-        <div class="field full">
-          <label for="pain">Biggest customer-question pain <span>(optional)</span></label>
-          <textarea id="pain" placeholder="e.g. Customers ask about Saturday delivery and returns every night, and I answer everything myself."></textarea>
-        </div>
-        <input type="text" id="honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;padding:0;margin:-1px">
-        <div class="form-actions">
-          <button class="btn" type="submit" id="sendbtn">✉️ Send &amp; get my free demo</button>
-          <a class="btn ghost" href="https://www.youtube.com/@AICraftersAI" target="_blank" rel="noopener" aria-label="Watch AI Crafters on YouTube (@AICraftersAI)">▶ Watch AI Crafters</a>
-        </div>
-      </form>
-      <p id="formstatus" role="status" aria-live="polite" style="margin:14px 0 0;font-weight:700"></p>
-      <p class="copyrow">Prefer email? Write to <b>aatif.ad9ai@gmail.com</b> <button type="button" id="copyemail">Copy email</button> <span id="copied" role="status" aria-live="polite"></span></p>
-    </div>
-  </section>
+ <section aria-labelledby="pl-h">
+ <div class="pl" lang="pl">
+ <h2 id="pl-h">Masz sklep internetowy w Polsce?</h2>
+ <p>Zbudujemy dla Twojego sklepu chatbota, który odpowiada klientom po polsku (i w 4 innych językach) przez całą dobę — o dostawie, zwrotach i produktach. Najpierw darmowe demo na Twoich produktach, potem darmowy 7-dniowy pilotaż. Decydujesz po podsumowaniu.</p>
+ <a class="btn" href="mailto:aatif.ad9ai@gmail.com?subject=Darmowe%20demo%20chatbota%20AD9AI%20dla%20mojego%20sklepu&amp;body=Cze%C5%9B%C4%87%20AD9AI%2C%0A%0AM%C3%B3j%20sklep%3A%20%0ASprzedaj%C4%99%3A%20%0ANajcz%C4%99stsze%20pytania%20klient%C3%B3w%3A%20%0A%0AProsz%C4%99%20o%20darmowe%20demo%20i%207-dniowy%20pilota%C5%BC.">Poproś o darmowe demo</a>
+ </div>
+ </section>
 
 
-  </main>
+ <section id="pricing" aria-labelledby="pricing-h">
+ <div class="pricebox">
+ <h2 id="pricing-h">Chatbot pricing — simple and honest</h2>
+ <p class="big">Free demo in 1 day · Free 7-day pilot · then from 2,490 PLN netto + VAT setup + 749 PLN/month</p>
+ <p>The monthly plan covers the AI answering costs, hosting, updates to your products/policies and support. No long contract: if it does not earn its keep after the pilot summary, you stop. Final quote confirmed before anything is charged.</p>
+ <a class="btn" href="#contact">Start with the free demo</a>
+ </div>
+ </section>
 
-  <footer>
-    <span>© AD9AI · Warsaw, Poland</span>
-    <span><a href="./">AI Chatbot</a> · <a href="websites.html">3D Websites</a> · <a href="branding.html">Branding</a> · <a href="software.html">Control Software</a> · <a href="outreach.html">AI Outreach</a></span>
-    <span>AI Crafters: <a href="https://www.youtube.com/@AICraftersAI" target="_blank" rel="noopener" aria-label="AI Crafters on YouTube (@AICraftersAI)">▶ YouTube</a> · <a href="https://www.instagram.com/aicraftersai/" target="_blank" rel="noopener" aria-label="AI Crafters on Instagram (@aicraftersai)">◎ Instagram</a> · <a href="https://www.tiktok.com/@aicraftersai" target="_blank" rel="noopener" aria-label="AI Crafters on TikTok (@aicraftersai)">♪ TikTok</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:aatif.ad9ai@gmail.com?subject=AD9AI%20free%20demo">aatif.ad9ai@gmail.com</a></span>
-    <span style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><a href="https://fazier.com" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=default" alt="Launched on Fazier" width="180" height="54" loading="lazy"></a><a href="https://www.producthunt.com/products/ad9ai?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-ad9ai" target="_blank" rel="noopener"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1365330&theme=dark" alt="AD9AI on Product Hunt" width="250" height="54" loading="lazy"></a></span>
-  </footer>
+ <section id="faq" aria-labelledby="faq-h">
+ <h2 id="faq-h">Questions, answered honestly</h2>
+ <p class="sub">No fake testimonials, no invented numbers. This is exactly how it works:</p>
+ <details><summary>What does the free 7-day pilot include?</summary><p>We build a demo chatbot trained on your products and policies, you test it, then it answers real customer questions for 7 days. At the end you get a summary of what it handled and you decide whether to continue. No obligation to continue.</p></details>
+ <details><summary>What happens when the chatbot doesn't know the answer?</summary><p>It does not guess. It takes a message with the customer's question and contact details so a human can answer, and it can hand over to a person during your working hours.</p></details>
+ <details><summary>Which languages does it speak?</summary><p>English, Polish, German, French and Arabic. Customers ask in their own language and get an answer in the same language.</p></details>
+ <details><summary>Do I need technical skills?</summary><p>No. AD9AI builds and configures the chatbot for your store. You review the answers it gives and tell us what to adjust — that is your whole job.</p></details>
+ <details><summary>Is the demo on this page a real store?</summary><p>No. Luna Skin is a fictional beauty shop created only to show how the chatbot answers delivery, returns, product and order questions. Your demo is built from your own store's products and policies.</p></details>
+ <details><summary>What does it cost after the pilot?</summary><p>The demo (built within 1 day) and the 7-day pilot are free. After that: from 2,490 PLN netto + VAT one-off setup + 749 PLN/month, covering the paid AI/platform software, hosting, product/policy updates and support (up to 1,000 conversations/month). Final quote confirmed after the pilot summary, before anything is charged. No long contract: if it does not earn its keep, you stop.</p></details>
+ </section>
+
+ <section id="contact" aria-labelledby="contact-h">
+ <div class="contact-card">
+ <h2 id="contact-h">Get your free demo</h2>
+ <p class="sub" style="margin-bottom:18px">Tell us about your store and hit send — it comes straight to us, no email app needed. We reply with your demo plan — no spam, no obligation.</p>
+ <form class="lead" id="leadform">
+ <div class="field">
+ <label for="store">Your store link <span>(website or Instagram)</span></label>
+ <input id="store" type="text" inputmode="url" placeholder="e.g. yourstore.pl or @yourstore" autocomplete="url">
+ </div>
+ <div class="field">
+ <label for="sell">What do you sell?</label>
+ <input id="sell" type="text" placeholder="e.g. clothing, electronics, home goods">
+ </div>
+ <div class="field">
+ <label for="name">Your name <span>(optional)</span></label>
+ <input id="name" type="text" placeholder="e.g. Anna" autocomplete="name">
+ </div>
+ <div class="field">
+ <label for="email">Your email <span>(so we can reply)</span></label>
+ <input id="email" type="email" placeholder="e.g. anna@yourstore.pl" autocomplete="email">
+ </div>
+ <div class="field full">
+ <label for="pain">Biggest customer-question pain <span>(optional)</span></label>
+ <textarea id="pain" placeholder="e.g. Customers ask about Saturday delivery and returns every night, and I answer everything myself."></textarea>
+ </div>
+ <input type="text" id="honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;padding:0;margin:-1px">
+ <div class="form-actions">
+ <button class="btn" type="submit" id="sendbtn">Send &amp; get my free demo</button>
+ <a class="btn ghost" href="https://www.youtube.com/@AICraftersAI" target="_blank" rel="noopener" aria-label="Watch AI Crafters on YouTube (@AICraftersAI)">Watch AI Crafters</a>
+ </div>
+ </form>
+ <p id="formstatus" role="status" aria-live="polite" style="margin:14px 0 0;font-weight:700"></p>
+ <p class="copyrow">Prefer email? Write to <b>aatif.ad9ai@gmail.com</b> <button type="button" id="copyemail">Copy email</button> <span id="copied" role="status" aria-live="polite"></span></p>
+ </div>
+ </section>
+
+
+ </main>
+
+ <footer>
+ <span>© AD9AI · Warsaw, Poland</span>
+ <span><a href="./">AI Chatbot</a> · <a href="websites.html">3D Websites</a> · <a href="branding.html">Branding</a> · <a href="software.html">Control Software</a> · <a href="outreach.html">AI Outreach</a></span>
+ <span>AI Crafters: <a href="https://www.youtube.com/@AICraftersAI" target="_blank" rel="noopener" aria-label="AI Crafters on YouTube (@AICraftersAI)">YouTube</a> · <a href="https://www.instagram.com/aicraftersai/" target="_blank" rel="noopener" aria-label="AI Crafters on Instagram (@aicraftersai)">Instagram</a> · <a href="https://www.tiktok.com/@aicraftersai" target="_blank" rel="noopener" aria-label="AI Crafters on TikTok (@aicraftersai)">TikTok</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:aatif.ad9ai@gmail.com?subject=AD9AI%20free%20demo">aatif.ad9ai@gmail.com</a></span>
+ <span style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><a href="https://fazier.com" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=default" alt="Launched on Fazier" width="180" height="54" loading="lazy"></a><a href="https://www.producthunt.com/products/ad9ai?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-ad9ai" target="_blank" rel="noopener"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1365330&theme=dark" alt="AD9AI on Product Hunt" width="250" height="54" loading="lazy"></a></span>
+ </footer>
 </div>
 
 <div class="sticky-cta"><a class="btn" href="#contact">Get my free demo + 7-day pilot</a></div>
 
 <script>
 (function(){
-  "use strict";
-  /* ---------- Fictional demo chatbot (scripted, offline, no API) ---------- */
-  var log=document.getElementById('chatlog');
-  var form=document.getElementById('chatform');
-  var input=document.getElementById('chatinput');
-  function add(text,who){
-    var d=document.createElement('div');
-    d.className='msg '+who; d.textContent=text;
-    log.appendChild(d); log.scrollTop=log.scrollHeight;
-    return d;
-  }
-  var RULES=[
-    {k:['human','person','agent','someone','talk to','człowiek','czlowiek'],a:"Of course — I'll hand you over to a human from the Luna Skin team. 🌿\nPlease leave your name and email here, and they'll reply during working hours (Mon–Fri, 9:00–17:00). Anything urgent about an order? Add your order number and they'll see it first."},
-    {k:['saturday','weekend','sobot'],a:"Yes! 🚚 Orders placed before Friday 14:00 are delivered on Saturday in Poland. Orders after that arrive on Monday. You'll get a tracking link by email as soon as your parcel ships."},
-    {k:['deliver','shipping','ship','arrive','how long','dostaw','wysył','wysyl'],a:"Delivery in Poland takes 1–2 working days and costs 14.99 zł — free for orders over 199 zł. 🚚\nOrder before 14:00 and it ships the same day. Want me to check a specific product's availability?"},
-    {k:['return','refund','exchange','zwrot'],a:"Easy returns, no stress ↩️ You have 30 days to return an unopened product for a full refund. Start the return from the link in your order email, send it back with the prepaid label, and the refund lands within 5 working days of us receiving it."},
-    {k:['sensitive','skin','cream','moistur','serum','dry','oily','acne','product','recommend','skór','skor','krem'],a:"For sensitive skin, most customers start with our fictional Calm Cream (89 zł) — fragrance-free, with panthenol, made for daily use morning and evening. 🧴\nIf your skin is also dry, pair it with the Gentle Milk Cleanser. Want the routine in 3 steps?"},
-    {k:['order','track','parcel','package','where is','zamów','zamow','pacz'],a:"I can check that for you 📦 Please share your order number (it looks like LS-1234) and the email you ordered with. In this fictional demo I can't see real orders — in your store, the bot checks the real status automatically."},
-    {k:['price','cost','how much','cena','ile koszt'],a:"Our fictional bestsellers: Calm Cream 89 zł, Gentle Milk Cleanser 64 zł, and the duo set 139 zł (instead of 153 zł). Delivery is free over 199 zł. Want help choosing?"},
-    {k:['discount','promo','code','offer','rabat'],a:"Good news 🎁 First orders get 10% off with the code WELCOME10 in this fictional demo. In your store, the bot can share your real offers — and only the ones you approve."},
-    {k:['open','hours','when','godzin'],a:"The online shop is open 24/7 — that's the point of me. 😊 The human team replies Mon–Fri, 9:00–17:00 Warsaw time."},
-    {k:['hello','hi','hey','cześć','czesc','dzień dobry'],a:"Hello! 👋 I'm the Luna Skin assistant (fictional demo). Ask me about delivery, returns, products for your skin, or your order — or tap a question below."},
-    {k:['thank','thanks','dzięk','dziek'],a:"You're very welcome! 🌿 Anything else about delivery, returns or choosing a product?"}
-  ];
-  var FALLBACK="Good question — in a real store I'd answer that from your products and policies. In this fictional demo I know most about delivery, returns, sensitive-skin products and orders.\nIf I ever don't know, I don't guess: I take a message for a human. Want to try one of the questions below, or talk to a human?";
-  function reply(q){
-    var s=q.toLowerCase();
-    for(var i=0;i<RULES.length;i++){
-      for(var j=0;j<RULES[i].k.length;j++){
-        if(s.indexOf(RULES[i].k[j])!==-1) return RULES[i].a;
-      }
-    }
-    return FALLBACK;
-  }
-  function ask(q){
-    if(!q||!q.trim())return;
-    add(q.trim(),'user');
-    var t=add('•••','bot typing');
-    setTimeout(function(){ t.remove(); add(reply(q),'bot'); },650);
-  }
-  add("Hi! 👋 I'm the Luna Skin assistant — a fictional demo of an AD9AI chatbot.\nAsk me about Saturday delivery, returns, or which cream suits sensitive skin.","bot");
-  form.addEventListener('submit',function(e){e.preventDefault();ask(input.value);input.value='';input.focus();});
-  var chips=document.querySelectorAll('.chip');
-  for(var c=0;c<chips.length;c++){
-    chips[c].addEventListener('click',function(){ask(this.getAttribute('data-q'));});
-  }
+ "use strict";
+ /* ---------- Fictional demo chatbot (scripted, offline, no API) ---------- */
+ var log=document.getElementById('chatlog');
+ var form=document.getElementById('chatform');
+ var input=document.getElementById('chatinput');
+ function add(text,who){
+ var d=document.createElement('div');
+ d.className='msg '+who; d.textContent=text;
+ log.appendChild(d); log.scrollTop=log.scrollHeight;
+ return d;
+ }
+ var RULES=[
+ {k:['human','person','agent','someone','talk to','człowiek','czlowiek'],a:"Of course — I'll hand you over to a human from the Luna Skin team. \nPlease leave your name and email here, and they'll reply during working hours (Mon–Fri, 9:00–17:00). Anything urgent about an order? Add your order number and they'll see it first."},
+ {k:['saturday','weekend','sobot'],a:"Yes! Orders placed before Friday 14:00 are delivered on Saturday in Poland. Orders after that arrive on Monday. You'll get a tracking link by email as soon as your parcel ships."},
+ {k:['deliver','shipping','ship','arrive','how long','dostaw','wysył','wysyl'],a:"Delivery in Poland takes 1–2 working days and costs 14.99 zł — free for orders over 199 zł. \nOrder before 14:00 and it ships the same day. Want me to check a specific product's availability?"},
+ {k:['return','refund','exchange','zwrot'],a:"Easy returns, no stress ↩️ You have 30 days to return an unopened product for a full refund. Start the return from the link in your order email, send it back with the prepaid label, and the refund lands within 5 working days of us receiving it."},
+ {k:['sensitive','skin','cream','moistur','serum','dry','oily','acne','product','recommend','skór','skor','krem'],a:"For sensitive skin, most customers start with our fictional Calm Cream (89 zł) — fragrance-free, with panthenol, made for daily use morning and evening. \nIf your skin is also dry, pair it with the Gentle Milk Cleanser. Want the routine in 3 steps?"},
+ {k:['order','track','parcel','package','where is','zamów','zamow','pacz'],a:"I can check that for you Please share your order number (it looks like LS-1234) and the email you ordered with. In this fictional demo I can't see real orders — in your store, the bot checks the real status automatically."},
+ {k:['price','cost','how much','cena','ile koszt'],a:"Our fictional bestsellers: Calm Cream 89 zł, Gentle Milk Cleanser 64 zł, and the duo set 139 zł (instead of 153 zł). Delivery is free over 199 zł. Want help choosing?"},
+ {k:['discount','promo','code','offer','rabat'],a:"Good news First orders get 10% off with the code WELCOME10 in this fictional demo. In your store, the bot can share your real offers — and only the ones you approve."},
+ {k:['open','hours','when','godzin'],a:"The online shop is open 24/7 — that's the point of me. The human team replies Mon–Fri, 9:00–17:00 Warsaw time."},
+ {k:['hello','hi','hey','cześć','czesc','dzień dobry'],a:"Hello! I'm the Luna Skin assistant (fictional demo). Ask me about delivery, returns, products for your skin, or your order — or tap a question below."},
+ {k:['thank','thanks','dzięk','dziek'],a:"You're very welcome! Anything else about delivery, returns or choosing a product?"}
+ ];
+ var FALLBACK="Good question — in a real store I'd answer that from your products and policies. In this fictional demo I know most about delivery, returns, sensitive-skin products and orders.\nIf I ever don't know, I don't guess: I take a message for a human. Want to try one of the questions below, or talk to a human?";
+ function reply(q){
+ var s=q.toLowerCase();
+ for(var i=0;i<RULES.length;i++){
+ for(var j=0;j<RULES[i].k.length;j++){
+ if(s.indexOf(RULES[i].k[j])!==-1) return RULES[i].a;
+ }
+ }
+ return FALLBACK;
+ }
+ function ask(q){
+ if(!q||!q.trim())return;
+ add(q.trim(),'user');
+ var t=add('•••','bot typing');
+ setTimeout(function(){ t.remove(); add(reply(q),'bot'); },650);
+ }
+ add("Hi! I'm the Luna Skin assistant — a fictional demo of an AD9AI chatbot.\nAsk me about Saturday delivery, returns, or which cream suits sensitive skin.","bot");
+ form.addEventListener('submit',function(e){e.preventDefault();ask(input.value);input.value='';input.focus();});
+ var chips=document.querySelectorAll('.chip');
+ for(var c=0;c<chips.length;c++){
+ chips[c].addEventListener('click',function(){ask(this.getAttribute('data-q'));});
+ }
 
-  /* ---------- Lead form -> FormSubmit AJAX, mailto fallback ---------- */
-  var lead=document.getElementById('leadform');
-  lead.addEventListener('submit',function(e){
-    e.preventDefault();
-    var store=document.getElementById('store').value.trim();
-    var sell=document.getElementById('sell').value.trim();
-    var pain=document.getElementById('pain').value.trim();
-    var name=document.getElementById('name').value.trim();
-    var email=document.getElementById('email').value.trim();
-    var honey=document.getElementById('honey').value.trim();
-    var status=document.getElementById('formstatus');
-    var btn=document.getElementById('sendbtn');
-    if(honey){status.textContent="Thanks! We will reply with your demo plan.";return;}
-    if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-      status.textContent="That email looks incomplete — check it so we can reply to you.";
-      document.getElementById('email').focus();return;
-    }
-    var body="Hi AD9AI,\n\nI want a free demo chatbot for my store, and the free 7-day pilot.\n\nMy store: "+(store||"(not given)")+
-      "\nWhat I sell: "+(sell||"(not given)")+
-      "\nBiggest customer-question pain: "+(pain||"(optional)")+
-      "\nName: "+(name||"(not given)")+"\nReply email: "+(email||"(not given)")+
-      "\n\nPlease build my free demo and tell me the next steps.\n\nThanks!";
-    function mailtoFallback(){
-      status.textContent="Sending in the browser didn't work — opening your email app instead. If nothing opens, write to aatif.ad9ai@gmail.com.";
-      window.location.href="mailto:aatif.ad9ai@gmail.com?subject="+encodeURIComponent("AD9AI free demo for my store")+"&body="+encodeURIComponent(body);
-    }
-    btn.disabled=true;btn.textContent="Sending…";status.textContent="";
-    fetch("https://formsubmit.co/ajax/aatif.ad9ai@gmail.com",{
-      method:"POST",
-      headers:{"Content-Type":"application/json","Accept":"application/json"},
-      body:JSON.stringify({
-        _subject:"AD9AI free demo for my store",
-        _template:"table",
-        _replyto:email||undefined,
-        name:name||"(not given)",
-        email:email||"(not given)",
-        store:store||"(not given)",
-        sells:sell||"(not given)",
-        pain:pain||"(optional)",
-        message:body
-      })
-    }).then(function(r){
-      if(!r.ok)throw new Error("bad response");
-      return r.json().catch(function(){return {};});
-    }).then(function(){
-      status.textContent="✅ Sent! We will reply with your demo plan. Check your inbox (and spam folder) for our answer.";
-      btn.textContent="✅ Sent";
-      lead.reset();
-    }).catch(function(){
-      btn.disabled=false;btn.textContent="✉️ Send & get my free demo";
-      mailtoFallback();
-    });
-  });
-  var copyBtn=document.getElementById('copyemail');
-  copyBtn.addEventListener('click',function(){
-    var done=function(){document.getElementById('copied').textContent="Copied ✓";};
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText("aatif.ad9ai@gmail.com").then(done,function(){document.getElementById('copied').textContent="aatif.ad9ai@gmail.com";});
-    }else{
-      document.getElementById('copied').textContent="aatif.ad9ai@gmail.com";
-    }
-  });
+ /* ---------- Lead form -> FormSubmit AJAX, mailto fallback ---------- */
+ var lead=document.getElementById('leadform');
+ lead.addEventListener('submit',function(e){
+ e.preventDefault();
+ var store=document.getElementById('store').value.trim();
+ var sell=document.getElementById('sell').value.trim();
+ var pain=document.getElementById('pain').value.trim();
+ var name=document.getElementById('name').value.trim();
+ var email=document.getElementById('email').value.trim();
+ var honey=document.getElementById('honey').value.trim();
+ var status=document.getElementById('formstatus');
+ var btn=document.getElementById('sendbtn');
+ if(honey){status.textContent="Thanks! We will reply with your demo plan.";return;}
+ if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+ status.textContent="That email looks incomplete — check it so we can reply to you.";
+ document.getElementById('email').focus();return;
+ }
+ var body="Hi AD9AI,\n\nI want a free demo chatbot for my store, and the free 7-day pilot.\n\nMy store: "+(store||"(not given)")+
+ "\nWhat I sell: "+(sell||"(not given)")+
+ "\nBiggest customer-question pain: "+(pain||"(optional)")+
+ "\nName: "+(name||"(not given)")+"\nReply email: "+(email||"(not given)")+
+ "\n\nPlease build my free demo and tell me the next steps.\n\nThanks!";
+ function mailtoFallback(){
+ status.textContent="Sending in the browser didn't work — opening your email app instead. If nothing opens, write to aatif.ad9ai@gmail.com.";
+ window.location.href="mailto:aatif.ad9ai@gmail.com?subject="+encodeURIComponent("AD9AI free demo for my store")+"&body="+encodeURIComponent(body);
+ }
+ btn.disabled=true;btn.textContent="Sending…";status.textContent="";
+ fetch("https://formsubmit.co/ajax/aatif.ad9ai@gmail.com",{
+ method:"POST",
+ headers:{"Content-Type":"application/json","Accept":"application/json"},
+ body:JSON.stringify({
+ _subject:"AD9AI free demo for my store",
+ _template:"table",
+ _replyto:email||undefined,
+ name:name||"(not given)",
+ email:email||"(not given)",
+ store:store||"(not given)",
+ sells:sell||"(not given)",
+ pain:pain||"(optional)",
+ message:body
+ })
+ }).then(function(r){
+ if(!r.ok)throw new Error("bad response");
+ return r.json().catch(function(){return {};});
+ }).then(function(){
+ status.textContent="Sent! We will reply with your demo plan. Check your inbox (and spam folder) for our answer.";
+ btn.textContent="Sent";
+ lead.reset();
+ }).catch(function(){
+ btn.disabled=false;btn.textContent="Send & get my free demo";
+ mailtoFallback();
+ });
+ });
+ var copyBtn=document.getElementById('copyemail');
+ copyBtn.addEventListener('click',function(){
+ var done=function(){document.getElementById('copied').textContent="Copied ✓";};
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+ navigator.clipboard.writeText("aatif.ad9ai@gmail.com").then(done,function(){document.getElementById('copied').textContent="aatif.ad9ai@gmail.com";});
+ }else{
+ document.getElementById('copied').textContent="aatif.ad9ai@gmail.com";
+ }
+ });
 
-  /* ---------- 3D background: lazy, optional, motion-safe ---------- */
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce) return;
-  function loadThree(){
-    var s=document.createElement('script');
-    s.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
-    s.async=true; s.onload=initBg;
-    s.onerror=function(){var c=document.getElementById('bg');if(c)c.style.display='none';};
-    document.head.appendChild(s);
-  }
-  if('requestIdleCallback' in window){requestIdleCallback(loadThree,{timeout:2500});}
-  else{setTimeout(loadThree,600);}
-  function initBg(){
-    var canvas=document.getElementById('bg');
-    if(!window.THREE||!canvas){if(canvas)canvas.style.display='none';return;}
-    var renderer;
-    try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});}
-    catch(e){canvas.style.display='none';return;}
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
-    var scene=new THREE.Scene();
-    var camera=new THREE.PerspectiveCamera(45,1,0.1,100);
-    camera.position.z=10;
-    var pts=[],i,a;
-    pts.push(new THREE.Vector3(-0.9,-1.9,0),new THREE.Vector3(0.15,-2.35,0),new THREE.Vector3(0.9,-1.4,0),new THREE.Vector3(1.0,-0.2,0));
-    for(i=0;i<=22;i++){a=(i/22)*Math.PI*2*0.985;pts.push(new THREE.Vector3(Math.cos(a),0.95+Math.sin(a),0));}
-    var curve=new THREE.CatmullRomCurve3(pts);
-    var nine=new THREE.Mesh(
-      new THREE.TubeGeometry(curve,200,0.34,16,false),
-      new THREE.MeshStandardMaterial({color:0x8b7bff,metalness:.65,roughness:.22,emissive:0x2b1a9c,emissiveIntensity:.5,transparent:true,opacity:.9})
-    );
-    var g=new THREE.Group(); nine.position.y=-0.1; g.add(nine);
-    var shell=new THREE.Mesh(new THREE.IcosahedronGeometry(3.7,1),new THREE.MeshBasicMaterial({color:0x8b7bff,wireframe:true,transparent:true,opacity:.12}));
-    var ring=new THREE.Mesh(new THREE.TorusGeometry(4.7,0.015,8,140),new THREE.MeshBasicMaterial({color:0x5ee0ff,transparent:true,opacity:.45}));
-    ring.rotation.x=1.2; g.add(shell,ring); scene.add(g);
-    var n=window.innerWidth<760?420:900,arr=new Float32Array(n*3);
-    for(i=0;i<n;i++){
-      var r=6+Math.random()*10,th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1);
-      arr[i*3]=r*Math.sin(ph)*Math.cos(th);arr[i*3+1]=r*Math.sin(ph)*Math.sin(th);arr[i*3+2]=r*Math.cos(ph)-4;
-    }
-    var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(arr,3));
-    var stars=new THREE.Points(pg,new THREE.PointsMaterial({color:0xcfd5ff,size:0.045,transparent:true,opacity:.75}));
-    scene.add(stars);
-    scene.add(new THREE.AmbientLight(0xffffff,.55));
-    var l1=new THREE.PointLight(0x8b7bff,2.2,40);l1.position.set(5,5,7);scene.add(l1);
-    var l2=new THREE.PointLight(0x5ee0ff,1.6,40);l2.position.set(-6,-3,5);scene.add(l2);
-    var mx=0,my=0,sp=0,wide=true,tx=3.1,ty=0,ts=.95;
-    function size(){
-      var w=window.innerWidth,h=window.innerHeight;
-      renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
-      wide=w>=880;
-    }
-    size();window.addEventListener('resize',size);
-    window.addEventListener('pointermove',function(e){mx=e.clientX/window.innerWidth-.5;my=e.clientY/window.innerHeight-.5;},{passive:true});
-    function onScroll(){var m=document.documentElement.scrollHeight-window.innerHeight;sp=m>0?window.scrollY/m:0;}
-    window.addEventListener('scroll',onScroll,{passive:true});onScroll();
-    var clock=new THREE.Clock(),running=true;
-    document.addEventListener('visibilitychange',function(){running=!document.hidden;if(running)frame();});
-    function frame(){
-      if(!running)return;
-      var t=clock.getElapsedTime();
-      if(wide){tx=sp<.45?3.2:-3.2;ty=.2;ts=.95;}else{tx=0;ty=2.4-sp*1.1;ts=.62;}
-      g.position.x+=(tx-g.position.x)*.05;
-      g.position.y+=(ty-g.position.y)*.05;
-      var s=g.scale.x+(ts-g.scale.x)*.05;g.scale.setScalar(s);
-      g.rotation.y=t*.32+sp*Math.PI*3+mx*.8;
-      g.rotation.x=my*.5;
-      ring.rotation.z=t*.38;
-      shell.rotation.y=-t*.11;
-      stars.rotation.y=t*.018+sp*.6;
-      camera.position.z=10-sp*1.4;
-      renderer.render(scene,camera);
-      requestAnimationFrame(frame);
-    }
-    frame();
-  }
+ /* ---------- 3D background: lazy, optional, motion-safe ---------- */
+ var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce) return;
+ function loadThree(){
+ var s=document.createElement('script');
+ s.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+ s.async=true; s.onload=initBg;
+ s.onerror=function(){var c=document.getElementById('bg');if(c)c.style.display='none';};
+ document.head.appendChild(s);
+ }
+ if('requestIdleCallback' in window){requestIdleCallback(loadThree,{timeout:2500});}
+ else{setTimeout(loadThree,600);}
+ function initBg(){
+ var canvas=document.getElementById('bg');
+ if(!window.THREE||!canvas){if(canvas)canvas.style.display='none';return;}
+ var renderer;
+ try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});}
+ catch(e){canvas.style.display='none';return;}
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
+ var scene=new THREE.Scene();
+ var camera=new THREE.PerspectiveCamera(45,1,0.1,100);
+ camera.position.z=10;
+ var pts=[],i,a;
+ pts.push(new THREE.Vector3(-0.9,-1.9,0),new THREE.Vector3(0.15,-2.35,0),new THREE.Vector3(0.9,-1.4,0),new THREE.Vector3(1.0,-0.2,0));
+ for(i=0;i<=22;i++){a=(i/22)*Math.PI*2*0.985;pts.push(new THREE.Vector3(Math.cos(a),0.95+Math.sin(a),0));}
+ var curve=new THREE.CatmullRomCurve3(pts);
+ var nine=new THREE.Mesh(
+ new THREE.TubeGeometry(curve,200,0.34,16,false),
+ new THREE.MeshStandardMaterial({color:0x8b7bff,metalness:.65,roughness:.22,emissive:0x2b1a9c,emissiveIntensity:.5,transparent:true,opacity:.9})
+ );
+ var g=new THREE.Group(); nine.position.y=-0.1; g.add(nine);
+ var shell=new THREE.Mesh(new THREE.IcosahedronGeometry(3.7,1),new THREE.MeshBasicMaterial({color:0x8b7bff,wireframe:true,transparent:true,opacity:.12}));
+ var ring=new THREE.Mesh(new THREE.TorusGeometry(4.7,0.015,8,140),new THREE.MeshBasicMaterial({color:0x5ee0ff,transparent:true,opacity:.45}));
+ ring.rotation.x=1.2; g.add(shell,ring); scene.add(g);
+ var n=window.innerWidth<760?420:900,arr=new Float32Array(n*3);
+ for(i=0;i<n;i++){
+ var r=6+Math.random()*10,th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1);
+ arr[i*3]=r*Math.sin(ph)*Math.cos(th);arr[i*3+1]=r*Math.sin(ph)*Math.sin(th);arr[i*3+2]=r*Math.cos(ph)-4;
+ }
+ var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(arr,3));
+ var stars=new THREE.Points(pg,new THREE.PointsMaterial({color:0xcfd5ff,size:0.045,transparent:true,opacity:.75}));
+ scene.add(stars);
+ scene.add(new THREE.AmbientLight(0xffffff,.55));
+ var l1=new THREE.PointLight(0x8b7bff,2.2,40);l1.position.set(5,5,7);scene.add(l1);
+ var l2=new THREE.PointLight(0x5ee0ff,1.6,40);l2.position.set(-6,-3,5);scene.add(l2);
+ var mx=0,my=0,sp=0,wide=true,tx=3.1,ty=0,ts=.95;
+ function size(){
+ var w=window.innerWidth,h=window.innerHeight;
+ renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+ wide=w>=880;
+ }
+ size();window.addEventListener('resize',size);
+ window.addEventListener('pointermove',function(e){mx=e.clientX/window.innerWidth-.5;my=e.clientY/window.innerHeight-.5;},{passive:true});
+ function onScroll(){var m=document.documentElement.scrollHeight-window.innerHeight;sp=m>0?window.scrollY/m:0;}
+ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+ var clock=new THREE.Clock(),running=true;
+ document.addEventListener('visibilitychange',function(){running=!document.hidden;if(running)frame();});
+ function frame(){
+ if(!running)return;
+ var t=clock.getElapsedTime();
+ if(wide){tx=sp<.45?3.2:-3.2;ty=.2;ts=.95;}else{tx=0;ty=2.4-sp*1.1;ts=.62;}
+ g.position.x+=(tx-g.position.x)*.05;
+ g.position.y+=(ty-g.position.y)*.05;
+ var s=g.scale.x+(ts-g.scale.x)*.05;g.scale.setScalar(s);
+ g.rotation.y=t*.32+sp*Math.PI*3+mx*.8;
+ g.rotation.x=my*.5;
+ ring.rotation.z=t*.38;
+ shell.rotation.y=-t*.11;
+ stars.rotation.y=t*.018+sp*.6;
+ camera.position.z=10-sp*1.4;
+ renderer.render(scene,camera);
+ requestAnimationFrame(frame);
+ }
+ frame();
+ }
 })();
 </script>
 <script src="i18n.js?v=consent20261217" defer></script>
