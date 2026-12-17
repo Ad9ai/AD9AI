@@ -14,6 +14,15 @@
   ];
   var DICT = {
  "pl": {
+  "For warehouses, wholesalers and agriculture": "Dla hurtowni, dystrybutorów i rolnictwa",
+  "When orders are large, manual status calls and messy email threads cost real money. AD9AI can build an order-control assistant and dashboard around your routine: order status, delivery, stock and document questions answered around the clock, structured order intake, and immediate human handover for large or complex orders.": "Przy dużych zamówieniach telefony o status i chaotyczne wątki e-mail kosztują prawdziwe pieniądze. AD9AI może zbudować asystenta kontroli zamówień i panel dopasowany do Państwa pracy: odpowiedzi o statusie zamówienia, dostawie, dostępności i dokumentach przez całą dobę, uporządkowane przyjmowanie zamówień oraz natychmiastowe przekazanie do człowieka spraw dużych i złożonych.",
+  "Order status without phone queues": "Status zamówienia bez kolejek telefonicznych",
+  "Customers and partners ask where an order is, when delivery arrives, or which documents are ready — and get a clear answer fast.": "Klienci i partnerzy pytają, gdzie jest zamówienie, kiedy dotrze dostawa albo które dokumenty są gotowe — i szybko otrzymują jasną odpowiedź.",
+  "Structured large-order intake": "Uporządkowane przyjmowanie dużych zamówień",
+  "Product, quantity, delivery place, date and contact details collected in one clean flow instead of scattered calls and emails.": "Produkt, ilość, miejsce dostawy, termin i dane kontaktowe zebrane w jednym przejrzystym formularzu zamiast rozproszonych telefonów i e-maili.",
+  "Human control where it matters": "Kontrola człowieka tam, gdzie ma znaczenie",
+  "High-value, urgent or uncertain cases go straight to your team with the full context attached.": "Sprawy o dużej wartości, pilne albo niepewne trafiają od razu do Państwa zespołu wraz z pełnym kontekstem.",
+  "Also for warehouses, wholesalers and agriculture businesses with large orders: order-status answers, structured order intake and human handover for high-value cases, through our": "Także dla hurtowni, dystrybutorów i firm rolniczych obsługujących duże zamówienia: odpowiedzi o statusie zamówień, uporządkowane przyjmowanie zamówień i przekazanie do człowieka spraw o dużej wartości — w ramach usługi",
   "Branding — logo & visual identity — AD9AI": "Branding — logo i identyfikacja wizualna — AD9AI",
   "Chatbots & more for e-commerce": "Chatboty i więcej dla e-commerce",
   "3D Websites": "Strony 3D",
