@@ -112,9 +112,7 @@ h2 em{font-style:normal;color:var(--accent)}
 details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:11px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 summary{cursor:pointer;font-weight:750;font-size:16.5px;padding:15px 0;min-height:48px}
 details p{color:var(--muted);margin:0 0 17px}
-.pl{background:linear-gradient(135deg,rgba(139,123,255,.18),rgba(94,224,255,.1));border:1px solid var(--line);border-radius:var(--radius);padding:26px}
-.pl h2{font-size:clamp(23px,4.4vw,31px)}
-.pl p{color:var(--muted);max-width:640px}
+.lang-slider{background:linear-gradient(135deg,rgba(139,123,255,.18),rgba(94,224,255,.1));border:1px solid var(--line);border-radius:var(--radius);padding:26px;overflow:hidden}.lang-track{display:flex;transition:transform .45s ease}.lang-slide{min-width:100%;padding-right:8px}.lang-slide h2{font-size:clamp(23px,4.4vw,31px)}.lang-slide p{color:var(--muted);max-width:640px}.lang-controls{display:flex;gap:10px;align-items:center;margin-top:18px}.lang-controls button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-size:20px;cursor:pointer}.lang-dots{display:flex;gap:7px}.lang-dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.28)}.lang-dots span.on{background:var(--accent2)}
 .contact-card{background:var(--panel2);border:1px solid var(--line);border-radius:22px;padding:34px 26px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
 form.lead{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:8px}
 @media(max-width:680px){form.lead{grid-template-columns:1fr}}
@@ -365,13 +363,7 @@ nav{flex-wrap:wrap}
  <div class="langs"><span> English</span><span> Polski</span><span> Deutsch</span><span> Français</span><span>العربية</span></div>
  </section>
 
- <section aria-labelledby="pl-h">
- <div class="pl" lang="pl">
- <h2 id="pl-h">Masz sklep internetowy w Polsce?</h2>
- <p>Zbudujemy dla Twojego sklepu chatbota, który odpowiada klientom po polsku (i w 4 innych językach) przez całą dobę — o dostawie, zwrotach i produktach. Najpierw darmowe demo na Twoich produktach, potem darmowy 7-dniowy pilotaż. Decydujesz po podsumowaniu.</p>
- <a class="btn" href="mailto:aatif.ad9ai@gmail.com?subject=Darmowe%20demo%20chatbota%20AD9AI%20dla%20mojego%20sklepu&amp;body=Cze%C5%9B%C4%87%20AD9AI%2C%0A%0AM%C3%B3j%20sklep%3A%20%0ASprzedaj%C4%99%3A%20%0ANajcz%C4%99stsze%20pytania%20klient%C3%B3w%3A%20%0A%0AProsz%C4%99%20o%20darmowe%20demo%20i%207-dniowy%20pilota%C5%BC.">Poproś o darmowe demo</a>
- </div>
- </section>
+ <section aria-labelledby="lang-slider-h"><div class="lang-slider"><div class="lang-track" id="langTrack"><article class="lang-slide" lang="en"><h2 id="lang-slider-h">Do you run an online store?</h2><p>We build a chatbot for your store that answers customers in English and four other languages, around the clock — about delivery, returns and products. First a free demo on your products, then a free 7-day pilot. You decide after the summary.</p><a class="btn" href="#contact">Ask for a free demo</a></article><article class="lang-slide" lang="pl"><h2>Masz sklep internetowy w Polsce?</h2><p>Zbudujemy dla Twojego sklepu chatbota, który odpowiada klientom po polsku i w czterech innych językach przez całą dobę — o dostawie, zwrotach i produktach. Najpierw darmowe demo na Twoich produktach, potem darmowy 7-dniowy pilotaż. Decydujesz po podsumowaniu.</p><a class="btn" href="#contact">Poproś o darmowe demo</a></article><article class="lang-slide" lang="de"><h2>Betreiben Sie einen Online-Shop?</h2><p>Wir bauen einen Chatbot für Ihren Shop, der Kunden auf Deutsch und in vier weiteren Sprachen rund um die Uhr antwortet — zu Lieferung, Rücksendungen und Produkten. Zuerst eine kostenlose Demo mit Ihren Produkten, dann ein kostenloser 7-tägiger Pilot. Sie entscheiden nach der Zusammenfassung.</p><a class="btn" href="#contact">Kostenlose Demo anfragen</a></article><article class="lang-slide" lang="fr"><h2>Vous gérez une boutique en ligne ?</h2><p>Nous créons un chatbot pour votre boutique qui répond aux clients en français et dans quatre autres langues, jour et nuit — sur la livraison, les retours et les produits. D’abord une démo gratuite sur vos produits, puis un pilote gratuit de 7 jours. Vous décidez après le résumé.</p><a class="btn" href="#contact">Demander une démo gratuite</a></article><article class="lang-slide" lang="ar" dir="rtl"><h2>هل تدير متجرًا إلكترونيًا؟</h2><p>نبني لمتجرك روبوت محادثة يرد على العملاء بالعربية وأربع لغات أخرى على مدار الساعة — حول التوصيل والإرجاع والمنتجات. أولًا عرض تجريبي مجاني على منتجاتك، ثم تجربة مجانية لمدة 7 أيام. تقرر بعد الملخص.</p><a class="btn" href="#contact">اطلب عرضًا تجريبيًا مجانيًا</a></article></div><div class="lang-controls"><button type="button" id="langPrev" aria-label="Previous language">‹</button><div class="lang-dots" id="langDots"><span class="on"></span><span></span><span></span><span></span><span></span></div><button type="button" id="langNext" aria-label="Next language">›</button></div></div></section>
 
 
  <section id="pricing" aria-labelledby="pricing-h">
@@ -634,5 +626,5 @@ nav{flex-wrap:wrap}
 </script>
 <script src="i18n.js?v=consent20261217" defer></script>
 <script src="newsletter.js?v=20261217" defer></script>
-</body>
+<script>(function(){var t=document.getElementById('langTrack');if(!t)return;var i=0,n=5,d=document.querySelectorAll('#langDots span');function go(x){i=(x+n)%n;t.style.transform='translateX(-'+(i*100)+'%)';d.forEach(function(e,j){e.className=j===i?'on':''});}document.getElementById('langPrev').addEventListener('click',function(){go(i-1)});document.getElementById('langNext').addEventListener('click',function(){go(i+1)});var sx=null;t.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});t.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));sx=null},{passive:true});})();</script></body>
 </html>
