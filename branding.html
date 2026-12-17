@@ -49,13 +49,85 @@ nav{flex-wrap:wrap}
 [dir="rtl"] .logo small,[dir="rtl"] .fictional,[dir="rtl"] .msg.typing{letter-spacing:0}
 .lang-switch{direction:ltr;max-width:100%}
 @media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr)}}
-</style><!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-YMJH37CNSV"></script>
+</style><!-- Google Analytics 4, consent-gated: loads only after Accept -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-YMJH37CNSV');
+(function(){
+  "use strict";
+  var KEY="ad9ai-analytics-consent", GA_ID="G-YMJH37CNSV", loaded=false;
+  var T={
+    en:{msg:"We use Google Analytics cookies only if you accept. Reject and no analytics cookies are set; the site works the same.",accept:"Accept",reject:"Reject",privacy:"Privacy",cookies:"Cookies",label:"Cookie consent"},
+    pl:{msg:"Używamy plików cookie Google Analytics tylko za Twoją zgodą. Po odrzuceniu nie ustawiamy plików cookie analitycznych, a strona działa tak samo.",accept:"Akceptuję",reject:"Odrzucam",privacy:"Prywatność",cookies:"Pliki cookie",label:"Zgoda na pliki cookie"},
+    de:{msg:"Wir verwenden Google-Analytics-Cookies nur mit Ihrer Zustimmung. Bei Ablehnung werden keine Analyse-Cookies gesetzt; die Website funktioniert genauso.",accept:"Akzeptieren",reject:"Ablehnen",privacy:"Datenschutz",cookies:"Cookies",label:"Cookie-Einwilligung"},
+    fr:{msg:"Nous utilisons les cookies Google Analytics uniquement avec votre accord. En cas de refus, aucun cookie d'analyse n'est déposé et le site fonctionne de la même façon.",accept:"Accepter",reject:"Refuser",privacy:"Confidentialité",cookies:"Cookies",label:"Consentement aux cookies"},
+    ar:{msg:"نستخدم ملفات تعريف ارتباط Google Analytics فقط بموافقتك. عند الرفض لا يتم تعيين أي ملفات تحليلات ويعمل الموقع بالطريقة نفسها.",accept:"قبول",reject:"رفض",privacy:"الخصوصية",cookies:"ملفات تعريف الارتباط",label:"الموافقة على ملفات تعريف الارتباط"}
+  };
+  function lang(){var l=(document.documentElement.lang||"en").slice(0,2);return T[l]?l:"en";}
+  function getChoice(){var m=document.cookie.match(new RegExp("(?:^|; )"+KEY+"=(accepted|rejected)"));return m?m[1]:null;}
+  function setChoice(v){document.cookie=KEY+"="+v+"; Max-Age=15552000; Path=/; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"");}
+  function clearGaCookies(){
+    var names=document.cookie.split(";").map(function(c){return c.split("=")[0].trim();});
+    var hosts=["",location.hostname,"."+location.hostname.replace(/^www\./,"")];
+    names.forEach(function(n){
+      if(n==="_ga"||n.indexOf("_ga_")===0||n==="_gid"||n.indexOf("_gat")===0){
+        hosts.forEach(function(h){document.cookie=n+"=; Max-Age=0; Path=/"+(h?"; Domain="+h:"");});
+      }
+    });
+  }
+  function loadGa(){
+    if(loaded)return;loaded=true;
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){dataLayer.push(arguments);};
+    gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted"});
+    gtag("js",new Date());
+    gtag("config",GA_ID,{anonymize_ip:true});
+    var s=document.createElement("script");s.async=true;
+    s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;
+    document.head.appendChild(s);
+  }
+  function el(tag,text,css){var e=document.createElement(tag);if(text)e.textContent=text;if(css)e.style.cssText=css;return e;}
+  var banner=null,reopen=null;
+  function render(){
+    var t=T[lang()];
+    if(banner){banner.querySelector("[data-msg]").textContent=t.msg;
+      banner.querySelector("[data-accept]").textContent=t.accept;
+      banner.querySelector("[data-reject]").textContent=t.reject;
+      banner.querySelector("[data-privacy]").textContent=t.privacy;
+      banner.setAttribute("aria-label",t.label);}
+    if(reopen)reopen.textContent=t.cookies;
+  }
+  function showBanner(){
+    if(banner||!document.body)return;
+    var t=T[lang()];
+    banner=el("div","","position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:640px;margin:0 auto;background:#12142a;color:#eef0f7;border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.5);font:15px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif");
+    banner.setAttribute("role","region");banner.setAttribute("aria-label",t.label);banner.id="ad9ai-cookie-banner";
+    var p=el("p",t.msg,"margin:0 0 12px");p.setAttribute("data-msg","");banner.appendChild(p);
+    var row=el("div","","display:flex;gap:10px;flex-wrap:wrap;align-items:center");
+    var btnCss="flex:1 1 140px;padding:11px 18px;border-radius:999px;border:2px solid #8b7bff;background:#8b7bff;color:#0a0c14;font:inherit;font-weight:800;cursor:pointer";
+    var acc=el("button",t.accept,btnCss);acc.type="button";acc.setAttribute("data-accept","");
+    var rej=el("button",t.reject,btnCss);rej.type="button";rej.setAttribute("data-reject","");
+    acc.addEventListener("click",function(){setChoice("accepted");hideBanner();loadGa();showReopen();});
+    rej.addEventListener("click",function(){setChoice("rejected");clearGaCookies();hideBanner();showReopen();});
+    var link=el("a",t.privacy,"color:#b7adff;font-weight:700");link.href="privacy.html";link.setAttribute("data-privacy","");
+    row.appendChild(acc);row.appendChild(rej);row.appendChild(link);banner.appendChild(row);
+    document.body.appendChild(banner);
+  }
+  function hideBanner(){if(banner){banner.remove();banner=null;}}
+  function showReopen(){
+    if(reopen||!document.body)return;
+    reopen=el("button",T[lang()].cookies,"position:fixed;left:12px;bottom:12px;z-index:9998;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,12,20,.85);color:#eef0f7;font:600 13px system-ui,sans-serif;cursor:pointer");
+    reopen.type="button";reopen.id="ad9ai-cookie-settings";
+    reopen.addEventListener("click",showBanner);
+    document.body.appendChild(reopen);
+  }
+  function init(){
+    var choice=getChoice();
+    if(choice==="accepted")loadGa();
+    if(choice)showReopen();else showBanner();
+    if(window.MutationObserver)new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  }
+  if(getChoice()==="accepted")loadGa();
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
 </script>
 </head><body><div class="wrap"><nav aria-label="Main"><a class="logo" href="./" aria-label="AD9AI home">AD<b>9</b>AI<small>Chatbots &amp; more for e-commerce</small></a>
 <div class="navlinks"><a href="./">Chatbot</a><a href="websites.html">3D Websites</a><a href="branding.html">Branding</a><a href="software.html">Control Software</a><a href="outreach.html">AI Outreach</a><a class="btn small" href="#contact">Start free</a></div></nav>
@@ -97,5 +169,5 @@ fetch('https://formsubmit.co/ajax/aatif.ad9ai@gmail.com',{method:'POST',headers:
 .then(function(r){if(!r.ok)throw 0;status.textContent='✅ Sent! We will reply with next steps. Check your inbox (and spam folder).';btn.textContent='✅ Sent';f.reset()})
 .catch(function(){btn.disabled=false;btn.textContent='✉️ Send enquiry';status.textContent='Sending in the browser did not work — opening your email app instead.';window.location.href='mailto:aatif.ad9ai@gmail.com?subject='+encodeURIComponent('AD9AI enquiry: '+service)+'&body='+encodeURIComponent(body)});
 });
-</script><script src="i18n.js?v=bg3d20261216" defer></script>
+</script><script src="i18n.js?v=consent20261217" defer></script>
 </body></html>
