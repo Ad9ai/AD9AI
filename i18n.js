@@ -1702,7 +1702,7 @@
     style.textContent =
       "#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none;opacity:.85;left:0;right:auto}" +
       ".wrap{position:relative;z-index:1}" +
-      "@media(max-width:720px){nav,.card,.demo-box,.contact-card,details{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}";
+      "*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}";
     document.head.appendChild(style);
     var canvas = document.createElement("canvas");
     canvas.id = "bg"; canvas.setAttribute("aria-hidden", "true");
