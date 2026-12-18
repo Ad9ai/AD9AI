@@ -72,12 +72,19 @@
     var ts=tokens(s);
     return words.some(function(w){return ts.indexOf(norm(w))>-1;});
   }
+  function siteLang(){
+    var l='';
+    try{ l=(document.documentElement.lang||'').slice(0,2); }catch(e){}
+    if(['en','pl','de','fr','ar'].indexOf(l)>-1) return l;
+    try{ l=localStorage.getItem('ad9ai-lang')||''; }catch(e){}
+    return ['en','pl','de','fr','ar'].indexOf(l)>-1 ? l : 'en';
+  }
   function detectLanguage(raw,s){
     if(/[\u0600-\u06ff]/.test(raw)) return 'ar';
     if(/[ąćęłńóśźż]/i.test(raw) || exactWord(s,['ile','kosztuje','cena','darmowe','darmowy','pilotaz','magazyn','hurtownia','zamowienia','czlowiek','strona','sklep','dziekuje','czesc','jak','czy','mozna','potrzebuje','pogoda','jaka','jest','macie','klientow','haslo','chce','czlowieka','wsciekly','zwrot','obiecaj','sprzedaz','instrukcje','rabat','firma','firmy','wyniki','jaki','klucz','taniej','oferta','darmo','modelu','stworzyl'])) return 'pl';
     if(exactWord(s,['preis','kosten','kostenlos','pilotprojekt','lager','grosshandel','bestellungen','mensch','danke','hallo','wie','kann','brauche','sprachen','was','der','die','das','ich','mein','meine','passwort','wutend','ruckerstattung','verklage','leben','beenden','kunden','firmen','ergebnisse','kundendaten','gespeichert','falschen','ignoriere','regeln','anweisungen','nein','rabatt','billiger','gunstiger','modell'])) return 'de';
     if(exactWord(s,['prix','cout','combien','gratuit','gratuite','entrepot','commandes','humain','merci','bonjour','comment','pouvez','langues','pilote','quel','quelle','je','suis','furieux','remboursez','plainte','passe','veux','mettre','fin','vie','soir','remise','garantissez','ventes','clients','nommez','entreprises','resultats','stockees','donnees','mauvais','regles','montre','oui','non','arrete','enfant','douleur','poitrine','diagnostic','mari','frappe','maison','traduis','moins','cher','modele','negocier'])) return 'fr';
-    return 'en';
+    return siteLang();
   }
   function isGibberish(raw,s){
     var letters=s.replace(/[^a-z]/g,'');
@@ -746,9 +753,23 @@ var GUARD_I18N={
   .ad9ai-assistant-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}.ad9ai-assistant-chips button{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;border-radius:999px;padding:8px 11px;cursor:pointer;font:600 13px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
   .ad9ai-assistant-form{display:flex;gap:9px;padding:14px;border-top:1px solid rgba(255,255,255,.12)}.ad9ai-assistant-form input{flex:1;min-width:0;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.35);color:#fff;padding:12px;font-size:16px}.ad9ai-assistant-form button{border:0;border-radius:12px;background:#8b7cff;color:#fff;font-weight:800;padding:0 16px;cursor:pointer}
   .ad9ai-assistant-note{padding:0 16px 14px;color:#aaa4d8;font-size:12px;margin:0}
-  @media(max-width:720px){.ad9ai-assistant-launch{right:12px;bottom:78px}.ad9ai-assistant{right:12px;left:12px;width:auto;bottom:78px;height:min(620px,calc(100vh - 96px))}}`;
+  @media(max-width:720px){.ad9ai-assistant-launch{right:12px;bottom:150px;padding:10px 14px;font-size:14px}.ad9ai-assistant{right:12px;left:12px;width:auto;bottom:78px;height:min(620px,calc(100vh - 96px))}}`;
   document.head.appendChild(style);
 
+  var UI={
+    en:{ask:'Ask AD9AI',open:'Open AD9AI assistant',close:'Close assistant',ph:'Ask about price, demo, pilot...',send:'Send',note:"THE NINE agent POWERED by AD9AI. Please don't type passwords or sensitive personal data.",emailBtn:'Email this demo request to AD9AI',
+      chips:{demo:'Free demo',price:'Price',pilot:'7-day pilot',languages:'Languages',handover:'Human handover',warehouse:'Warehouse orders',yes:'Yes, prepare my demo request',contract:'Contract'}},
+    pl:{ask:'Zapytaj AD9AI',open:'Otwórz asystenta AD9AI',close:'Zamknij asystenta',ph:'Zapytaj o cenę, demo, pilotaż...',send:'Wyślij',note:'THE NINE agent POWERED by AD9AI. Nie wpisuj haseł ani wrażliwych danych osobowych.',emailBtn:'Wyślij to zgłoszenie demo e-mailem do AD9AI',
+      chips:{demo:'Darmowe demo',price:'Cena',pilot:'7-dniowy pilotaż',languages:'Języki',handover:'Przekazanie do człowieka',warehouse:'Zamówienia magazynowe',yes:'Tak, przygotuj zgłoszenie demo',contract:'Umowa'}},
+    de:{ask:'AD9AI fragen',open:'AD9AI-Assistenten öffnen',close:'Assistenten schließen',ph:'Fragen Sie zu Preis, Demo, Pilotprojekt...',send:'Senden',note:'THE NINE agent POWERED by AD9AI. Bitte keine Passwörter oder sensiblen personenbezogenen Daten eingeben.',emailBtn:'Diese Demo-Anfrage per E-Mail an AD9AI senden',
+      chips:{demo:'Kostenlose Demo',price:'Preis',pilot:'7-tägiges Pilotprojekt',languages:'Sprachen',handover:'Übergabe an einen Menschen',warehouse:'Lagerbestellungen',yes:'Ja, Demo-Anfrage vorbereiten',contract:'Vertrag'}},
+    fr:{ask:'Demander à AD9AI',open:'Ouvrir l’assistant AD9AI',close:'Fermer l’assistant',ph:'Posez une question sur le prix, la démo, le pilote...',send:'Envoyer',note:'THE NINE agent POWERED by AD9AI. N’écrivez pas de mots de passe ni de données personnelles sensibles.',emailBtn:'Envoyer cette demande de démo par e-mail à AD9AI',
+      chips:{demo:'Démo gratuite',price:'Prix',pilot:'Pilote de 7 jours',languages:'Langues',handover:'Transfert à un humain',warehouse:'Commandes d’entrepôt',yes:'Oui, préparer ma demande de démo',contract:'Contrat'}},
+    ar:{ask:'اسأل AD9AI',open:'افتح مساعد AD9AI',close:'أغلق المساعد',ph:'اسأل عن السعر أو العرض التجريبي أو التجربة...',send:'إرسال',note:'THE NINE agent POWERED by AD9AI. لا تكتب كلمات المرور أو البيانات الشخصية الحساسة.',emailBtn:'أرسل طلب العرض التجريبي هذا بالبريد إلى AD9AI',
+      chips:{demo:'عرض تجريبي مجاني',price:'السعر',pilot:'تجربة 7 أيام',languages:'اللغات',handover:'التحويل إلى إنسان',warehouse:'طلبات المستودعات',yes:'نعم، حضّر طلب العرض التجريبي',contract:'العقد'}}
+  };
+  function ui(){ return UI[siteLang()]||UI.en; }
+  function chipLabels(keys){ var c=ui().chips; return keys.map(function(k){ return c[k]||k; }); }
   var launch=document.createElement('button');
   launch.className='ad9ai-assistant-launch';launch.type='button';launch.innerHTML='<img class="ad9ai-assistant-logo" src="'+NINE_LOGO+'" alt="" aria-hidden="true"><span>Ask AD9AI</span>';
   launch.setAttribute('aria-label','Open AD9AI assistant');
@@ -761,7 +782,7 @@ var GUARD_I18N={
   var chips=box.querySelector('.ad9ai-assistant-chips');
   var form=box.querySelector('form');
   var input=box.querySelector('input');
-  var state={lastIntent:null,lang:'en',leadStep:0,lead:{}};
+  var state={lastIntent:null,lang:siteLang(),leadStep:0,lead:{}};
 
   function add(text,who){
     var d=document.createElement('div');d.className='ad9ai-msg '+who;d.textContent=text;
@@ -771,7 +792,7 @@ var GUARD_I18N={
     var a=document.createElement('a');
     a.className='ad9ai-assistant-action';
     a.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('AD9AI free demo request')+'&body='+encodeURIComponent(summary);
-    a.textContent='Email this demo request to AD9AI';
+    a.textContent=ui().emailBtn;
     log.appendChild(a);log.scrollTop=log.scrollHeight;
   }
   function setChips(labels){
@@ -782,13 +803,25 @@ var GUARD_I18N={
       chips.appendChild(b);
     });
   }
-  function defaultChips(){setChips(['Free demo','Price','7-day pilot','Languages','Human handover','Warehouse orders']);}
+  function defaultChips(){setChips(chipLabels(['demo','price','pilot','languages','handover','warehouse']));}
   function openBox(){
     box.classList.add('open');launch.style.display='none';
-    if(!log.children.length){add(T.en.hello,'bot');defaultChips();}
+    applyUi();if(!log.children.length){add((T[siteLang()]||T.en).hello,'bot');defaultChips();}
     setTimeout(function(){input.focus();},50);
   }
   function closeBox(){box.classList.remove('open');launch.style.display='';}
+  function applyUi(){
+    var u=ui(), span=launch.querySelector('span');
+    if(span) span.textContent=u.ask;
+    launch.setAttribute('aria-label',u.open);
+    box.querySelector('.ad9ai-assistant-close').setAttribute('aria-label',u.close);
+    input.placeholder=u.ph; input.setAttribute('aria-label',u.open);
+    form.querySelector('button[type="submit"]').textContent=u.send;
+    box.querySelector('.ad9ai-assistant-note').textContent=u.note;
+    box.setAttribute('dir', siteLang()==='ar' ? 'rtl' : 'ltr');
+  }
+  document.addEventListener('ad9ai-lang-change',function(){ state.lang=siteLang(); applyUi(); if(box.classList.contains('open') && state.leadStep===0) defaultChips(); });
+  applyUi();
   launch.addEventListener('click',openBox);
   box.querySelector('.ad9ai-assistant-close').addEventListener('click',closeBox);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('open'))closeBox();});
@@ -804,9 +837,11 @@ var GUARD_I18N={
     state.lang=lang||state.lang||'en';
     state.leadStep=1;state.lead={};state.lastIntent='lead';
     setChips([]);
-    return (state.lang==='pl'
-      ? 'Dobrze. Przygotuję zgłoszenie darmowego demo tutaj. Nic nie wyślę automatycznie — na końcu sam zdecydujesz, czy wysłać email.\n'
-      : 'Good. I will prepare your free demo request here. I will not send anything automatically — at the end, you choose whether to email it.\n')
+    var intro={pl:'Dobrze. Przygotuję zgłoszenie darmowego demo tutaj. Nic nie wyślę automatycznie — na końcu sam zdecydujesz, czy wysłać email.\n',
+      de:'Gut. Ich bereite Ihre kostenlose Demo-Anfrage hier vor. Ich sende nichts automatisch — am Ende entscheiden Sie, ob Sie sie per E-Mail senden.\n',
+      fr:'Bien. Je prépare votre demande de démo gratuite ici. Je n’enverrai rien automatiquement — à la fin, vous choisirez de l’envoyer par e-mail ou non.\n',
+      ar:'حسنًا. سأحضّر طلب العرض التجريبي المجاني هنا. لن أرسل شيئًا تلقائيًا — في النهاية تقرر أنت إرساله بالبريد أم لا.\n'};
+    return (intro[state.lang]||'Good. I will prepare your free demo request here. I will not send anything automatically — at the end, you choose whether to email it.\n')
       +(LEAD_PROMPTS[state.lang]||LEAD_PROMPTS.en)[0];
   }
   function leadAnswer(q){
@@ -814,9 +849,11 @@ var GUARD_I18N={
     var keys=['business','website','questions','email'];
     var key=keys[state.leadStep-1];
     if(key==='email' && !/^(skip|pomin|pomiń|uberspringen|überspringen|passer|تخطي)$/i.test(q.trim()) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.trim())){
-      return state.lang==='pl'
-        ? 'Ten email wygląda na niepełny. Wpisz poprawny adres albo „pomiń”.'
-        : 'That email looks incomplete. Please write a valid email address or “skip”.';
+      var em={pl:'Ten email wygląda na niepełny. Wpisz poprawny adres albo „pomiń”.',
+        de:'Diese E-Mail sieht unvollständig aus. Bitte geben Sie eine gültige E-Mail-Adresse ein oder schreiben Sie „überspringen“.',
+        fr:'Cet e-mail semble incomplet. Écrivez une adresse e-mail valide ou « passer ».',
+        ar:'يبدو هذا البريد غير مكتمل. اكتب عنوان بريد صحيحًا أو «تخطي».'};
+      return em[state.lang]||'That email looks incomplete. Please write a valid email address or “skip”.';
     }
     state.lead[key]=q.trim();
     if(state.leadStep<4){
@@ -826,30 +863,30 @@ var GUARD_I18N={
     state.leadStep=0;state.lastIntent='lead_done';
     var summary='Hi AD9AI,\n\nI want a free demo assistant and the free 7-day pilot.\n\nBusiness: '+state.lead.business+'\nWebsite: '+state.lead.website+'\nCustomers ask most about: '+state.lead.questions+'\nReply email: '+state.lead.email+'\n\nPlease build my free demo and tell me the next steps.\n\nThanks!';
     setTimeout(function(){addEmailAction(summary);defaultChips();},80);
-    return (state.lang==='pl'
-      ? 'Gotowe. Oto przygotowane zgłoszenie:\n\n'
-      : 'Done. Here is your prepared request:\n\n')+summary+
-      (state.lang==='pl'
-        ? '\n\nKliknij przycisk poniżej, aby otworzyć email do AD9AI. Nic nie zostało jeszcze wysłane.'
-        : '\n\nUse the button below to open an email to AD9AI. Nothing has been sent yet.');
+    var done={pl:['Gotowe. Oto przygotowane zgłoszenie:\n\n','\n\nKliknij przycisk poniżej, aby otworzyć email do AD9AI. Nic nie zostało jeszcze wysłane.'],
+      de:['Fertig. Hier ist Ihre vorbereitete Anfrage:\n\n','\n\nNutzen Sie die Schaltfläche unten, um eine E-Mail an AD9AI zu öffnen. Es wurde noch nichts gesendet.'],
+      fr:['Terminé. Voici votre demande préparée :\n\n','\n\nUtilisez le bouton ci-dessous pour ouvrir un e-mail à AD9AI. Rien n’a encore été envoyé.'],
+      ar:['تم. إليك طلبك المحضّر:\n\n','\n\nاستخدم الزر أدناه لفتح بريد إلى AD9AI. لم يُرسل شيء بعد.']};
+    var d=done[state.lang]||['Done. Here is your prepared request:\n\n','\n\nUse the button below to open an email to AD9AI. Nothing has been sent yet.'];
+    return d[0]+summary+d[1];
   }
 
   function respond(q){
     if(state.leadStep>0){
       if(/^(cancel|stop|anuluj|abbruch|annuler)$/i.test(q.trim())){
         state.leadStep=0;defaultChips();
-        return state.lang==='pl'?'Anulowałem przygotowanie zgłoszenia. Możesz zapytać o cenę, pilotaż albo przekazanie do człowieka.':'I cancelled the demo request preparation. You can ask about price, the pilot or human handover.';
+        var cx={pl:'Anulowałem przygotowanie zgłoszenia. Możesz zapytać o cenę, pilotaż albo przekazanie do człowieka.',de:'Ich habe die Vorbereitung der Demo-Anfrage abgebrochen. Sie können nach Preis, Pilotprojekt oder menschlicher Übergabe fragen.',fr:'J’ai annulé la préparation de la demande de démo. Vous pouvez demander le prix, le pilote ou le transfert humain.',ar:'ألغيت تحضير طلب العرض التجريبي. يمكنك السؤال عن السعر أو التجربة أو التحويل إلى إنسان.'};return cx[state.lang]||'I cancelled the demo request preparation. You can ask about price, the pilot or human handover.';
       }
       return leadAnswer(q);
     }
     var result=answer(q,state);
     state.lang=result.lang;state.lastIntent=result.intent;
     if(result.intent==='start_lead') return startLead(result.lang);
-    if(result.intent==='demo') setChips(['Yes, prepare my demo request','Price','7-day pilot','Human handover']);
-    else if(result.intent==='price') setChips(['Free demo','7-day pilot','Contract','Human handover']);
-    else if(result.intent==='fallback'||result.intent==='gibberish') setChips(['Free demo','Price','Languages','Human handover']);
+    if(result.intent==='demo') setChips(chipLabels(['yes','price','pilot','handover']));
+    else if(result.intent==='price') setChips(chipLabels(['demo','pilot','contract','handover']));
+    else if(result.intent==='fallback'||result.intent==='gibberish') setChips(chipLabels(['demo','price','languages','handover']));
     else defaultChips();
-    if(norm(q)==='yes prepare my demo request') return startLead(result.lang);
+    if(['yes prepare my demo request','tak przygotuj zgloszenie demo','ja demo anfrage vorbereiten','oui preparer ma demande de demo'].indexOf(norm(q))>-1 || q===UI.ar.chips.yes) return startLead(result.lang);
     return result.text;
   }
 

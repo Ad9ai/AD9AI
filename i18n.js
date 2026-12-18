@@ -12,17 +12,17 @@
     { code: "fr", label: "FR", name: "Français" },
     { code: "ar", label: "AR", name: "العربية" }
   ];
-  var DICT = {
+var DICT = {
  "pl": {
-  "For warehouses, wholesalers and agriculture": "Dla hurtowni, dystrybutorów i rolnictwa",
-  "When orders are large, manual status calls and messy email threads cost real money. AD9AI can build an order-control assistant and dashboard around your routine: order status, delivery, stock and document questions answered around the clock, structured order intake, and immediate human handover for large or complex orders.": "Przy dużych zamówieniach telefony o status i chaotyczne wątki e-mail kosztują prawdziwe pieniądze. AD9AI może zbudować asystenta kontroli zamówień i panel dopasowany do Państwa pracy: odpowiedzi o statusie zamówienia, dostawie, dostępności i dokumentach przez całą dobę, uporządkowane przyjmowanie zamówień oraz natychmiastowe przekazanie do człowieka spraw dużych i złożonych.",
+  "For warehouses, wholesalers and agriculture": "Dla magazynów, hurtowni i rolnictwa",
+  "When orders are large, manual status calls and messy email threads cost real money. AD9AI can build an order-control assistant and dashboard around your routine: order status, delivery, stock and document questions answered around the clock, structured order intake, and immediate human handover for large or complex orders.": "Przy dużych zamówieniach telefony o status i chaotyczne wątki e-mail kosztują prawdziwe pieniądze. AD9AI może zbudować asystenta kontroli zamówień i panel dopasowany do Twojej pracy: odpowiedzi o statusie zamówienia, dostawie, stanie magazynowym i dokumentach przez całą dobę, uporządkowane przyjmowanie zamówień oraz natychmiastowe przekazanie dużych lub złożonych zamówień człowiekowi.",
   "Order status without phone queues": "Status zamówienia bez kolejek telefonicznych",
   "Customers and partners ask where an order is, when delivery arrives, or which documents are ready — and get a clear answer fast.": "Klienci i partnerzy pytają, gdzie jest zamówienie, kiedy dotrze dostawa albo które dokumenty są gotowe — i szybko otrzymują jasną odpowiedź.",
   "Structured large-order intake": "Uporządkowane przyjmowanie dużych zamówień",
-  "Product, quantity, delivery place, date and contact details collected in one clean flow instead of scattered calls and emails.": "Produkt, ilość, miejsce dostawy, termin i dane kontaktowe zebrane w jednym przejrzystym formularzu zamiast rozproszonych telefonów i e-maili.",
+  "Product, quantity, delivery place, date and contact details collected in one clean flow instead of scattered calls and emails.": "Produkt, ilość, miejsce dostawy, termin i dane kontaktowe zebrane w jednym przejrzystym procesie zamiast rozproszonych telefonów i e-maili.",
   "Human control where it matters": "Kontrola człowieka tam, gdzie ma znaczenie",
-  "High-value, urgent or uncertain cases go straight to your team with the full context attached.": "Sprawy o dużej wartości, pilne albo niepewne trafiają od razu do Państwa zespołu wraz z pełnym kontekstem.",
-  "Also for warehouses, wholesalers and agriculture businesses with large orders: order-status answers, structured order intake and human handover for high-value cases, through our": "Także dla hurtowni, dystrybutorów i firm rolniczych obsługujących duże zamówienia: odpowiedzi o statusie zamówień, uporządkowane przyjmowanie zamówień i przekazanie do człowieka spraw o dużej wartości — w ramach usługi",
+  "High-value, urgent or uncertain cases go straight to your team with the full context attached.": "Sprawy o dużej wartości, pilne albo niepewne trafiają od razu do Twojego zespołu wraz z pełnym kontekstem.",
+  "Also for warehouses, wholesalers and agriculture businesses with large orders: order-status answers, structured order intake and human handover for high-value cases, through our": "Także dla magazynów, hurtowni i firm rolniczych obsługujących duże zamówienia: odpowiedzi o statusie zamówień, uporządkowane przyjmowanie zamówień i przekazanie do człowieka spraw o dużej wartości — w ramach usługi",
   "Branding — logo & visual identity — AD9AI": "Branding — logo i identyfikacja wizualna — AD9AI",
   "Chatbots & more for e-commerce": "Chatboty i więcej dla e-commerce",
   "3D Websites": "Strony 3D",
@@ -390,7 +390,55 @@
   "Sending…": "Wysyłanie…",
   "✅ Sent! We will reply with your demo plan. Check your inbox (and spam folder) for our answer.": "✅ Wysłano! Odpowiemy z planem Twojego demo. Sprawdź skrzynkę (i folder spam).",
   "✅ Sent": "✅ Wysłano",
-  "Copied ✓": "Skopiowano ✓"
+  "Copied ✓": "Skopiowano ✓",
+  "Intelligence. Engineered for Business.": "Inteligencja. Zaprojektowana dla biznesu.",
+  "Chatbot": "Chatbot",
+  "Branding": "Branding",
+  "FAQ": "FAQ",
+  "A complete starter identity for your business: logo, colours, fonts and ready-to-use social templates — so your website, packaging and Instagram finally look like": "Kompletna tożsamość startowa Twojej firmy: logo, kolory, fonty i gotowe szablony social mediów — aby Twoja strona, opakowania i Instagram wreszcie wyglądały jak",
+  "Send enquiry": "Wyślij zapytanie",
+  "AD9AI — AI systems for business | Free 7-day pilot": "AD9AI — systemy AI dla biznesu | Darmowy 7-dniowy pilotaż",
+  "· Warsaw · AI systems for business": "· Warszawa · Systemy AI dla biznesu",
+  "Your business answers.": "Twoja firma odpowiada.",
+  "AD9AI builds AI assistants and order-control systems for businesses that cannot afford missed questions: stores, warehouses, wholesalers, agriculture and service companies. Delivery, returns, products, stock and order status answered": "AD9AI buduje asystentów AI i systemy kontroli zamówień dla firm, które nie mogą pozwolić sobie na pominięte pytania: sklepów, magazynów, hurtowni, rolnictwa i firm usługowych. Dostawa, zwroty, produkty, stan magazynowy i status zamówienia — odpowiedzi",
+  ", with human handover when it matters.": ", z przekazaniem do człowieka, gdy ma to znaczenie.",
+  "Built for stores, warehouses, wholesalers, agriculture and service businesses": "Stworzone dla sklepów, magazynów, hurtowni, rolnictwa i firm usługowych",
+  "Saturday delivery?": "Dostawa w sobotę?",
+  "Sensitive skin": "Skóra wrażliwa",
+  "My order": "Moje zamówienie",
+  "Talk to a human": "Rozmowa z człowiekiem",
+  "More ways AD9AI helps your business": "Więcej sposobów, w jakie AD9AI pomaga Twojej firmie",
+  "AI assistant": "Asystent AI",
+  "A custom assistant for your business, trained on what you actually sell and how you work.": "Asystent dopasowany do Twojej firmy, przeszkolony na tym, co naprawdę sprzedajesz i jak pracujesz.",
+  "Free demo built for your business before you commit": "Darmowe demo zbudowane dla Twojej firmy, zanim się zobowiążesz",
+  "Tell us about your business": "Opowiedz nam o swojej firmie",
+  "Send your website link and the questions customers ask you most. Two minutes, using the form below.": "Wyślij link do swojej strony i pytania, które klienci zadają najczęściej. Dwie minuty, formularzem poniżej.",
+  "You get a clear summary of what it handled. Continue only if the numbers make sense for your business.": "Otrzymujesz jasne podsumowanie tego, co obsłużył. Kontynuuj tylko, jeśli liczby mają sens dla Twojej firmy.",
+  "No. AD9AI builds and configures the assistant for your business. You review the answers it gives and tell us what to adjust — that is your whole job.": "Nie. AD9AI buduje i konfiguruje asystenta dla Twojej firmy. Przeglądasz jego odpowiedzi i mówisz nam, co poprawić — to całe Twoje zadanie.",
+  "Tell us about your business and hit send — it comes straight to us, no email app needed. We reply with your demo plan — no spam, no obligation.": "Opowiedz nam o swojej firmie i kliknij wyślij — trafi prosto do nas, bez aplikacji e-mail. Odpowiemy planem demo — bez spamu i zobowiązań.",
+  "Your business link": "Link do Twojej firmy",
+  "(website or social profile)": "(strona internetowa lub profil społecznościowy)",
+  "Send & get my free demo": "Wyślij i odbierz darmowe demo",
+  "Watch AI Crafters": "Oglądaj AI Crafters",
+  "Previous language": "Poprzedni język",
+  "Next language": "Następny język",
+  "AD9AI on Product Hunt": "AD9AI na Product Hunt",
+  "When you use the form on our home page (or email us), we receive what you send: your business link, what you sell, your biggest customer-question pain, and optionally your name and email address. The form is delivered to our inbox through FormSubmit, a form-delivery service; if that fails, your email app opens instead.": "Gdy używasz formularza na naszej stronie głównej (lub piszesz do nas e-mail), otrzymujemy to, co wyślesz: link do Twojej firmy, co sprzedajesz, największy problem z pytaniami klientów oraz opcjonalnie Twoje imię i adres e-mail. Formularz trafia do naszej skrzynki przez FormSubmit, usługę dostarczania formularzy; jeśli to się nie uda, otworzy się Twoja aplikacja e-mail.",
+  "The demo chatbot and AD9AI assistant on this site": "Chatbot demo i asystent AD9AI na tej stronie",
+  "The “Luna Skin” demo is fictional and runs entirely in your browser. The “Ask AD9AI” assistant is AD9AI’s own website assistant and also runs in your browser from approved AD9AI offer information. Neither collects, sends, or stores chat text. If you use the assistant to prepare a demo request, nothing is sent unless you choose to open and send the prepared email yourself. Please don't type passwords or sensitive personal data into either chat.": "Demo „Luna Skin” jest fikcyjne i działa w całości w Twojej przeglądarce. Asystent „Ask AD9AI” to własny asystent strony AD9AI i również działa w Twojej przeglądarce na podstawie zatwierdzonych informacji o ofercie AD9AI. Żaden z nich nie zbiera, nie wysyła ani nie przechowuje tekstu czatu. Jeśli użyjesz asystenta do przygotowania zgłoszenia demo, nic nie zostanie wysłane, dopóki sam nie otworzysz i nie wyślesz przygotowanego e-maila. Nie wpisuj haseł ani wrażliwych danych osobowych do żadnego z czatów.",
+  "Newsletter and promo codes": "Newsletter i kody promocyjne",
+  "If you subscribe to our newsletter popup, we receive your email address and your explicit consent to receive AD9AI tips, updates and offers (maximum 2 emails a month). Signups are delivered to our inbox through FormSubmit. We confirm your subscription by email before adding you to the list or sending any promo code. Every marketing email identifies AD9AI (Warsaw, Poland; contact aatif.ad9ai@gmail.com), explains why you received it, and lets you unsubscribe at any time by replying or emailing us; we then delete you from the list. We never buy, scrape or import email lists, and we never email anonymous website visitors.": "Jeśli zapiszesz się przez nasz popup newslettera, otrzymujemy Twój adres e-mail i Twoją wyraźną zgodę na otrzymywanie wskazówek, nowości i ofert AD9AI (maksymalnie 2 e-maile miesięcznie). Zapisy trafiają do naszej skrzynki przez FormSubmit. Potwierdzamy zapis e-mailem, zanim dodamy Cię do listy lub wyślemy kod promocyjny. Każdy e-mail marketingowy identyfikuje AD9AI (Warszawa, Polska; kontakt aatif.ad9ai@gmail.com), wyjaśnia, dlaczego go otrzymałeś, i pozwala wypisać się w każdej chwili, odpowiadając lub pisząc do nas; wtedy usuwamy Cię z listy. Nigdy nie kupujemy, nie scrapujemy ani nie importujemy list e-mail i nigdy nie piszemy do anonimowych odwiedzających stronę.",
+  "AD9AI builds AI assistants, order-control systems, websites and automation for businesses with serious customer and order volume, in English, Polish, German, French and Arabic, with human handover. Free demo and free 7-day pilot. Warsaw, Poland.": "AD9AI buduje asystentów AI, systemy kontroli zamówień, strony internetowe i automatyzację dla firm z dużą liczbą klientów i zamówień, po angielsku, polsku, niemiecku, francusku i arabsku, z przekazaniem do człowieka. Darmowe demo i darmowy 7-dniowy pilotaż. Warszawa, Polska.",
+  "AD9AI branding for small businesses: logo, colours, fonts and a social-media kit that looks premium. From 2,990 PLN netto + VAT, files ready for print, packaging and socials.": "Branding AD9AI dla małych firm: logo, kolory, fonty i zestaw social mediów o premium wyglądzie. Od 2,990 PLN netto + VAT, pliki gotowe do druku, opakowań i social mediów.",
+  "AD9AI outreach automation: audited, personalised messages to the right businesses in English, Polish, German, French or Arabic — verified contacts, timezone-aware sending, automatic follow-ups. From 1,990 PLN netto + VAT setup + 2,990 PLN/month.": "Automatyzacja outreachu AD9AI: audytowane, personalizowane wiadomości do właściwych firm po angielsku, polsku, niemiecku, francusku lub arabsku — zweryfikowane kontakty, wysyłka z uwzględnieniem stref czasowych, automatyczne follow-upy. Od 1,990 PLN netto + VAT za wdrożenie + 2,990 PLN/miesiąc.",
+  "How AD9AI (Warsaw, Poland) handles personal data from its contact form, demo requests and chatbot pilots.": "Jak AD9AI (Warszawa, Polska) przetwarza dane osobowe z formularza kontaktowego, zgłoszeń demo i pilotaży chatbotów.",
+  "AD9AI control software: a simple dashboard to edit your website text, products and prices and see leads — no code, no developer needed. From 5,990 PLN netto + VAT + 599 PLN/month.": "Oprogramowanie kontrolne AD9AI: prosty panel do edycji tekstów, produktów i cen na stronie oraz przeglądania leadów — bez kodu i bez programisty. Od 5,990 PLN netto + VAT + 599 PLN/miesiąc.",
+  "AD9AI builds fast, mobile-first 3D websites for businesses, on your own custom domain, with an AI chatbot built in. From 5,490 PLN netto + VAT.": "AD9AI buduje szybkie strony 3D mobile-first dla firm, na Twojej własnej domenie, z wbudowanym chatbotem AI. Od 5,490 PLN netto + VAT.",
+  "Sent": "Wysłano",
+  "Sent! We will reply with your demo plan. Check your inbox (and spam folder) for our answer.": "Wysłano! Odpowiemy planem demo. Sprawdź skrzynkę (i folder spam) w poszukiwaniu odpowiedzi.",
+  "Thanks! We will reply soon.": "Dziękujemy! Odpowiemy wkrótce.",
+  "Sent! We will reply with next steps. Check your inbox (and spam folder).": "Wysłano! Odpowiemy z kolejnymi krokami. Sprawdź skrzynkę (i folder spam).",
+  "Sending in the browser did not work — opening your email app instead.": "Wysyłanie w przeglądarce nie zadziałało — otwieramy Twoją aplikację e-mail."
  },
  "de": {
   "Branding — logo & visual identity — AD9AI": "Branding — Logo & visuelle Identität — AD9AI",
@@ -762,7 +810,66 @@
   "Sending…": "Senden…",
   "✅ Sent! We will reply with your demo plan. Check your inbox (and spam folder) for our answer.": "✅ Gesendet! Wir antworten mit Ihrem Demo-Plan. Prüfen Sie Ihr Postfach (und den Spam-Ordner).",
   "✅ Sent": "✅ Gesendet",
-  "Copied ✓": "Kopiert ✓"
+  "Copied ✓": "Kopiert ✓",
+  "Intelligence. Engineered for Business.": "Intelligenz. Entwickelt für Unternehmen.",
+  "Chatbot": "Chatbot",
+  "Branding": "Branding",
+  "FAQ": "FAQ",
+  "(optional)": "(optional)",
+  "Bundle:": "Paket:",
+  "A complete starter identity for your business: logo, colours, fonts and ready-to-use social templates — so your website, packaging and Instagram finally look like": "Eine komplette Startidentität für Ihr Unternehmen: Logo, Farben, Schriften und fertige Social-Media-Vorlagen — damit Ihre Website, Verpackung und Instagram endlich aussehen wie",
+  "Send enquiry": "Anfrage senden",
+  "AD9AI — AI systems for business | Free 7-day pilot": "AD9AI — KI-Systeme für Unternehmen | Kostenloses 7-tägiges Pilotprojekt",
+  "· Warsaw · AI systems for business": "· Warschau · KI-Systeme für Unternehmen",
+  "Your business answers.": "Ihr Unternehmen antwortet.",
+  "AD9AI builds AI assistants and order-control systems for businesses that cannot afford missed questions: stores, warehouses, wholesalers, agriculture and service companies. Delivery, returns, products, stock and order status answered": "AD9AI baut KI-Assistenten und Systeme zur Bestellkontrolle für Unternehmen, die sich verpasste Fragen nicht leisten können: Shops, Lager, Großhändler, Landwirtschaft und Dienstleister. Lieferung, Rückgaben, Produkte, Bestand und Bestellstatus werden beantwortet",
+  ", with human handover when it matters.": ", mit Übergabe an einen Menschen, wenn es darauf ankommt.",
+  "Built for stores, warehouses, wholesalers, agriculture and service businesses": "Gebaut für Shops, Lager, Großhändler, Landwirtschaft und Dienstleistungsunternehmen",
+  "Saturday delivery?": "Lieferung am Samstag?",
+  "Sensitive skin": "Empfindliche Haut",
+  "My order": "Meine Bestellung",
+  "Talk to a human": "Mit einem Menschen sprechen",
+  "More ways AD9AI helps your business": "Weitere Wege, wie AD9AI Ihr Unternehmen unterstützt",
+  "AI assistant": "KI-Assistent",
+  "A custom assistant for your business, trained on what you actually sell and how you work.": "Ein individueller Assistent für Ihr Unternehmen, trainiert auf das, was Sie wirklich verkaufen und wie Sie arbeiten.",
+  "Free demo built for your business before you commit": "Kostenlose Demo für Ihr Unternehmen, bevor Sie sich festlegen",
+  "Tell us about your business": "Erzählen Sie uns von Ihrem Unternehmen",
+  "Send your website link and the questions customers ask you most. Two minutes, using the form below.": "Senden Sie Ihren Website-Link und die Fragen, die Kunden am häufigsten stellen. Zwei Minuten, über das Formular unten.",
+  "You get a clear summary of what it handled. Continue only if the numbers make sense for your business.": "Sie erhalten eine klare Zusammenfassung dessen, was er bearbeitet hat. Machen Sie nur weiter, wenn die Zahlen für Ihr Unternehmen sinnvoll sind.",
+  "No. AD9AI builds and configures the assistant for your business. You review the answers it gives and tell us what to adjust — that is your whole job.": "Nein. AD9AI baut und konfiguriert den Assistenten für Ihr Unternehmen. Sie prüfen seine Antworten und sagen uns, was anzupassen ist — das ist Ihre ganze Aufgabe.",
+  "Tell us about your business and hit send — it comes straight to us, no email app needed. We reply with your demo plan — no spam, no obligation.": "Erzählen Sie uns von Ihrem Unternehmen und klicken Sie auf Senden — es kommt direkt zu uns, keine E-Mail-App nötig. Wir antworten mit Ihrem Demo-Plan — kein Spam, keine Verpflichtung.",
+  "Your business link": "Ihr Unternehmenslink",
+  "(website or social profile)": "(Website oder Social-Media-Profil)",
+  "Send & get my free demo": "Senden und kostenlose Demo erhalten",
+  "Watch AI Crafters": "AI Crafters ansehen",
+  "Previous language": "Vorherige Sprache",
+  "Next language": "Nächste Sprache",
+  "AD9AI on Product Hunt": "AD9AI auf Product Hunt",
+  "Also for warehouses, wholesalers and agriculture businesses with large orders: order-status answers, structured order intake and human handover for high-value cases, through our": "Auch für Lager, Großhändler und Landwirtschaftsbetriebe mit großen Bestellungen: Antworten zum Bestellstatus, strukturierte Bestellannahme und Übergabe hochwertiger Fälle an einen Menschen, über unsere",
+  "When you use the form on our home page (or email us), we receive what you send: your business link, what you sell, your biggest customer-question pain, and optionally your name and email address. The form is delivered to our inbox through FormSubmit, a form-delivery service; if that fails, your email app opens instead.": "Wenn Sie das Formular auf unserer Startseite nutzen (oder uns eine E-Mail schreiben), erhalten wir, was Sie senden: Ihren Unternehmenslink, was Sie verkaufen, Ihr größtes Problem mit Kundenfragen und optional Ihren Namen und Ihre E-Mail-Adresse. Das Formular wird über FormSubmit, einen Formular-Zustelldienst, an unser Postfach geliefert; falls das fehlschlägt, öffnet sich stattdessen Ihre E-Mail-App.",
+  "The demo chatbot and AD9AI assistant on this site": "Der Demo-Chatbot und der AD9AI-Assistent auf dieser Website",
+  "The “Luna Skin” demo is fictional and runs entirely in your browser. The “Ask AD9AI” assistant is AD9AI’s own website assistant and also runs in your browser from approved AD9AI offer information. Neither collects, sends, or stores chat text. If you use the assistant to prepare a demo request, nothing is sent unless you choose to open and send the prepared email yourself. Please don't type passwords or sensitive personal data into either chat.": "Die „Luna Skin“-Demo ist fiktiv und läuft vollständig in Ihrem Browser. Der „Ask AD9AI“-Assistent ist der eigene Website-Assistent von AD9AI und läuft ebenfalls in Ihrem Browser auf Basis freigegebener AD9AI-Angebotsinformationen. Keiner von beiden sammelt, sendet oder speichert Chattext. Wenn Sie den Assistenten zur Vorbereitung einer Demo-Anfrage nutzen, wird nichts gesendet, es sei denn, Sie öffnen und senden die vorbereitete E-Mail selbst. Bitte geben Sie in keinen der Chats Passwörter oder sensible personenbezogene Daten ein.",
+  "Newsletter and promo codes": "Newsletter und Aktionscodes",
+  "If you subscribe to our newsletter popup, we receive your email address and your explicit consent to receive AD9AI tips, updates and offers (maximum 2 emails a month). Signups are delivered to our inbox through FormSubmit. We confirm your subscription by email before adding you to the list or sending any promo code. Every marketing email identifies AD9AI (Warsaw, Poland; contact aatif.ad9ai@gmail.com), explains why you received it, and lets you unsubscribe at any time by replying or emailing us; we then delete you from the list. We never buy, scrape or import email lists, and we never email anonymous website visitors.": "Wenn Sie sich über unser Newsletter-Popup anmelden, erhalten wir Ihre E-Mail-Adresse und Ihre ausdrückliche Einwilligung, AD9AI-Tipps, Updates und Angebote zu erhalten (maximal 2 E-Mails pro Monat). Anmeldungen werden über FormSubmit an unser Postfach geliefert. Wir bestätigen Ihre Anmeldung per E-Mail, bevor wir Sie zur Liste hinzufügen oder einen Aktionscode senden. Jede Marketing-E-Mail identifiziert AD9AI (Warschau, Polen; Kontakt aatif.ad9ai@gmail.com), erklärt, warum Sie sie erhalten haben, und ermöglicht die Abmeldung jederzeit per Antwort oder E-Mail an uns; dann löschen wir Sie von der Liste. Wir kaufen, scrapen oder importieren niemals E-Mail-Listen und schreiben niemals anonyme Website-Besucher an.",
+  "For warehouses, wholesalers and agriculture": "Für Lager, Großhändler und Landwirtschaft",
+  "When orders are large, manual status calls and messy email threads cost real money. AD9AI can build an order-control assistant and dashboard around your routine: order status, delivery, stock and document questions answered around the clock, structured order intake, and immediate human handover for large or complex orders.": "Bei großen Bestellungen kosten manuelle Statusanrufe und unübersichtliche E-Mail-Verläufe echtes Geld. AD9AI kann einen Assistenten zur Bestellkontrolle und ein Dashboard rund um Ihre Abläufe bauen: Fragen zu Bestellstatus, Lieferung, Bestand und Dokumenten rund um die Uhr beantwortet, strukturierte Bestellannahme und sofortige Übergabe großer oder komplexer Bestellungen an einen Menschen.",
+  "Order status without phone queues": "Bestellstatus ohne Telefonwarteschlangen",
+  "Customers and partners ask where an order is, when delivery arrives, or which documents are ready — and get a clear answer fast.": "Kunden und Partner fragen, wo eine Bestellung ist, wann die Lieferung ankommt oder welche Dokumente bereit sind — und erhalten schnell eine klare Antwort.",
+  "Structured large-order intake": "Strukturierte Annahme großer Bestellungen",
+  "Product, quantity, delivery place, date and contact details collected in one clean flow instead of scattered calls and emails.": "Produkt, Menge, Lieferort, Datum und Kontaktdaten in einem sauberen Ablauf gesammelt statt verstreuter Anrufe und E-Mails.",
+  "Human control where it matters": "Menschliche Kontrolle, wo sie zählt",
+  "High-value, urgent or uncertain cases go straight to your team with the full context attached.": "Hochwertige, dringende oder unsichere Fälle gehen direkt an Ihr Team, mit dem vollständigen Kontext.",
+  "AD9AI builds AI assistants, order-control systems, websites and automation for businesses with serious customer and order volume, in English, Polish, German, French and Arabic, with human handover. Free demo and free 7-day pilot. Warsaw, Poland.": "AD9AI baut KI-Assistenten, Systeme zur Bestellkontrolle, Websites und Automatisierung für Unternehmen mit hohem Kunden- und Bestellvolumen, auf Englisch, Polnisch, Deutsch, Französisch und Arabisch, mit menschlicher Übergabe. Kostenlose Demo und kostenloses 7-tägiges Pilotprojekt. Warschau, Polen.",
+  "AD9AI branding for small businesses: logo, colours, fonts and a social-media kit that looks premium. From 2,990 PLN netto + VAT, files ready for print, packaging and socials.": "AD9AI Branding für kleine Unternehmen: Logo, Farben, Schriften und ein Social-Media-Kit mit Premium-Look. Ab 2,990 PLN netto + VAT, Dateien bereit für Druck, Verpackung und Social Media.",
+  "AD9AI outreach automation: audited, personalised messages to the right businesses in English, Polish, German, French or Arabic — verified contacts, timezone-aware sending, automatic follow-ups. From 1,990 PLN netto + VAT setup + 2,990 PLN/month.": "AD9AI Outreach-Automatisierung: geprüfte, personalisierte Nachrichten an die richtigen Unternehmen auf Englisch, Polnisch, Deutsch, Französisch oder Arabisch — verifizierte Kontakte, zeitzonenbewusster Versand, automatische Follow-ups. Ab 1,990 PLN netto + VAT Einrichtung + 2,990 PLN/Monat.",
+  "How AD9AI (Warsaw, Poland) handles personal data from its contact form, demo requests and chatbot pilots.": "Wie AD9AI (Warschau, Polen) personenbezogene Daten aus Kontaktformular, Demo-Anfragen und Chatbot-Pilotprojekten verarbeitet.",
+  "AD9AI control software: a simple dashboard to edit your website text, products and prices and see leads — no code, no developer needed. From 5,990 PLN netto + VAT + 599 PLN/month.": "AD9AI Kontrollsoftware: ein einfaches Dashboard zum Bearbeiten von Website-Texten, Produkten und Preisen und zum Sehen von Leads — kein Code, kein Entwickler nötig. Ab 5,990 PLN netto + VAT + 599 PLN/Monat.",
+  "AD9AI builds fast, mobile-first 3D websites for businesses, on your own custom domain, with an AI chatbot built in. From 5,490 PLN netto + VAT.": "AD9AI baut schnelle, mobile-first 3D-Websites für Unternehmen, auf Ihrer eigenen Domain, mit eingebautem KI-Chatbot. Ab 5,490 PLN netto + VAT.",
+  "Sent": "Gesendet",
+  "Sent! We will reply with your demo plan. Check your inbox (and spam folder) for our answer.": "Gesendet! Wir antworten mit Ihrem Demo-Plan. Prüfen Sie Ihr Postfach (und den Spam-Ordner) auf unsere Antwort.",
+  "Thanks! We will reply soon.": "Danke! Wir antworten bald.",
+  "Sent! We will reply with next steps. Check your inbox (and spam folder).": "Gesendet! Wir antworten mit den nächsten Schritten. Prüfen Sie Ihr Postfach (und den Spam-Ordner).",
+  "Sending in the browser did not work — opening your email app instead.": "Das Senden im Browser hat nicht funktioniert — wir öffnen stattdessen Ihre E-Mail-App."
  },
  "fr": {
   "Branding — logo & visual identity — AD9AI": "Branding — logo et identité visuelle — AD9AI",
@@ -1134,12 +1241,70 @@
   "Sending…": "Envoi…",
   "✅ Sent! We will reply with your demo plan. Check your inbox (and spam folder) for our answer.": "✅ Envoyé ! Nous répondrons avec le plan de votre démo. Vérifiez votre boîte de réception (et les spams).",
   "✅ Sent": "✅ Envoyé",
-  "Copied ✓": "Copié ✓"
+  "Copied ✓": "Copié ✓",
+  "Intelligence. Engineered for Business.": "L’intelligence. Conçue pour les entreprises.",
+  "Chatbot": "Chatbot",
+  "Branding": "Image de marque",
+  "FAQ": "FAQ",
+  "Services": "Services",
+  "A complete starter identity for your business: logo, colours, fonts and ready-to-use social templates — so your website, packaging and Instagram finally look like": "Une identité de départ complète pour votre entreprise : logo, couleurs, polices et modèles sociaux prêts à l’emploi — pour que votre site, vos emballages et Instagram ressemblent enfin à",
+  "Send enquiry": "Envoyer la demande",
+  "AD9AI — AI systems for business | Free 7-day pilot": "AD9AI — systèmes IA pour entreprises | Pilote gratuit de 7 jours",
+  "· Warsaw · AI systems for business": "· Varsovie · Systèmes IA pour entreprises",
+  "Your business answers.": "Votre entreprise répond.",
+  "AD9AI builds AI assistants and order-control systems for businesses that cannot afford missed questions: stores, warehouses, wholesalers, agriculture and service companies. Delivery, returns, products, stock and order status answered": "AD9AI construit des assistants IA et des systèmes de contrôle des commandes pour les entreprises qui ne peuvent pas se permettre des questions manquées : boutiques, entrepôts, grossistes, agriculture et sociétés de services. Livraison, retours, produits, stock et statut de commande — réponses",
+  ", with human handover when it matters.": ", avec transfert à un humain quand cela compte.",
+  "Built for stores, warehouses, wholesalers, agriculture and service businesses": "Conçu pour les boutiques, entrepôts, grossistes, l’agriculture et les entreprises de services",
+  "Saturday delivery?": "Livraison le samedi ?",
+  "Sensitive skin": "Peau sensible",
+  "My order": "Ma commande",
+  "Talk to a human": "Parler à un humain",
+  "More ways AD9AI helps your business": "D’autres façons dont AD9AI aide votre entreprise",
+  "AI assistant": "Assistant IA",
+  "A custom assistant for your business, trained on what you actually sell and how you work.": "Un assistant sur mesure pour votre entreprise, entraîné sur ce que vous vendez réellement et votre façon de travailler.",
+  "Free demo built for your business before you commit": "Démo gratuite construite pour votre entreprise avant tout engagement",
+  "Tell us about your business": "Parlez-nous de votre entreprise",
+  "Send your website link and the questions customers ask you most. Two minutes, using the form below.": "Envoyez le lien de votre site et les questions que vos clients posent le plus. Deux minutes, avec le formulaire ci-dessous.",
+  "You get a clear summary of what it handled. Continue only if the numbers make sense for your business.": "Vous recevez un résumé clair de ce qu’il a traité. Continuez uniquement si les chiffres ont du sens pour votre entreprise.",
+  "No. AD9AI builds and configures the assistant for your business. You review the answers it gives and tell us what to adjust — that is your whole job.": "Non. AD9AI construit et configure l’assistant pour votre entreprise. Vous vérifiez ses réponses et nous dites quoi ajuster — c’est tout votre travail.",
+  "Tell us about your business and hit send — it comes straight to us, no email app needed. We reply with your demo plan — no spam, no obligation.": "Parlez-nous de votre entreprise et cliquez sur envoyer — cela nous arrive directement, sans application e-mail. Nous répondrons avec votre plan de démo — sans spam ni obligation.",
+  "Your business link": "Lien de votre entreprise",
+  "(website or social profile)": "(site web ou profil social)",
+  "Send & get my free demo": "Envoyer et recevoir ma démo gratuite",
+  "Watch AI Crafters": "Regarder AI Crafters",
+  "Previous language": "Langue précédente",
+  "Next language": "Langue suivante",
+  "AD9AI on Product Hunt": "AD9AI sur Product Hunt",
+  "Also for warehouses, wholesalers and agriculture businesses with large orders: order-status answers, structured order intake and human handover for high-value cases, through our": "Aussi pour les entrepôts, grossistes et entreprises agricoles avec de grosses commandes : réponses sur le statut des commandes, réception structurée des commandes et transfert humain des cas à forte valeur, via notre",
+  "When you use the form on our home page (or email us), we receive what you send: your business link, what you sell, your biggest customer-question pain, and optionally your name and email address. The form is delivered to our inbox through FormSubmit, a form-delivery service; if that fails, your email app opens instead.": "Lorsque vous utilisez le formulaire de notre page d’accueil (ou nous écrivez un e-mail), nous recevons ce que vous envoyez : le lien de votre entreprise, ce que vous vendez, votre plus gros problème de questions clients et, en option, votre nom et votre adresse e-mail. Le formulaire est livré dans notre boîte via FormSubmit, un service de livraison de formulaires ; en cas d’échec, votre application e-mail s’ouvre à la place.",
+  "The demo chatbot and AD9AI assistant on this site": "Le chatbot de démo et l’assistant AD9AI sur ce site",
+  "The “Luna Skin” demo is fictional and runs entirely in your browser. The “Ask AD9AI” assistant is AD9AI’s own website assistant and also runs in your browser from approved AD9AI offer information. Neither collects, sends, or stores chat text. If you use the assistant to prepare a demo request, nothing is sent unless you choose to open and send the prepared email yourself. Please don't type passwords or sensitive personal data into either chat.": "La démo « Luna Skin » est fictive et fonctionne entièrement dans votre navigateur. L’assistant « Ask AD9AI » est l’assistant propre au site AD9AI et fonctionne aussi dans votre navigateur à partir des informations approuvées sur l’offre AD9AI. Aucun des deux ne collecte, n’envoie ni ne stocke le texte du chat. Si vous utilisez l’assistant pour préparer une demande de démo, rien n’est envoyé sauf si vous ouvrez et envoyez vous-même l’e-mail préparé. N’écrivez de mots de passe ni de données personnelles sensibles dans aucun des chats.",
+  "Newsletter and promo codes": "Newsletter et codes promo",
+  "If you subscribe to our newsletter popup, we receive your email address and your explicit consent to receive AD9AI tips, updates and offers (maximum 2 emails a month). Signups are delivered to our inbox through FormSubmit. We confirm your subscription by email before adding you to the list or sending any promo code. Every marketing email identifies AD9AI (Warsaw, Poland; contact aatif.ad9ai@gmail.com), explains why you received it, and lets you unsubscribe at any time by replying or emailing us; we then delete you from the list. We never buy, scrape or import email lists, and we never email anonymous website visitors.": "Si vous vous inscrivez via notre popup newsletter, nous recevons votre adresse e-mail et votre consentement explicite pour recevoir les conseils, nouveautés et offres AD9AI (maximum 2 e-mails par mois). Les inscriptions sont livrées dans notre boîte via FormSubmit. Nous confirmons votre inscription par e-mail avant de vous ajouter à la liste ou d’envoyer un code promo. Chaque e-mail marketing identifie AD9AI (Varsovie, Pologne ; contact aatif.ad9ai@gmail.com), explique pourquoi vous l’avez reçu et vous permet de vous désinscrire à tout moment en répondant ou en nous écrivant ; nous vous supprimons alors de la liste. Nous n’achetons, ne scrappons ni n’importons jamais de listes d’e-mails, et nous n’écrivons jamais aux visiteurs anonymes du site.",
+  "For warehouses, wholesalers and agriculture": "Pour les entrepôts, grossistes et l’agriculture",
+  "When orders are large, manual status calls and messy email threads cost real money. AD9AI can build an order-control assistant and dashboard around your routine: order status, delivery, stock and document questions answered around the clock, structured order intake, and immediate human handover for large or complex orders.": "Quand les commandes sont importantes, les appels manuels sur le statut et les fils d’e-mails désordonnés coûtent de l’argent réel. AD9AI peut construire un assistant de contrôle des commandes et un tableau de bord autour de votre routine : statut de commande, livraison, stock et documents répondus jour et nuit, réception structurée des commandes et transfert humain immédiat pour les commandes importantes ou complexes.",
+  "Order status without phone queues": "Statut de commande sans files d’attente téléphoniques",
+  "Customers and partners ask where an order is, when delivery arrives, or which documents are ready — and get a clear answer fast.": "Les clients et partenaires demandent où est une commande, quand la livraison arrive ou quels documents sont prêts — et reçoivent vite une réponse claire.",
+  "Structured large-order intake": "Réception structurée des grosses commandes",
+  "Product, quantity, delivery place, date and contact details collected in one clean flow instead of scattered calls and emails.": "Produit, quantité, lieu de livraison, date et coordonnées collectés dans un flux clair au lieu d’appels et d’e-mails dispersés.",
+  "Human control where it matters": "Contrôle humain là où cela compte",
+  "High-value, urgent or uncertain cases go straight to your team with the full context attached.": "Les cas à forte valeur, urgents ou incertains vont directement à votre équipe avec tout le contexte.",
+  "AD9AI builds AI assistants, order-control systems, websites and automation for businesses with serious customer and order volume, in English, Polish, German, French and Arabic, with human handover. Free demo and free 7-day pilot. Warsaw, Poland.": "AD9AI construit des assistants IA, des systèmes de contrôle des commandes, des sites web et de l’automatisation pour les entreprises avec un volume important de clients et de commandes, en anglais, polonais, allemand, français et arabe, avec transfert humain. Démo gratuite et pilote gratuit de 7 jours. Varsovie, Pologne.",
+  "AD9AI branding for small businesses: logo, colours, fonts and a social-media kit that looks premium. From 2,990 PLN netto + VAT, files ready for print, packaging and socials.": "Image de marque AD9AI pour petites entreprises : logo, couleurs, polices et kit réseaux sociaux au rendu premium. À partir de 2,990 PLN netto + VAT, fichiers prêts pour l’impression, l’emballage et les réseaux sociaux.",
+  "AD9AI outreach automation: audited, personalised messages to the right businesses in English, Polish, German, French or Arabic — verified contacts, timezone-aware sending, automatic follow-ups. From 1,990 PLN netto + VAT setup + 2,990 PLN/month.": "Automatisation de prospection AD9AI : messages audités et personnalisés aux bonnes entreprises en anglais, polonais, allemand, français ou arabe — contacts vérifiés, envoi selon les fuseaux horaires, relances automatiques. À partir de 1,990 PLN netto + VAT d’installation + 2,990 PLN/mois.",
+  "How AD9AI (Warsaw, Poland) handles personal data from its contact form, demo requests and chatbot pilots.": "Comment AD9AI (Varsovie, Pologne) traite les données personnelles de son formulaire de contact, des demandes de démo et des pilotes de chatbot.",
+  "AD9AI control software: a simple dashboard to edit your website text, products and prices and see leads — no code, no developer needed. From 5,990 PLN netto + VAT + 599 PLN/month.": "Logiciel de contrôle AD9AI : un tableau de bord simple pour modifier les textes, produits et prix de votre site et voir les prospects — sans code ni développeur. À partir de 5,990 PLN netto + VAT + 599 PLN/mois.",
+  "AD9AI builds fast, mobile-first 3D websites for businesses, on your own custom domain, with an AI chatbot built in. From 5,490 PLN netto + VAT.": "AD9AI construit des sites 3D rapides et mobile-first pour les entreprises, sur votre propre domaine, avec un chatbot IA intégré. À partir de 5,490 PLN netto + VAT.",
+  "Sent": "Envoyé",
+  "Sent! We will reply with your demo plan. Check your inbox (and spam folder) for our answer.": "Envoyé ! Nous répondrons avec votre plan de démo. Vérifiez votre boîte mail (et le dossier spam) pour notre réponse.",
+  "Thanks! We will reply soon.": "Merci ! Nous répondrons bientôt.",
+  "Sent! We will reply with next steps. Check your inbox (and spam folder).": "Envoyé ! Nous répondrons avec les prochaines étapes. Vérifiez votre boîte mail (et le dossier spam).",
+  "Sending in the browser did not work — opening your email app instead.": "L’envoi dans le navigateur n’a pas fonctionné — nous ouvrons votre application e-mail à la place."
  },
  "ar": {
   "Branding — logo & visual identity — AD9AI": "الهوية البصرية — الشعار والهوية المرئية — AD9AI",
   "Chatbots & more for e-commerce": "روبوتات دردشة وأكثر للتجارة الإلكترونية",
-  "Chatbot": "روبوت الدردشة",
+  "Chatbot": "روبوت محادثة",
   "3D Websites": "مواقع 3D",
   "Branding": "الهوية البصرية",
   "Control Software": "برنامج التحكم",
@@ -1511,7 +1676,61 @@
   "Sending…": "جارٍ الإرسال…",
   "✅ Sent! We will reply with your demo plan. Check your inbox (and spam folder) for our answer.": "✅ تم الإرسال! سنرد بخطة العرض التجريبي. تحقق من بريدك الوارد (ومجلد الرسائل غير المرغوب فيها).",
   "✅ Sent": "✅ تم الإرسال",
-  "Copied ✓": "تم النسخ ✓"
+  "Copied ✓": "تم النسخ ✓",
+  "Intelligence. Engineered for Business.": "الذكاء. مصمم للأعمال.",
+  "A complete starter identity for your business: logo, colours, fonts and ready-to-use social templates — so your website, packaging and Instagram finally look like": "هوية بداية متكاملة لعملك: شعار وألوان وخطوط وقوالب جاهزة لوسائل التواصل — حتى يبدو موقعك وتغليفك وحسابك على إنستغرام أخيرًا مثل",
+  "Send enquiry": "أرسل الاستفسار",
+  "AD9AI — AI systems for business | Free 7-day pilot": "AD9AI — أنظمة ذكاء اصطناعي للأعمال | تجربة مجانية لمدة 7 أيام",
+  "· Warsaw · AI systems for business": "· وارسو · أنظمة ذكاء اصطناعي للأعمال",
+  "Your business answers.": "عملك يرد.",
+  "AD9AI builds AI assistants and order-control systems for businesses that cannot afford missed questions: stores, warehouses, wholesalers, agriculture and service companies. Delivery, returns, products, stock and order status answered": "تبني AD9AI مساعدين بالذكاء الاصطناعي وأنظمة تحكم في الطلبات للشركات التي لا تستطيع تحمل الأسئلة الفائتة: المتاجر والمستودعات وتجار الجملة والزراعة وشركات الخدمات. التوصيل والإرجاع والمنتجات والمخزون وحالة الطلب — إجابات",
+  ", with human handover when it matters.": "، مع التحويل إلى إنسان عندما يكون الأمر مهمًا.",
+  "Built for stores, warehouses, wholesalers, agriculture and service businesses": "مصمم للمتاجر والمستودعات وتجار الجملة والزراعة وشركات الخدمات",
+  "Saturday delivery?": "التوصيل يوم السبت؟",
+  "Sensitive skin": "البشرة الحساسة",
+  "My order": "طلبي",
+  "Talk to a human": "التحدث إلى إنسان",
+  "More ways AD9AI helps your business": "طرق أخرى تساعد بها AD9AI عملك",
+  "AI assistant": "مساعد ذكاء اصطناعي",
+  "A custom assistant for your business, trained on what you actually sell and how you work.": "مساعد مخصص لعملك، مدرّب على ما تبيعه فعلًا وطريقة عملك.",
+  "Free demo built for your business before you commit": "عرض تجريبي مجاني مبني لعملك قبل أي التزام",
+  "Tell us about your business": "أخبرنا عن عملك",
+  "Send your website link and the questions customers ask you most. Two minutes, using the form below.": "أرسل رابط موقعك والأسئلة التي يطرحها العملاء أكثر. دقيقتان، عبر النموذج أدناه.",
+  "You get a clear summary of what it handled. Continue only if the numbers make sense for your business.": "تحصل على ملخص واضح لما عالجه. تابع فقط إذا كانت الأرقام منطقية لعملك.",
+  "No. AD9AI builds and configures the assistant for your business. You review the answers it gives and tell us what to adjust — that is your whole job.": "لا. تبني AD9AI المساعد وتعدّه لعملك. تراجع إجاباته وتخبرنا بما يجب تعديله — هذه مهمتك بالكامل.",
+  "Tell us about your business and hit send — it comes straight to us, no email app needed. We reply with your demo plan — no spam, no obligation.": "أخبرنا عن عملك واضغط إرسال — يصلنا مباشرة دون تطبيق بريد. سنرد بخطة العرض التجريبي — دون إزعاج أو التزام.",
+  "Your business link": "رابط عملك",
+  "(website or social profile)": "(موقع إلكتروني أو حساب تواصل)",
+  "Send & get my free demo": "أرسل واحصل على عرضي التجريبي المجاني",
+  "Watch AI Crafters": "شاهد AI Crafters",
+  "Previous language": "اللغة السابقة",
+  "Next language": "اللغة التالية",
+  "AD9AI on Product Hunt": "AD9AI على Product Hunt",
+  "Also for warehouses, wholesalers and agriculture businesses with large orders: order-status answers, structured order intake and human handover for high-value cases, through our": "أيضًا للمستودعات وتجار الجملة والشركات الزراعية ذات الطلبات الكبيرة: إجابات عن حالة الطلب، واستقبال منظم للطلبات، وتحويل الحالات عالية القيمة إلى إنسان، عبر",
+  "When you use the form on our home page (or email us), we receive what you send: your business link, what you sell, your biggest customer-question pain, and optionally your name and email address. The form is delivered to our inbox through FormSubmit, a form-delivery service; if that fails, your email app opens instead.": "عندما تستخدم النموذج في صفحتنا الرئيسية (أو تراسلنا بالبريد)، نستلم ما ترسله: رابط عملك، وما تبيعه، وأكبر مشكلة لديك مع أسئلة العملاء، واختياريًا اسمك وعنوان بريدك الإلكتروني. يصل النموذج إلى بريدنا عبر FormSubmit، وهي خدمة توصيل نماذج؛ وإذا فشل ذلك، يُفتح تطبيق البريد لديك بدلًا من ذلك.",
+  "The demo chatbot and AD9AI assistant on this site": "روبوت المحادثة التجريبي ومساعد AD9AI على هذا الموقع",
+  "The “Luna Skin” demo is fictional and runs entirely in your browser. The “Ask AD9AI” assistant is AD9AI’s own website assistant and also runs in your browser from approved AD9AI offer information. Neither collects, sends, or stores chat text. If you use the assistant to prepare a demo request, nothing is sent unless you choose to open and send the prepared email yourself. Please don't type passwords or sensitive personal data into either chat.": "عرض «Luna Skin» خيالي ويعمل بالكامل في متصفحك. مساعد «Ask AD9AI» هو مساعد موقع AD9AI الخاص ويعمل أيضًا في متصفحك من معلومات عرض AD9AI المعتمدة. لا يجمع أي منهما نص المحادثة ولا يرسله ولا يخزنه. إذا استخدمت المساعد لتحضير طلب عرض تجريبي، فلن يُرسل شيء ما لم تفتح البريد المحضّر وترسله بنفسك. لا تكتب كلمات المرور أو البيانات الشخصية الحساسة في أي من المحادثتين.",
+  "Newsletter and promo codes": "النشرة البريدية وأكواد الخصم",
+  "If you subscribe to our newsletter popup, we receive your email address and your explicit consent to receive AD9AI tips, updates and offers (maximum 2 emails a month). Signups are delivered to our inbox through FormSubmit. We confirm your subscription by email before adding you to the list or sending any promo code. Every marketing email identifies AD9AI (Warsaw, Poland; contact aatif.ad9ai@gmail.com), explains why you received it, and lets you unsubscribe at any time by replying or emailing us; we then delete you from the list. We never buy, scrape or import email lists, and we never email anonymous website visitors.": "إذا اشتركت عبر نافذة النشرة البريدية، نستلم عنوان بريدك الإلكتروني وموافقتك الصريحة على تلقي نصائح AD9AI وتحديثاتها وعروضها (بحد أقصى رسالتان شهريًا). تصل الاشتراكات إلى بريدنا عبر FormSubmit. نؤكد اشتراكك بالبريد قبل إضافتك إلى القائمة أو إرسال أي كود خصم. كل رسالة تسويقية تُعرّف بـ AD9AI (وارسو، بولندا؛ التواصل aatif.ad9ai@gmail.com)، وتشرح سبب تلقيك لها، وتتيح إلغاء الاشتراك في أي وقت بالرد أو مراسلتنا؛ ثم نحذفك من القائمة. لا نشتري قوائم بريدية ولا نجمعها ولا نستوردها أبدًا، ولا نراسل زوار الموقع المجهولين أبدًا.",
+  "For warehouses, wholesalers and agriculture": "للمستودعات وتجار الجملة والزراعة",
+  "When orders are large, manual status calls and messy email threads cost real money. AD9AI can build an order-control assistant and dashboard around your routine: order status, delivery, stock and document questions answered around the clock, structured order intake, and immediate human handover for large or complex orders.": "عندما تكون الطلبات كبيرة، تكلف مكالمات الحالة اليدوية وسلاسل البريد الفوضوية مالًا حقيقيًا. يمكن لـ AD9AI بناء مساعد للتحكم في الطلبات ولوحة متابعة حول روتينك: إجابات عن حالة الطلب والتوصيل والمخزون والمستندات على مدار الساعة، واستقبال منظم للطلبات، وتحويل فوري للطلبات الكبيرة أو المعقدة إلى إنسان.",
+  "Order status without phone queues": "حالة الطلب دون انتظار على الهاتف",
+  "Customers and partners ask where an order is, when delivery arrives, or which documents are ready — and get a clear answer fast.": "يسأل العملاء والشركاء أين الطلب، ومتى تصل الشحنة، أو ما المستندات الجاهزة — ويحصلون على إجابة واضحة بسرعة.",
+  "Structured large-order intake": "استقبال منظم للطلبات الكبيرة",
+  "Product, quantity, delivery place, date and contact details collected in one clean flow instead of scattered calls and emails.": "المنتج والكمية ومكان التوصيل والتاريخ وبيانات الاتصال تُجمع في مسار واحد واضح بدل المكالمات والرسائل المتناثرة.",
+  "Human control where it matters": "تحكم الإنسان حيث يهم الأمر",
+  "High-value, urgent or uncertain cases go straight to your team with the full context attached.": "الحالات عالية القيمة أو العاجلة أو غير المؤكدة تذهب مباشرة إلى فريقك مع السياق الكامل.",
+  "AD9AI builds AI assistants, order-control systems, websites and automation for businesses with serious customer and order volume, in English, Polish, German, French and Arabic, with human handover. Free demo and free 7-day pilot. Warsaw, Poland.": "تبني AD9AI مساعدين بالذكاء الاصطناعي وأنظمة تحكم في الطلبات ومواقع وأتمتة للشركات ذات حجم كبير من العملاء والطلبات، بالإنجليزية والبولندية والألمانية والفرنسية والعربية، مع التحويل إلى إنسان. عرض تجريبي مجاني وتجربة مجانية لمدة 7 أيام. وارسو، بولندا.",
+  "AD9AI branding for small businesses: logo, colours, fonts and a social-media kit that looks premium. From 2,990 PLN netto + VAT, files ready for print, packaging and socials.": "هوية AD9AI البصرية للشركات الصغيرة: شعار وألوان وخطوط وحزمة وسائل تواصل بمظهر راقٍ. بدءًا من 2,990 PLN netto + VAT، ملفات جاهزة للطباعة والتغليف ووسائل التواصل.",
+  "AD9AI outreach automation: audited, personalised messages to the right businesses in English, Polish, German, French or Arabic — verified contacts, timezone-aware sending, automatic follow-ups. From 1,990 PLN netto + VAT setup + 2,990 PLN/month.": "أتمتة التواصل من AD9AI: رسائل مدققة ومخصصة للشركات المناسبة بالإنجليزية أو البولندية أو الألمانية أو الفرنسية أو العربية — جهات اتصال موثقة، إرسال يراعي المناطق الزمنية، متابعات تلقائية. بدءًا من 1,990 PLN netto + VAT للإعداد + 2,990 PLN شهريًا.",
+  "How AD9AI (Warsaw, Poland) handles personal data from its contact form, demo requests and chatbot pilots.": "كيف تتعامل AD9AI (وارسو، بولندا) مع البيانات الشخصية من نموذج الاتصال وطلبات العرض التجريبي وتجارب روبوت المحادثة.",
+  "AD9AI control software: a simple dashboard to edit your website text, products and prices and see leads — no code, no developer needed. From 5,990 PLN netto + VAT + 599 PLN/month.": "برنامج تحكم AD9AI: لوحة بسيطة لتحرير نصوص موقعك ومنتجاتك وأسعارك ورؤية العملاء المحتملين — دون كود أو مطور. بدءًا من 5,990 PLN netto + VAT + 599 PLN شهريًا.",
+  "AD9AI builds fast, mobile-first 3D websites for businesses, on your own custom domain, with an AI chatbot built in. From 5,490 PLN netto + VAT.": "تبني AD9AI مواقع ثلاثية الأبعاد سريعة ومناسبة للجوال أولًا للشركات، على نطاقك الخاص، مع روبوت محادثة ذكاء اصطناعي مدمج. بدءًا من 5,490 PLN netto + VAT.",
+  "Sent": "تم الإرسال",
+  "Sent! We will reply with your demo plan. Check your inbox (and spam folder) for our answer.": "تم الإرسال! سنرد بخطة العرض التجريبي. تحقق من بريدك الوارد (ومجلد الرسائل غير المرغوب فيها) لجوابنا.",
+  "Thanks! We will reply soon.": "شكرًا! سنرد قريبًا.",
+  "Sent! We will reply with next steps. Check your inbox (and spam folder).": "تم الإرسال! سنرد بالخطوات التالية. تحقق من بريدك الوارد (ومجلد الرسائل غير المرغوب فيها).",
+  "Sending in the browser did not work — opening your email app instead.": "لم يعمل الإرسال في المتصفح — نفتح تطبيق البريد لديك بدلًا من ذلك."
  }
 };
   var origText = new WeakMap();   // text node -> original raw value
@@ -1557,11 +1776,18 @@
     document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
     var tt = lookup(lang, norm(origTitle));
     document.title = tt == null ? origTitle : tt;
+    document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"], meta[property="og:title"], meta[name="twitter:title"]').forEach(function (m) {
+      if (!origAttr.has(m)) origAttr.set(m, { content: m.getAttribute("content") || "" });
+      var orig = origAttr.get(m).content;
+      var t = lookup(lang, norm(orig));
+      m.setAttribute("data-i18n-content", t == null ? orig : t);
+      m.setAttribute("content", t == null ? orig : t);
+    });
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
         var p = n.parentElement;
         if (!p) return NodeFilter.FILTER_REJECT;
-        if (p.closest("script, style, #chatlog, .lang-switch")) return NodeFilter.FILTER_REJECT;
+        if (p.closest("script, style, #chatlog, .lang-switch, .ad9ai-assistant, .ad9ai-assistant-launch, #ad9ai-newsletter, #ad9ai-cookie-banner, #ad9ai-cookie-settings")) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
     });
@@ -1569,7 +1795,7 @@
     while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(function (n) { translateNode(n, lang); });
     document.querySelectorAll("[placeholder], [aria-label], img[alt]").forEach(function (el) {
-      if (!el.closest(".lang-switch")) translateAttrs(el, lang);
+      if (!el.closest(".lang-switch, .ad9ai-assistant, .ad9ai-assistant-launch, #ad9ai-newsletter, #ad9ai-cookie-banner, #ad9ai-cookie-settings")) translateAttrs(el, lang);
     });
     document.querySelectorAll(".lang-switch button").forEach(function (b) {
       var on = b.getAttribute("data-lang") === lang;
@@ -1577,6 +1803,7 @@
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     try { localStorage.setItem("ad9ai-lang", lang); } catch (e) {}
+    try { document.dispatchEvent(new CustomEvent("ad9ai-lang-change", { detail: { lang: lang } })); } catch (e) {}
   }
 
   function buildSwitcher() {
@@ -1587,7 +1814,8 @@
       "border-radius:999px;padding:5px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;opacity:.75}" +
       ".lang-switch button:hover{opacity:1}" +
       ".lang-switch button.active{background:#8b7bff;border-color:#8b7bff;color:#0a0c14;opacity:1}" +
-      ".lang-switch button:focus-visible{outline:3px solid #5ee0ff;outline-offset:2px}";
+      ".lang-switch button:focus-visible{outline:3px solid #5ee0ff;outline-offset:2px}" +
+      "@media(max-width:760px){#ad9ai-cookie-settings{bottom:86px!important;left:12px!important}#ad9ai-cookie-banner{bottom:86px!important}#ad9ai-newsletter{bottom:158px!important}}";
     document.head.appendChild(style);
     var box = document.createElement("div");
     box.className = "lang-switch";
@@ -1608,8 +1836,29 @@
     if (host) host.appendChild(box); else document.body.insertBefore(box, document.body.firstChild);
   }
 
+  function watchDynamic() {
+    if (!window.MutationObserver || !document.body) return;
+    new MutationObserver(function (muts) {
+      if (current === "en") return;
+      muts.forEach(function (m) {
+        m.addedNodes.forEach(function (n) {
+          if (n.nodeType === 3) {
+            var p = n.parentElement;
+            if (p && !p.closest("script, style, #chatlog, .lang-switch, .ad9ai-assistant, .ad9ai-assistant-launch, #ad9ai-newsletter, #ad9ai-cookie-banner, #ad9ai-cookie-settings")) translateNode(n, current);
+          } else if (n.nodeType === 1 && !n.closest(".ad9ai-assistant, #ad9ai-newsletter, #ad9ai-cookie-banner")) {
+            var w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
+            var tn; while ((tn = w.nextNode())) {
+              var pp = tn.parentElement;
+              if (pp && !pp.closest("script, style, #chatlog, .lang-switch, .ad9ai-assistant, #ad9ai-newsletter, #ad9ai-cookie-banner")) translateNode(tn, current);
+            }
+          }
+        });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
   function init() {
     buildSwitcher();
+    watchDynamic();
     var saved = null;
     try { saved = localStorage.getItem("ad9ai-lang"); } catch (e) {}
     var valid = LANGS.some(function (l) { return l.code === saved; });
@@ -1664,12 +1913,12 @@
     document.title = localizeText(document.title, lang);
     document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').forEach(function (m) {
       if (!origMeta.has(m)) origMeta.set(m, m.getAttribute("content") || "");
-      m.setAttribute("content", localizeText(origMeta.get(m), lang));
+      m.setAttribute("content", localizeText(m.getAttribute("data-i18n-content") || origMeta.get(m), lang));
     });
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
         var p = n.parentElement;
-        if (!p || p.closest("script, style, #chatlog, .lang-switch")) return NodeFilter.FILTER_REJECT;
+        if (!p || p.closest("script, style, #chatlog, .lang-switch, .ad9ai-assistant, .ad9ai-assistant-launch, #ad9ai-newsletter, #ad9ai-cookie-banner, #ad9ai-cookie-settings")) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
     });

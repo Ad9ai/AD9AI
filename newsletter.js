@@ -5,11 +5,11 @@
 var KEY="ad9ai-newsletter", DAY=864e5;
 try{var st=JSON.parse(localStorage.getItem(KEY)||"null");if(st&&(st.done||Date.now()-st.t<7*DAY))return;}catch(e){}
 var T={
-en:{h:"Nine's Newsletter 🤖",p:"AI tips for shops + 20% off setup code after you confirm your email. Max 2 emails a month.",c:"Email me AD9AI tips, updates and offers. Unsubscribe anytime.",b:"Subscribe",ph:"you@yourshop.com",ok:"Almost done — check your inbox to confirm. Your 20% code arrives after confirmation.",err:"Something failed — email aatif.ad9ai@gmail.com and we will add you manually.",small:"AD9AI · Warsaw · aatif.ad9ai@gmail.com · Privacy",close:"Close"},
-pl:{h:"Newsletter Nine'a 🤖",p:"Wskazówki AI dla sklepów + kod -20% na wdrożenie po potwierdzeniu e-maila. Maks. 2 e-maile miesięcznie.",c:"Wysyłajcie mi wskazówki, nowości i oferty AD9AI. Wypisz się w każdej chwili.",b:"Zapisz mnie",ph:"ty@twojsklep.pl",ok:"Prawie gotowe — sprawdź skrzynkę i potwierdź zapis. Kod -20% wyślemy po potwierdzeniu.",err:"Coś poszło nie tak — napisz na aatif.ad9ai@gmail.com, dodamy Cię ręcznie.",small:"AD9AI · Warszawa · aatif.ad9ai@gmail.com · Prywatność",close:"Zamknij"},
-de:{h:"Nines Newsletter 🤖",p:"KI-Tipps für Shops + 20% Rabatt auf die Einrichtung nach E-Mail-Bestätigung. Max. 2 E-Mails/Monat.",c:"Sendet mir AD9AI-Tipps, Updates und Angebote. Jederzeit abbestellbar.",b:"Abonnieren",ph:"du@deinshop.de",ok:"Fast geschafft — bitte Posteingang prüfen und bestätigen. Der 20%-Code folgt nach Bestätigung.",err:"Fehler — schreib an aatif.ad9ai@gmail.com, wir tragen dich manuell ein.",small:"AD9AI · Warschau · aatif.ad9ai@gmail.com · Datenschutz",close:"Schließen"},
-fr:{h:"La newsletter de Nine 🤖",p:"Conseils IA pour boutiques + code -20% sur l'installation après confirmation e-mail. Max 2 e-mails/mois.",c:"Envoyez-moi conseils, nouveautés et offres AD9AI. Désinscription à tout moment.",b:"S'inscrire",ph:"vous@votreboutique.fr",ok:"Presque fini — vérifiez votre boîte mail pour confirmer. Le code -20% arrive après confirmation.",err:"Échec — écrivez à aatif.ad9ai@gmail.com, nous vous ajouterons manuellement.",small:"AD9AI · Varsovie · aatif.ad9ai@gmail.com · Confidentialité",close:"Fermer"},
-ar:{h:"نشرة Nine 🤖",p:"نصائح ذكاء اصطناعي للمتاجر + خصم 20% على الإعداد بعد تأكيد البريد. بحد أقصى رسالتان شهريًا.",c:"أرسلوا لي نصائح وتحديثات وعروض AD9AI. إلغاء الاشتراك في أي وقت.",b:"اشترك",ph:"you@yourshop.com",ok:"اقتربنا — تحقق من بريدك للتأكيد. يصلك كود الخصم بعد التأكيد.",err:"حدث خطأ — راسل aatif.ad9ai@gmail.com وسنضيفك يدويًا.",small:"AD9AI · وارسو · aatif.ad9ai@gmail.com · الخصوصية",close:"إغلاق"}};
+en:{h:"Nine's Newsletter",p:"AI tips for shops + 20% off setup code after you confirm your email. Max 2 emails a month.",c:"Email me AD9AI tips, updates and offers. Unsubscribe anytime.",b:"Subscribe",ph:"you@yourshop.com",ok:"Almost done — check your inbox to confirm. Your 20% code arrives after confirmation.",err:"Something failed — email aatif.ad9ai@gmail.com and we will add you manually.",small:"AD9AI · Warsaw · aatif.ad9ai@gmail.com · Privacy",close:"Close"},
+pl:{h:"Newsletter Nine'a",p:"Wskazówki AI dla sklepów + kod -20% na wdrożenie po potwierdzeniu e-maila. Maks. 2 e-maile miesięcznie.",c:"Wysyłajcie mi wskazówki, nowości i oferty AD9AI. Wypisz się w każdej chwili.",b:"Zapisz mnie",ph:"ty@twojsklep.pl",ok:"Prawie gotowe — sprawdź skrzynkę i potwierdź zapis. Kod -20% wyślemy po potwierdzeniu.",err:"Coś poszło nie tak — napisz na aatif.ad9ai@gmail.com, dodamy Cię ręcznie.",small:"AD9AI · Warszawa · aatif.ad9ai@gmail.com · Prywatność",close:"Zamknij"},
+de:{h:"Nines Newsletter",p:"KI-Tipps für Shops + 20% Rabatt auf die Einrichtung nach E-Mail-Bestätigung. Max. 2 E-Mails/Monat.",c:"Sendet mir AD9AI-Tipps, Updates und Angebote. Jederzeit abbestellbar.",b:"Abonnieren",ph:"du@deinshop.de",ok:"Fast geschafft — bitte Posteingang prüfen und bestätigen. Der 20%-Code folgt nach Bestätigung.",err:"Fehler — schreib an aatif.ad9ai@gmail.com, wir tragen dich manuell ein.",small:"AD9AI · Warschau · aatif.ad9ai@gmail.com · Datenschutz",close:"Schließen"},
+fr:{h:"La newsletter de Nine",p:"Conseils IA pour boutiques + code -20% sur l'installation après confirmation e-mail. Max 2 e-mails/mois.",c:"Envoyez-moi conseils, nouveautés et offres AD9AI. Désinscription à tout moment.",b:"S'inscrire",ph:"vous@votreboutique.fr",ok:"Presque fini — vérifiez votre boîte mail pour confirmer. Le code -20% arrive après confirmation.",err:"Échec — écrivez à aatif.ad9ai@gmail.com, nous vous ajouterons manuellement.",small:"AD9AI · Varsovie · aatif.ad9ai@gmail.com · Confidentialité",close:"Fermer"},
+ar:{h:"نشرة Nine",p:"نصائح ذكاء اصطناعي للمتاجر + خصم 20% على الإعداد بعد تأكيد البريد. بحد أقصى رسالتان شهريًا.",c:"أرسلوا لي نصائح وتحديثات وعروض AD9AI. إلغاء الاشتراك في أي وقت.",b:"اشترك",ph:"you@yourshop.com",ok:"اقتربنا — تحقق من بريدك للتأكيد. يصلك كود الخصم بعد التأكيد.",err:"حدث خطأ — راسل aatif.ad9ai@gmail.com وسنضيفك يدويًا.",small:"AD9AI · وارسو · aatif.ad9ai@gmail.com · الخصوصية",close:"إغلاق"}};
 function lang(){var l=(document.documentElement.lang||"en").slice(0,2);return T[l]?l:"en";}
 function save(done){try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),done:!!done}));}catch(e){}}
 function show(){
@@ -39,5 +39,12 @@ function show(){
  });
 }
 function maybe(){if(document.getElementById("ad9ai-cookie-banner")){setTimeout(maybe,3000);return;}show();}
+document.addEventListener("ad9ai-lang-change",function(){
+ var box=document.getElementById("ad9ai-newsletter");if(!box)return;
+ var email=box.querySelector("[data-email]").value,consent=box.querySelector("[data-consent]").checked;
+ box.remove();show();
+ var nb=document.getElementById("ad9ai-newsletter");
+ if(nb){nb.querySelector("[data-email]").value=email;nb.querySelector("[data-consent]").checked=consent;}
+});
 setTimeout(maybe,10000);
 })();
