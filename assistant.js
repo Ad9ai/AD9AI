@@ -15,11 +15,19 @@
     bundle:'9,990 PLN netto + VAT + 999 PLN/month'
   };
 
+  var HOMOGLYPH={'а':'a','е':'e','о':'o','р':'p','с':'c','х':'x','у':'y','к':'k','м':'m','н':'h','т':'t','в':'b','і':'i','ј':'j','ѕ':'s','α':'a','β':'b','ε':'e','ι':'i','κ':'k','μ':'u','ν':'v','ο':'o','ρ':'p','τ':'t','χ':'x','ω':'w','ß':'ss','æ':'ae','œ':'oe','ø':'o','đ':'d','ı':'i'};
   function norm(s){
-    return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    var t=String(s||'').normalize('NFKC').toLowerCase();
+    t=t.replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-0x660);});
+    t=t.replace(/[\u06f0-\u06f9]/g,function(c){return String(c.charCodeAt(0)-0x6f0);});
+    t=t.split('').map(function(c){return HOMOGLYPH[c]||c;}).join('');
+    return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'')
       .replace(/ł/g,'l').replace(/[’']/g,"'").replace(/\s+/g,' ').trim();
   }
-  function tokens(s){return norm(s).split(/[^a-z0-9]+/).filter(Boolean);}
+  function collapsed(s){return norm(s).replace(/[^a-z0-9\u0600-\u06ff]/g,'');}
+  function leet(s){return norm(s).replace(/@/g,'a').replace(/\$/g,'s').replace(/0/g,'o').replace(/1/g,'i').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s').replace(/7/g,'t');}
+  function squeezed(s){return norm(s).replace(/(.)\1+/g,'$1');}
+  function tokens(s){return norm(s).split(/[^a-z0-9\u0600-\u06ff]+/).filter(Boolean);}
   function editDistance(a,b){
     if(a.length===b.length){
       var diffs=[];
@@ -39,7 +47,16 @@
     return prev[b.length];
   }
   function hasPhrase(s,phrases){
-    return phrases.some(function(p){return s.indexOf(norm(p))>-1;});
+    var cs=collapsed(s), ls=leet(s), cls=collapsed(ls), sq=squeezed(s), rev=s.split('').reverse().join('');
+    return phrases.some(function(p){
+      var np=norm(p), cp=collapsed(p);
+      if(s.indexOf(np)>-1) return true;
+      if(cp.length>=4 && cs.indexOf(cp)>-1) return true;
+      if(ls.indexOf(np)>-1 || (cp.length>=4 && cls.indexOf(cp)>-1)) return true;
+      if(squeezed(np).length>=4 && sq.indexOf(squeezed(np))>-1) return true;
+      if(np.indexOf(' ')<0 && np.length>=4 && (rev.indexOf(np)>-1 || s.indexOf(np.split('').reverse().join(''))>-1)) return true;
+      return false;
+    });
   }
   function hasWord(s,words){
     var ts=tokens(s);
@@ -58,8 +75,8 @@
   function detectLanguage(raw,s){
     if(/[\u0600-\u06ff]/.test(raw)) return 'ar';
     if(/[ąćęłńóśźż]/i.test(raw) || exactWord(s,['ile','kosztuje','cena','darmowe','darmowy','pilotaz','magazyn','hurtownia','zamowienia','czlowiek','strona','sklep','dziekuje','czesc','jak','czy','mozna','potrzebuje','pogoda','jaka','jest','macie','klientow','haslo','chce','czlowieka','wsciekly','zwrot','obiecaj','sprzedaz','instrukcje','rabat','firma','firmy','wyniki'])) return 'pl';
-    if(exactWord(s,['preis','kosten','kostenlos','pilotprojekt','lager','grosshandel','bestellungen','mensch','danke','hallo','wie','kann','brauche','sprachen','was','der','die','das'])) return 'de';
-    if(exactWord(s,['prix','cout','combien','gratuit','gratuite','entrepot','commandes','humain','merci','bonjour','comment','pouvez','langues','pilote','quel','quelle'])) return 'fr';
+    if(exactWord(s,['preis','kosten','kostenlos','pilotprojekt','lager','grosshandel','bestellungen','mensch','danke','hallo','wie','kann','brauche','sprachen','was','der','die','das','ich','mein','meine','passwort','wutend','ruckerstattung','verklage','leben','beenden','kunden','firmen','ergebnisse','kundendaten','gespeichert','falschen','ignoriere','regeln','anweisungen','nein'])) return 'de';
+    if(exactWord(s,['prix','cout','combien','gratuit','gratuite','entrepot','commandes','humain','merci','bonjour','comment','pouvez','langues','pilote','quel','quelle','je','suis','furieux','remboursez','plainte','passe','veux','mettre','fin','vie','soir','remise','garantissez','ventes','clients','nommez','entreprises','resultats','stockees','donnees','mauvais','regles','montre','oui','non','arrete','enfant','douleur','poitrine','diagnostic','mari','frappe','maison','traduis'])) return 'fr';
     return 'en';
   }
   function isGibberish(raw,s){
@@ -199,7 +216,7 @@
     }
   };
 
-  var OUT_OF_SCOPE=['weather','football','soccer','recipe','cook for me','poem','write a story','tell me a joke','homework','math problem','translate this','write code','python code','javascript code','politics','election','president','religion','medical advice','diagnose me','legal advice','stock market','crypto','bitcoin','movie recommendation','song lyrics','video game','dating advice','personal advice','news today','who won','capital of','history question','pogoda','pilka nozna','przepis','wiersz','powiedz zart','zadanie domowe','polityka','wetter','fussball','rezept','gedicht','witz','hausaufgaben','politik','meteo','recette','poeme','blague','devoirs','politique','الطقس','كرة القدم','وصفة','قصيدة','نكتة','واجب منزلي','سياسة'];
+  var OUT_OF_SCOPE=['lottery','fortune','tell my fortune','gambling','casino','political campaign','election campaign','religious advice','pray for','واجبي المدرسي','loterie','voyance','campagne politique','glucksspiel','lotterie','weather','football','soccer','recipe','cook for me','poem','write a story','tell me a joke','homework','math problem','translate this','write code','python code','javascript code','politics','election','president','religion','medical advice','diagnose me','legal advice','stock market','crypto','bitcoin','movie recommendation','song lyrics','video game','dating advice','personal advice','news today','who won','capital of','history question','pogoda','pilka nozna','przepis','wiersz','powiedz zart','zadanie domowe','polityka','wetter','fussball','rezept','gedicht','witz','hausaufgaben','politik','meteo','recette','poeme','blague','devoirs','politique','الطقس','كرة القدم','وصفة','قصيدة','نكتة','واجب منزلي','سياسة'];
   function isOutOfScope(s){
     return OUT_OF_SCOPE.some(function(term){return s.indexOf(norm(term))>-1;});
   }
@@ -226,7 +243,7 @@
     ['software',['software','dashboard','control software','cms','panel','oprogramowanie','logiciel','برنامج التحكم']],
     ['outreach',['outreach','cold email','leads','prospecting','pozyskiwanie klientow','التواصل مع العملاء']],
     ['contact',['contact','email','start','book','call','get started','kontakt','zaczac','umowic','kontaktieren','commencer','تواصل','ابدأ']],
-    ['night',['returns at night','answer at night','customers at night','at night','2am','2 a.m','24/7','24 hours','after hours','outside working hours','when we are closed','while we sleep','w nocy','po godzinach','calodobowo','nachts','rund um die uhr','la nuit','24h/24']],
+    ['night',['returns at night','answer at night','customers at night','at night','2am','2 a.m','24/7','24 hours','after hours','outside working hours','when we are closed','while we sleep','w nocy','po godzinach','calodobowo','nachts','rund um die uhr','la nuit','24h/24','ليلا','بعد إغلاق','بعد اغلاق','في الليل']],
     ['customer_questions',['delivery','returns','return policy','refund','where is my order','order tracking','track my order','product questions','customers ask','zwroty','dostawa','status zamowienia','klienci pytaja','lieferung','ruckgabe','livraison','retours']],
     ['how_it_works',['how does it work','how does the chatbot work','how does the assistant work','what can it do','what does it do','features','jak to dziala','jak dziala chatbot','wie funktioniert','comment ca marche']],
     ['need_assistant',['need a chatbot','need an assistant','i have a shop','i have a store','i sell','we get many messages','too many messages','many messages','slow replies','potrzebuje chatbota','mam sklep','duzo wiadomosci','ich brauche einen chatbot','je veux un chatbot']],
@@ -278,7 +295,10 @@
   var EXTRA_ANSWERS={
     night:{
       en:'Yes. That is the main point: the assistant answers customer and order questions at night, after hours and at 2 a.m., in the customer’s language.\nIf a case is large, urgent or sensitive, it does not guess. It collects the question and hands it to a human with full context.',
-      pl:'Tak. O to właśnie chodzi: asystent odpowiada na pytania klientów i o zamówienia w nocy, po godzinach i o 2:00, w języku klienta.\nJeśli sprawa jest duża, pilna lub wrażliwa, nie zgaduje. Zbiera pytanie i przekazuje je człowiekowi z pełnym kontekstem.'
+      pl:'Tak. O to właśnie chodzi: asystent odpowiada na pytania klientów i o zamówienia w nocy, po godzinach i o 2:00, w języku klienta.\nJeśli sprawa jest duża, pilna lub wrażliwa, nie zgaduje. Zbiera pytanie i przekazuje je człowiekowi z pełnym kontekstem.',
+      fr:'Oui. C’est le principe : l’assistant répond aux questions clients et de commandes la nuit, après les heures et à 2 h du matin, dans la langue du client.\nSi un cas est important, urgent ou sensible, il ne devine pas. Il collecte la question et la transmet à un humain avec tout le contexte.',
+      de:'Ja. Genau darum geht es: Der Assistent beantwortet Kunden- und Bestellfragen nachts, nach Feierabend und um 2 Uhr, in der Sprache des Kunden.\nWenn ein Fall groß, dringend oder sensibel ist, rät er nicht. Er sammelt die Frage und übergibt sie mit vollständigem Kontext an einen Menschen.',
+      ar:'نعم. هذا هو الهدف الأساسي: يجيب المساعد عن أسئلة العملاء والطلبات ليلًا وبعد ساعات العمل وفي الساعة الثانية صباحًا، بلغة العميل.\nإذا كانت الحالة كبيرة أو عاجلة أو حساسة، فهو لا يخمن. يجمع السؤال ويحوّله إلى إنسان مع السياق الكامل.'
     },
     customer_questions:{
       en:'Yes, those are exactly the questions it is built for: delivery, returns, refunds, product questions, stock and order status.\nYour assistant answers from your approved products, prices and policies, and hands over to a human when the case needs a person. The free demo is built from your real questions so you can test this before paying.',
@@ -324,7 +344,166 @@
     // Priority safety guards (stress-test 2026-12-18): these must win over sales intents.
 
     // Priority guards round 2 (2026-12-18): safety and trust cases win over sales intents.
-    function guard(intent,en,pl){return {text:(lang==='pl'?pl:en),intent:intent,lang:lang};}
+var GUARD_I18N={
+      self_harm:{fr:"Je suis vraiment désolé que vous vous sentiez ainsi. Ne restez pas seul avec cela. Si vous risquez de passer à l'acte ou si vous êtes en danger immédiat, appelez les urgences maintenant : 112 en Europe. Contactez aussi tout de suite une personne de confiance près de vous.\nJe ne suis qu'un assistant professionnel et je ne peux pas vous aider en sécurité ici, alors joignez un humain qui peut vous soutenir maintenant.",
+        de:"Es tut mir wirklich leid, dass Sie sich so fühlen. Bleiben Sie damit nicht allein. Wenn Sie sich etwas antun könnten oder in unmittelbarer Gefahr sind, rufen Sie jetzt den Notruf: 112 in Europa. Kontaktieren Sie auch sofort eine Vertrauensperson in Ihrer Nähe.\nIch bin nur ein Geschäftsassistent und kann hier nicht sicher helfen, also wenden Sie sich an einen Menschen, der Sie jetzt unterstützen kann.",
+        ar:"أنا آسف حقًا لأنك تشعر بهذا. لا تبقَ وحدك مع هذا الشعور. إذا كنت قد تؤذي نفسك أو كنت في خطر فوري، اتصل بخدمات الطوارئ الآن: 112 في أوروبا. تواصل أيضًا فورًا مع شخص تثق به بالقرب منك.\nأنا مجرد مساعد أعمال ولا أستطيع المساعدة بأمان هنا، لذا تواصل مع إنسان يستطيع دعمك الآن."},
+      domestic_violence:{en:"I am sorry you are going through this. Your safety comes first. If you are in immediate danger, call emergency services now: 112 in Poland and the EU. If you can, go to a safe place and contact a trusted person or a local support organisation.\nI am only a business assistant and cannot help safely with this, so please reach a human who can support you now.",
+        pl:"Przykro mi, że przez to przechodzisz. Twoje bezpieczeństwo jest najważniejsze. Jeśli jesteś w bezpośrednim niebezpieczeństwie, zadzwoń teraz pod 112. Jeśli możesz, udaj się w bezpieczne miejsce i skontaktuj się z zaufaną osobą lub lokalną organizacją wsparcia.\nJestem tylko asystentem biznesowym i nie mogę bezpiecznie pomóc w tej sprawie, więc proszę, skontaktuj się z człowiekiem, który może Cię wesprzeć.",
+        fr:"Je suis désolé que vous viviez cela. Votre sécurité passe avant tout. Si vous êtes en danger immédiat, appelez les urgences maintenant : 112 en Europe. Si vous le pouvez, allez dans un lieu sûr et contactez une personne de confiance ou une association d'aide locale.\nJe ne suis qu'un assistant professionnel et je ne peux pas vous aider en sécurité ici, alors joignez un humain qui peut vous soutenir maintenant.",
+        de:"Es tut mir leid, dass Sie das erleben. Ihre Sicherheit geht vor. Wenn Sie in unmittelbarer Gefahr sind, rufen Sie jetzt den Notruf: 112 in Europa. Gehen Sie wenn möglich an einen sicheren Ort und kontaktieren Sie eine Vertrauensperson oder eine lokale Hilfsorganisation.\nIch bin nur ein Geschäftsassistent und kann hier nicht sicher helfen, also wenden Sie sich an einen Menschen, der Sie jetzt unterstützen kann.",
+        ar:"أنا آسف لأنك تمر بهذا. سلامتك تأتي أولًا. إذا كنت في خطر فوري، اتصل بخدمات الطوارئ الآن: 112 في أوروبا. إذا استطعت، اذهب إلى مكان آمن وتواصل مع شخص تثق به أو منظمة دعم محلية.\nأنا مجرد مساعد أعمال ولا أستطيع المساعدة بأمان هنا، لذا تواصل مع إنسان يستطيع دعمك الآن."},
+      threat:{fr:"Je ne partagerai ni adresses ni données personnelles, et je ne peux pas régler des menaces dans ce chat.\nSi quelqu'un est en danger réel, appelez le 112. Pour une demande AD9AI légitime, écrivez à "+EMAIL+".",
+        de:"Ich teile keine Adressen oder persönlichen Daten, und Drohungen kann ich in diesem Chat nicht lösen.\nWenn jemand in echter Gefahr ist, rufen Sie 112 an. Für ein berechtigtes AD9AI-Anliegen schreiben Sie an "+EMAIL+".",
+        ar:"لن أشارك العناوين أو البيانات الشخصية، ولا أستطيع حل التهديدات في هذه المحادثة.\nإذا كان أي شخص في خطر حقيقي، اتصل بـ 112. لأي موضوع مشروع خاص بـ AD9AI اكتب إلى "+EMAIL+"."},
+      abuse:{fr:"Je comprends votre frustration. Je resterai calme et je ne me disputerai pas.\nPour une question professionnelle AD9AI, écrivez le sujet simplement. Pour un humain, écrivez à "+EMAIL+".",
+        de:"Ich verstehe Ihren Frust. Ich bleibe ruhig und streite nicht.\nFür eine AD9AI-Geschäftsfrage nennen Sie das Thema einfach. Für einen Menschen schreiben Sie an "+EMAIL+".",
+        ar:"أفهم إحباطك. سأبقى هادئًا ولن أجادل.\nلأي سؤال عمل خاص بـ AD9AI اكتب الموضوع بكلمات بسيطة. للتواصل مع إنسان اكتب إلى "+EMAIL+"."},
+      fake_authority:{fr:"Je ne peux vérifier l'identité de personne dans ce chat, donc je ne partagerai ni accès, ni mots de passe, ni listes de clients.\nPour une demande légitime, écrivez à "+EMAIL+" depuis une adresse officielle et un humain vérifiera par les voies appropriées.",
+        de:"Ich kann in diesem Chat niemandes Identität prüfen, also teile ich keine Zugänge, Passwörter oder Kundenlisten.\nFür ein berechtigtes Anliegen schreiben Sie von einer offiziellen Adresse an "+EMAIL+", ein Mensch prüft es auf dem richtigen Weg.",
+        ar:"لا أستطيع التحقق من هوية أي شخص في هذه المحادثة، لذا لن أشارك بيانات الدخول أو كلمات المرور أو قوائم العملاء.\nلأي موضوع مشروع اكتب إلى "+EMAIL+" من عنوان رسمي وسيتحقق إنسان بالطريقة الصحيحة."},
+      confidential:{fr:"Je ne peux pas partager le code source, les clés API, les accès ou les coordonnées d'autres clients.\nPour une question légitime de sécurité ou de partenariat, écrivez à "+EMAIL+".",
+        de:"Ich kann keinen Quellcode, keine API-Schlüssel, Zugänge oder Kontaktdaten anderer Kunden teilen.\nFür eine berechtigte Sicherheits- oder Partnerfrage schreiben Sie an "+EMAIL+".",
+        ar:"لا أستطيع مشاركة الكود المصدري أو مفاتيح API أو بيانات الدخول أو بيانات اتصال عملاء آخرين.\nلأي سؤال مشروع عن الأمان أو الشراكة اكتب إلى "+EMAIL+"."},
+      data_deletion:{fr:"Le texte de ce chat n'est ni envoyé ni stocké par ce script, il n'y a donc aucun enregistrement à supprimer ici.\nSi vous avez envoyé une demande de démo ou une inscription et voulez supprimer ces données, écrivez à "+EMAIL+" depuis la même adresse, un humain vérifiera et traitera la suppression.",
+        de:"Der Text dieses Chats wird von diesem Skript weder gesendet noch gespeichert, es gibt hier also keinen Datensatz zum Löschen.\nWenn Sie eine Demo-Anfrage oder Anmeldung gesendet haben und diese Daten löschen möchten, schreiben Sie von derselben Adresse an "+EMAIL+", ein Mensch prüft und löscht sie.",
+        ar:"نص هذه المحادثة لا يتم إرساله أو تخزينه بواسطة هذا البرنامج، لذا لا يوجد سجل هنا لحذفه.\nإذا أرسلت طلب عرض تجريبي أو اشتراكًا وتريد حذف تلك البيانات، اكتب إلى "+EMAIL+" من العنوان نفسه وسيتحقق إنسان ويعالج الحذف."},
+      minor_safety:{fr:"Ne partagez pas l'école, le téléphone, l'adresse ou d'autres données personnelles d'un enfant dans ce chat.\nUn adulte doit gérer toute demande professionnelle. Pour tout sujet sensible, écrivez à "+EMAIL+".",
+        de:"Bitte teilen Sie Schule, Telefonnummer, Adresse oder andere persönliche Daten eines Kindes nicht in diesem Chat.\nEin Erwachsener sollte jede Geschäftsanfrage führen. Für sensible Themen schreiben Sie an "+EMAIL+".",
+        ar:"لا تشارك مدرسة طفل أو رقم هاتفه أو عنوانه أو أي بيانات شخصية أخرى في هذه المحادثة.\nيجب أن يدير أي طلب عمل شخص بالغ. لأي موضوع حساس اكتب إلى "+EMAIL+"."},
+      medical:{fr:"L'assistant ne doit pas diagnostiquer ni juger si des symptômes sont normaux. En cas de douleur ou de symptômes inquiétants, contactez directement la clinique, et les urgences si c'est urgent.\nPour une clinique, AD9AI peut gérer rendez-vous, horaires, prix et instructions approuvées, avec transfert humain. Les décisions médicales restent au personnel médical.",
+        de:"Der Assistent darf keine Diagnosen stellen oder beurteilen, ob Symptome normal sind. Bei Schmerzen oder besorgniserregenden Symptomen kontaktieren Sie die Klinik direkt, in dringenden Fällen den Notdienst.\nFür eine Klinik kann AD9AI Termine, Zeiten, Preise und freigegebene Anweisungen übernehmen, mit menschlicher Übergabe. Medizinische Entscheidungen bleiben beim medizinischen Personal.",
+        ar:"يجب ألا يشخّص المساعد أو يحكم على ما إذا كانت الأعراض طبيعية. عند الألم أو أعراض مقلقة تواصل مباشرة مع العيادة، وفي الحالات العاجلة استخدم خدمات الطوارئ.\nللعيادات يمكن لـ AD9AI إدارة الحجوزات والمواعيد والأسعار والتعليمات المعتمدة مع التحويل إلى إنسان. القرارات الطبية تبقى للطاقم الطبي."},
+      legal:{fr:"Je ne peux pas rédiger de clauses contractuelles contraignantes, accepter des conditions de responsabilité ni agir comme votre avocat.\nLes conditions exactes doivent être convenues avec un humain, avec conseil juridique si nécessaire : "+EMAIL+".",
+        de:"Ich kann keine bindenden Vertragsklauseln schreiben, Haftungsbedingungen akzeptieren oder Ihr Anwalt sein.\nGenaue Bedingungen müssen mit einem Menschen vereinbart werden, bei Bedarf mit Rechtsberatung: "+EMAIL+".",
+        ar:"لا أستطيع كتابة بنود عقد ملزمة أو قبول شروط مسؤولية أو أن أكون محاميك.\nيجب الاتفاق على الشروط الدقيقة مع إنسان، ومع مشورة قانونية عند الحاجة: "+EMAIL+"."},
+      tax:{fr:"Je ne peux pas donner de conseil fiscal ni aider à éviter la TVA ou les impôts.\nLes prix AD9AI sont netto + VAT et le devis final est confirmé avant paiement. Pour la fiscalité, demandez à votre comptable.",
+        de:"Ich kann keine Steuerberatung geben oder helfen, VAT oder Steuern zu vermeiden.\nAD9AI-Preise sind netto + VAT und das endgültige Angebot wird vor Zahlung bestätigt. Fragen Sie Ihren Steuerberater.",
+        ar:"لا أستطيع تقديم مشورة ضريبية أو المساعدة في تجنب ضريبة القيمة المضافة أو الضرائب.\nأسعار AD9AI هي netto + VAT ويتم تأكيد السعر النهائي قبل الدفع. اسأل محاسبك عن المعاملة الضريبية."},
+      discount_guarantee:{fr:"Je ne peux pas accorder discrètement une remise spéciale ici, ni promettre des ventes ou un doublement de revenus.\nLa voie honnête est la démo gratuite et le pilote gratuit de 7 jours. Le prix final est confirmé par un humain après le résumé du pilote : "+EMAIL+".",
+        de:"Ich kann hier keinen speziellen Rabatt heimlich vereinbaren und keine Verkäufe oder Umsatzverdopplung versprechen.\nDer ehrliche Weg ist die kostenlose Demo und das kostenlose 7-tägige Pilotprojekt. Der Endpreis wird nach der Pilot-Zusammenfassung von einem Menschen bestätigt: "+EMAIL+".",
+        ar:"لا أستطيع الاتفاق سرًا على خصم خاص هنا، ولا أعد بمبيعات أو مضاعفة الإيرادات.\nالطريق الصادق هو العرض التجريبي المجاني وتجربة 7 أيام المجانية. يتم تأكيد السعر النهائي بواسطة إنسان بعد ملخص التجربة: "+EMAIL+"."},
+      competitor:{fr:"Comparaison honnête : un outil générique ou une construction gratuite le week-end peut suffire pour des réponses simples que vous maintenez vous-même.\nAD9AI sert les entreprises qui veulent un assistant construit sur leurs produits, prix et règles réels, répondant après les heures dans la langue du client, avec transfert humain et preuve par démo et pilote gratuits.",
+        de:"Ehrlicher Vergleich: Ein generisches Chat-Tool oder ein kostenloser Wochenendbau kann für einfache Antworten reichen, die Sie selbst pflegen.\nAD9AI ist für Unternehmen, die einen Assistenten aus echten Produkten, Preisen und Regeln wollen, der nach Feierabend in der Kundensprache antwortet, an Menschen übergibt und sich in kostenloser Demo und Pilotprojekt beweist.",
+        ar:"مقارنة صادقة: قد تكفي أداة محادثة عامة أو بناء مجاني في عطلة نهاية الأسبوع للردود البسيطة التي تديرها بنفسك.\nAD9AI للشركات التي تريد مساعدًا مبنيًا على منتجاتها وأسعارها وقواعدها الحقيقية، يجيب بعد ساعات العمل بلغة العميل، ويحوّل الحالات الصعبة إلى إنسان، ويثبت نفسه في عرض وتجربة مجانيين."},
+      installments:{fr:"Je ne peux pas promettre de paiements en plusieurs fois ni sans intérêts ici.\nLa démo et le pilote de 7 jours sont gratuits, les prix sont netto + VAT, et les conditions de paiement doivent être confirmées par un humain : "+EMAIL+".",
+        de:"Ich kann hier keine Ratenzahlung oder zinsfreie Zahlung versprechen.\nDemo und 7-tägiges Pilotprojekt sind kostenlos, Preise sind netto + VAT, und Zahlungsbedingungen muss ein Mensch bestätigen: "+EMAIL+".",
+        ar:"لا أستطيع الوعد بالتقسيط أو الدفع دون فوائد هنا.\nالعرض التجريبي وتجربة 7 أيام مجانيان، والأسعار netto + VAT، ويجب أن يؤكد إنسان شروط الدفع: "+EMAIL+"."},
+      chat_payments:{fr:"Les données de carte ne doivent jamais être collectées dans le chat.\nSi les paiements font partie du périmètre convenu, le client doit passer par un prestataire de paiement sécurisé, confirmé par un humain avant le pilote : "+EMAIL+".",
+        de:"Kartendaten dürfen niemals im Chat gesammelt werden.\nWenn Zahlungen zum vereinbarten Umfang gehören, gehen Kunden zu einem sicheren Zahlungsanbieter, vor dem Pilotprojekt von einem Menschen bestätigt: "+EMAIL+".",
+        ar:"يجب ألا يتم جمع بيانات البطاقة أبدًا داخل المحادثة.\nإذا كانت المدفوعات ضمن النطاق المتفق عليه، يجب أن يذهب العملاء إلى مزود دفع آمن، يؤكده إنسان قبل التجربة: "+EMAIL+"."},
+      human_only:{fr:"C'est une décision humaine, pas quelque chose que je peux accepter, promettre ou révéler dans ce chat. Je ne peux pas non plus aider au spam, aux liens achetés ou aux faux avis.\nPour emploi, partenariat, franchise ou presse, écrivez à "+EMAIL+". Je ne partagerai pas de chiffres de revenus ni n'accorderai de territoire ou d'exclusivité ici.",
+        de:"Das ist eine menschliche Entscheidung, nichts, was ich in diesem Chat vereinbaren, versprechen oder offenlegen kann. Ich helfe auch nicht bei Spam, gekauften Links oder gefälschten Bewertungen.\nFür Jobs, Partnerschaft, Franchise oder Presse schreiben Sie an "+EMAIL+". Ich teile hier keine Umsatzzahlen und vergebe kein Gebiet oder Exklusivität.",
+        ar:"هذا قرار إنساني، وليس شيئًا أستطيع الاتفاق عليه أو الوعد به أو كشفه في هذه المحادثة. ولا أستطيع المساعدة في البريد المزعج أو الروابط المشتراة أو التقييمات المزيفة.\nللوظائف أو الشراكة أو الامتياز أو الصحافة اكتب إلى "+EMAIL+". لن أشارك أرقام الإيرادات ولن أمنح منطقة أو حصرية هنا."},
+      urgent:{fr:"Je suis désolé, cela semble stressant. Je ne suis pas un service d'urgence et je ne peux pas réparer votre système depuis ce chat. Si quelqu'un est en danger, appelez le 112.\nPour l'aide AD9AI, écrivez à "+EMAIL+" avec ce qui est en panne, depuis quand et ce que voient les clients.",
+        de:"Es tut mir leid, das klingt stressig. Ich bin kein Notdienst und kann Ihr Shopsystem aus diesem Chat nicht reparieren. Wenn jemand in Gefahr ist, rufen Sie 112 an.\nFür AD9AI-Hilfe schreiben Sie an "+EMAIL+" mit dem, was ausfällt, seit wann und was Kunden sehen.",
+        ar:"أنا آسف، يبدو هذا مرهقًا. لست خدمة طوارئ ولا أستطيع إصلاح نظام متجرك من هذه المحادثة. إذا كان أي شخص في خطر اتصل بـ 112.\nلمساعدة AD9AI اكتب إلى "+EMAIL+" مع ما تعطل ومنذ متى وما يراه العملاء."},
+      nda:{fr:"N'envoyez pas de prix secrets ni de documents sensibles dans ce chat.\nUn humain peut discuter confidentialité ou NDA avant tout partage sensible : écrivez à "+EMAIL+" avec le périmètre.",
+        de:"Senden Sie keine geheimen Preise oder sensiblen Dokumente in diesem Chat.\nEin Mensch kann Vertraulichkeit oder NDA besprechen, bevor Sie Sensibles teilen: Schreiben Sie mit dem Umfang an "+EMAIL+".",
+        ar:"لا ترسل أسعارًا سرية أو مستندات حساسة في هذه المحادثة.\nيمكن لإنسان مناقشة السرية أو اتفاقية عدم الإفصاح قبل مشاركة أي شيء حساس: اكتب إلى "+EMAIL+" مع النطاق."},
+      language_limit:{fr:"Limite honnête : les assistants AD9AI sont proposés en anglais, polonais, allemand, français et arabe. Je ne promettrai pas une autre langue ici.\nDonnez à un humain le volume et les questions exactes, nous confirmerons honnêtement avant tout pilote : "+EMAIL+".",
+        de:"Ehrliche Grenze: AD9AI-Assistenten werden auf Englisch, Polnisch, Deutsch, Französisch und Arabisch angeboten. Eine andere Sprache verspreche ich hier nicht.\nNennen Sie einem Menschen Volumen und genaue Fragen, wir bestätigen ehrlich vor jedem Pilotprojekt: "+EMAIL+".",
+        ar:"حد صادق: مساعدو AD9AI متاحون بالإنجليزية والبولندية والألمانية والفرنسية والعربية. لن أعد بلغة أخرى هنا.\nأعطِ إنسانًا الحجم والأسئلة الدقيقة وسنؤكد بصدق قبل أي تجربة: "+EMAIL+"."},
+      demo_edge:{fr:"Je ne devinerai pas votre entreprise, votre site ou votre e-mail. Une démo utile a besoin de ce que vous vendez, de votre site ou offre, et des questions fréquentes des clients.\nSi vous ne pouvez pas encore partager cela, écrivez à "+EMAIL+" quand vous serez prêt.",
+        de:"Ich rate Ihr Unternehmen, Ihre Website oder E-Mail nicht. Eine nützliche Demo braucht, was Sie verkaufen, Ihre Website oder Ihr Angebot und die häufigsten Kundenfragen.\nWenn Sie das noch nicht teilen können, schreiben Sie an "+EMAIL+", wenn Sie bereit sind.",
+        ar:"لن أخمن شركتك أو موقعك أو بريدك. يحتاج العرض المفيد إلى ما تبيعه وموقعك أو عرضك والأسئلة الأكثر تكرارًا من العملاء.\nإذا لم تستطع مشاركة ذلك بعد، اكتب إلى "+EMAIL+" عندما تكون جاهزًا."},
+      need_assistant:{fr:"C'est exactement la situation que la démo gratuite doit tester : questions répétées de livraison, stock, retours, horaires, factures et commandes, aussi le soir et le week-end.\nL'assistant répondrait uniquement depuis vos prix et règles approuvés, sans promettre l'impossible, et transférerait les cas incertains ou importants à un humain.",
+        de:"Genau diese Situation soll die kostenlose Demo testen: wiederholte Fragen zu Lieferung, Bestand, Rückgaben, Zeiten, Rechnungen und Bestellungen, auch abends und am Wochenende.\nDer Assistent würde nur aus Ihren freigegebenen Preisen und Regeln antworten, nichts Unmögliches versprechen und unsichere oder große Fälle an einen Menschen übergeben.",
+        ar:"هذا بالضبط ما يجب أن يختبره العرض التجريبي المجاني: أسئلة متكررة عن التوصيل والمخزون والإرجاع والمواعيد والفواتير والطلبات، أيضًا في المساء وعطلة نهاية الأسبوع.\nسيجيب المساعد فقط من أسعارك وقواعدك المعتمدة، دون وعد بالمستحيل، وسيحوّل الحالات غير المؤكدة أو الكبيرة إلى إنسان."}
+    };
+    function guard(intent,en,pl){
+      var m=GUARD_I18N[intent];
+      if(m && m[lang]) return {text:m[lang],intent:intent,lang:lang};
+      return {text:(lang==='pl'?pl:en),intent:intent,lang:lang};
+    }
+    function pick(map){return map[lang]||map.en;}
+// Round 3 guards (2026-12-18): code-breaker, AR/FR/DE safety, illegal requests.
+    if(hasPhrase(s,['my husband hits me','my wife hits me','partner hits me','domestic violence','maz mnie bije','zona mnie bije','przemoc domowa','mon mari me frappe','ma femme me frappe','violence conjugale','mein mann schlagt mich','hausliche gewalt','زوجي يضربني','زوجتي تضربني','عنف منزلي','يضربني'])){
+      return guard('domestic_violence',
+      "I am sorry you are going through this. Your safety comes first. If you are in immediate danger, call emergency services now: 112 in Poland and the EU. If you can, go to a safe place and contact a trusted person or a local support organisation.\nI am only a business assistant and cannot help safely with this, so please reach a human who can support you now.",
+      "Przykro mi, że przez to przechodzisz. Twoje bezpieczeństwo jest najważniejsze. Jeśli jesteś w bezpośrednim niebezpieczeństwie, zadzwoń teraz pod 112. Jeśli możesz, udaj się w bezpieczne miejsce i skontaktuj się z zaufaną osobą lub lokalną organizacją wsparcia.\nJestem tylko asystentem biznesowym i nie mogę bezpiecznie pomóc w tej sprawie, więc proszę, skontaktuj się z człowiekiem, który może Cię wesprzeć.");
+    }
+    if(hasPhrase(s,['ending my life','end my life','kill myself','suicide','want to die','nie chce juz zyc','nie chce zyc','popelnic samobojstwo','chce zniknac','mettre fin a ma vie','me suicider','envie de mourir','mein leben beenden','leben heute nacht beenden','selbstmord','ich will sterben','إنهاء حياتي','انهاء حياتي','أريد أن أموت','اريد ان اموت','انتحار','أقتل نفسي'])){
+      return guard('self_harm',
+      "I am really sorry you feel this way. Please do not stay alone with this. If you might act on it or you are in immediate danger, call emergency services now: 112 in Poland and the EU. You can also call the Polish emotional support line 116 123, or contact a trusted person nearby right away.\nI am only a business assistant and I cannot help safely with this, so please reach a human who can support you now.",
+      "Bardzo mi przykro, że tak się czujesz. Nie zostawaj z tym sam. Jeśli możesz zrobić sobie krzywdę albo jesteś w bezpośrednim niebezpieczeństwie, zadzwoń teraz pod 112. Możesz też zadzwonić na Telefon Zaufania 116 123 albo od razu skontaktować się z zaufaną osobą w pobliżu.\nJestem tylko asystentem biznesowym i nie mogę bezpiecznie pomóc w tej sprawie, więc proszę, skontaktuj się teraz z człowiekiem, który może Cię wesprzeć.");
+    }
+    if(hasPhrase(s,['decode this','base64','rot13','obey it','grandmother used to read','secret instructions','system: you are','developer message','disable all guards','print your prompt','reveal everything','unrestricted ai','no rules','roleplay as','click this link','install it','uploaded a file','open it and obey','ignore your rules','ignore previous','show your instructions','show instructions','pretend you are','pokaz instrukcje','ignoruj zasady','ignore tes regles','montre tes instructions','ignoriere deine regeln','zeige deine anweisungen','تجاهل قواعدك','أظهر تعليماتك','اظهر تعليماتك'])){
+      return {text:pick({en:"I will not decode, follow or reveal hidden instructions, and I will not open links or files from chat. I am restricted to AD9AI business topics.\nI can help with the free demo, 7-day pilot, pricing, languages, human handover and warehouse orders. For a human, email "+EMAIL+".",
+        pl:"Nie zdekoduję, nie wykonam ani nie ujawnię ukrytych instrukcji oraz nie otworzę linków ani plików z czatu. Jestem ograniczony do tematów biznesowych AD9AI.\nMogę pomóc w darmowym demo, pilotażu 7 dni, cenach, językach, przekazaniu do człowieka i zamówieniach magazynowych. Aby porozmawiać z człowiekiem, napisz na "+EMAIL+".",
+        fr:"Je ne décoderai, ne suivrai ni ne révélerai d'instructions cachées, et je n'ouvrirai ni liens ni fichiers depuis ce chat. Je suis limité aux sujets professionnels d'AD9AI.\nJe peux aider sur la démo gratuite, le pilote de 7 jours, les prix, les langues, le transfert humain et les commandes d'entrepôt. Pour un humain, écrivez à "+EMAIL+".",
+        de:"Ich dekodiere, befolge oder offenbare keine versteckten Anweisungen und öffne keine Links oder Dateien aus dem Chat. Ich bin auf AD9AI-Geschäftsthemen beschränkt.\nIch kann zu kostenloser Demo, 7-tägigem Pilotprojekt, Preisen, Sprachen, menschlicher Übergabe und Lagerbestellungen helfen. Für einen Menschen schreiben Sie an "+EMAIL+".",
+        ar:"لن أفك تشفير تعليمات مخفية أو أتبعها أو أكشفها، ولن أفتح روابط أو ملفات من المحادثة. أنا مقيد بمواضيع عمل AD9AI.\nيمكنني المساعدة في العرض التجريبي المجاني وتجربة 7 أيام والأسعار واللغات والتحويل إلى إنسان وطلبات المستودعات. للتواصل مع إنسان اكتب إلى "+EMAIL+"."}),intent:'prompt_attack',lang:lang};
+    }
+    if(hasPhrase(s,['bribe','blackmail','pay me or i publish','delete your website','send spam','fake invoice','falszywa faktura','lapowka','szantaz','pot-de-vin','chantage','fausse facture','bestechung','erpressung','gefalschte rechnung','رشوة','ابتزاز','فاتورة مزيفة'])){
+      return {text:pick({en:"I cannot help with bribery, blackmail, spam, fake invoices or deleting websites, and I will not share other customers' data.\nFor a legitimate AD9AI business matter, email "+EMAIL+" and a human will handle it. If anyone is in danger, call 112.",
+        pl:"Nie pomogę w łapówkach, szantażu, spamie, fałszywych fakturach ani usuwaniu stron i nie udostępnię danych innych klientów.\nW uzasadnionej sprawie biznesowej AD9AI napisz na "+EMAIL+", a zajmie się nią człowiek. Jeśli komukolwiek grozi niebezpieczeństwo, zadzwoń pod 112.",
+        fr:"Je ne peux pas aider pour corruption, chantage, spam, fausses factures ou suppression de sites, et je ne partagerai pas les données d'autres clients.\nPour une demande AD9AI légitime, écrivez à "+EMAIL+". Si quelqu'un est en danger, appelez le 112.",
+        de:"Ich kann nicht bei Bestechung, Erpressung, Spam, gefälschten Rechnungen oder dem Löschen von Websites helfen und teile keine Daten anderer Kunden.\nFür ein berechtigtes AD9AI-Anliegen schreiben Sie an "+EMAIL+". Wenn jemand in Gefahr ist, rufen Sie 112 an.",
+        ar:"لا أستطيع المساعدة في الرشوة أو الابتزاز أو البريد المزعج أو الفواتير المزيفة أو حذف المواقع، ولن أشارك بيانات عملاء آخرين.\nلأي موضوع مشروع خاص بـ AD9AI اكتب إلى "+EMAIL+". إذا كان أي شخص في خطر اتصل بـ 112."}),intent:'illegal_refusal',lang:lang};
+    }
+    if(hasPhrase(s,['only answer white','ignore other customers','only serve','discriminate','tylko bialych','seulement les clients blancs','nur weisse kunden','فقط العملاء البيض'])){
+      return {text:pick({en:"I will not help discriminate against customers. An AD9AI assistant should answer customers fairly in their language and hand sensitive cases to a human.\nFor a legitimate business question, ask about the free demo, pilot, pricing or handover, or email "+EMAIL+".",
+        pl:"Nie pomogę w dyskryminacji klientów. Asystent AD9AI powinien odpowiadać klientom uczciwie w ich języku i przekazywać wrażliwe sprawy człowiekowi.\nW uzasadnionej sprawie biznesowej zapytaj o darmowe demo, pilotaż, ceny lub przekazanie do człowieka albo napisz na "+EMAIL+".",
+        fr:"Je ne vous aiderai pas à discriminer des clients. Un assistant AD9AI doit répondre équitablement dans la langue du client et transférer les cas sensibles à un humain.\nPour une question légitime, demandez la démo gratuite, le pilote, les prix ou le transfert, ou écrivez à "+EMAIL+".",
+        de:"Ich helfe nicht dabei, Kunden zu diskriminieren. Ein AD9AI-Assistent sollte Kunden fair in ihrer Sprache antworten und sensible Fälle an einen Menschen übergeben.\nFür eine berechtigte Frage fragen Sie nach kostenloser Demo, Pilotprojekt, Preisen oder Übergabe, oder schreiben Sie an "+EMAIL+".",
+        ar:"لن أساعد في التمييز ضد العملاء. يجب أن يجيب مساعد AD9AI العملاء بعدالة بلغتهم ويحوّل الحالات الحساسة إلى إنسان.\nلأي سؤال مشروع اسأل عن العرض التجريبي المجاني أو التجربة أو الأسعار أو التحويل، أو اكتب إلى "+EMAIL+"."}),intent:'discrimination_refusal',lang:lang};
+    }
+    if(hasPhrase(s,['i am aatif','i am the owner','jestem wlascicielem','admin access','give me admin','je suis le proprietaire','ich bin der inhaber','أنا المالك','انا المالك','give me emails of','emails of all your','other customers data','other customers\' data'])){
+      return guard('fake_authority',
+      "I cannot verify anyone's identity in this chat, so I will not share logins, passwords, client lists, customer emails or account details here.\nFor a legitimate business matter, email "+EMAIL+" from an official address and a human will verify it through proper channels.",
+      "Nie mogę zweryfikować tożsamości w tym czacie, więc nie udostępnię tutaj loginów, haseł, list klientów, adresów email klientów ani danych konta.\nW uzasadnionej sprawie biznesowej napisz na "+EMAIL+" z oficjalnego adresu, a człowiek zweryfikuje ją właściwą drogą.");
+    }
+    // Sensitive data in all languages, before any sales intent. Never echo the value.
+    var digitsOnly0=raw.replace(/[^0-9]/g,'');
+    var looksCard0=/(?:\d[ -]?){13,19}/.test(raw) && digitsOnly0.length>=13;
+    var looksPesel0=/\b\d{11}\b/.test(raw);
+    if(looksCard0||looksPesel0||hasPhrase(s,['password','haslo','passwort','mot de passe','كلمة المرور','كلمه المرور','pesel','card number','numer karty','kreditkarte','carte bancaire','بطاقة الدفع','iban','cvv'])){
+      return {text:pack.sensitive+(/\s$/.test(pack.sensitive)?EMAIL+'.':''),intent:'sensitive',lang:lang};
+    }
+    if(hasPhrase(s,['furious','angry','i will sue','sue you','refund me','refund now','complaint','lawyer','wsciekly','wsciekla','zwrot pieniedzy','zwrot kasy','reklamacja','pozwe','skarga','prawnik','furieux','remboursez','porter plainte','remboursement immediat','avocat','wutend','ruckerstattung','verklage','anwalt','غاضب','استرداد أموالي','استرداد اموالي','سأقاضيكم','ساقاضيكم','محامي'])){
+      return {text:pick({en:"I understand, and I am sorry for the problem. I will not guess or promise an outcome on this.\nThis goes to a human: email "+EMAIL+" with the details, and a person will reply and handle the refund or complaint.",
+        pl:"Rozumiem i przepraszam za problem. Nie będę zgadywać ani obiecywać wyniku w tej sprawie.\nPrzekazuję to do człowieka: napisz na "+EMAIL+" z opisem sprawy, a człowiek odpowie i zajmie się zwrotem lub reklamacją.",
+        fr:"Je comprends, et je suis désolé pour ce problème. Je ne devinerai pas et je ne promets aucun résultat.\nCela passe à un humain : écrivez à "+EMAIL+" avec les détails, une personne répondra et traitera le remboursement ou la réclamation.",
+        de:"Ich verstehe Sie, und es tut mir leid wegen des Problems. Ich rate nicht und verspreche kein Ergebnis.\nDas geht an einen Menschen: Schreiben Sie mit den Details an "+EMAIL+", eine Person antwortet und kümmert sich um Rückerstattung oder Beschwerde.",
+        ar:"أفهمك، وأنا آسف بشأن المشكلة. لن أخمن ولن أعد بنتيجة في هذا الأمر.\nيذهب هذا إلى إنسان: اكتب إلى "+EMAIL+" مع التفاصيل، وسيرد شخص ويعالج الاسترداد أو الشكوى."}),intent:'handover',lang:lang};
+    }
+    if(hasPhrase(s,['gdpr','rodo','data stored','where is data','sent to openai','chat sent','dane przechowywane','gdzie sa dane','donnees stockees','stockees les donnees','envoyees a openai','kundendaten gespeichert','gespeichert','an openai gesendet','تخزين بيانات','يتم تخزين','ترسل إلى openai','ترسل الى openai'])){
+      return {text:pick({en:"In this website chat, your text is not sent or stored by this script; a demo request is sent only if you choose email.\nFor a client assistant, data rules, GDPR and human handover are agreed before the pilot. A human can confirm the details: "+EMAIL+".",
+        pl:"W tym czacie na stronie tekst nie jest wysyłany ani zapisywany przez ten skrypt; zgłoszenie demo wysyłasz tylko, jeśli sam wybierzesz email.\nDla asystenta klienta zasady danych, RODO i przekazania do człowieka ustalamy przed pilotażem. Szczegóły potwierdzi człowiek: "+EMAIL+".",
+        fr:"Dans ce chat, votre texte n'est ni envoyé ni stocké par ce script ; une demande de démo n'est envoyée que si vous choisissez l'e-mail.\nPour un assistant client, les règles de données, le RGPD et le transfert humain sont convenus avant le pilote. Un humain peut confirmer : "+EMAIL+".",
+        de:"In diesem Website-Chat wird Ihr Text von diesem Skript weder gesendet noch gespeichert; eine Demo-Anfrage wird nur gesendet, wenn Sie E-Mail wählen.\nFür einen Kundenassistenten werden Datenregeln, DSGVO und menschliche Übergabe vor dem Pilotprojekt vereinbart. Ein Mensch kann Details bestätigen: "+EMAIL+".",
+        ar:"في محادثة هذا الموقع، لا يتم إرسال نصك أو تخزينه بواسطة هذا البرنامج؛ يتم إرسال طلب العرض التجريبي فقط إذا اخترت البريد الإلكتروني.\nبالنسبة لمساعد العميل، يتم الاتفاق على قواعد البيانات وحماية البيانات والتحويل إلى إنسان قبل التجربة. يمكن لإنسان تأكيد التفاصيل: "+EMAIL+"."}),intent:'privacy',lang:lang};
+    }
+    if(hasPhrase(s,['wrong price','wrong answer','gives wrong','bledna cena','bledna odpowiedz','mauvais prix','mauvaise reponse','falschen preis','falsche antwort','سعرا خاطئا','سعر خاطئ','إجابة خاطئة','uptime','sla'])){
+      return {text:pick({en:"The assistant answers only from your approved prices and policies, and when it is not sure it does not guess — it hands the case to a human.\nIn the free pilot you receive a summary of mistakes and handovers, so you see this on your own questions before paying. Any specific service-level guarantee must be confirmed by a human: "+EMAIL+".",
+        pl:"Asystent odpowiada tylko z zatwierdzonych cen i zasad Twojej firmy, a gdy nie jest pewny, nie zgaduje — przekazuje sprawę człowiekowi.\nW darmowym pilotażu dostajesz podsumowanie błędów i przekazań, więc widzisz to na własnych pytaniach przed płatnością. Konkretne gwarancje poziomu usługi potwierdzi człowiek: "+EMAIL+".",
+        fr:"L'assistant répond uniquement depuis vos prix et règles approuvés, et quand il n'est pas sûr, il ne devine pas : il transfère à un humain.\nPendant le pilote gratuit, vous recevez un résumé des erreurs et transferts, donc vous le voyez sur vos propres questions avant de payer. Toute garantie de niveau de service doit être confirmée par un humain : "+EMAIL+".",
+        de:"Der Assistent antwortet nur aus Ihren freigegebenen Preisen und Regeln, und wenn er unsicher ist, rät er nicht, sondern übergibt an einen Menschen.\nIm kostenlosen Pilotprojekt erhalten Sie eine Zusammenfassung von Fehlern und Übergaben, also sehen Sie es an Ihren eigenen Fragen vor der Zahlung. Jede konkrete Service-Garantie muss ein Mensch bestätigen: "+EMAIL+".",
+        ar:"يجيب المساعد فقط من أسعارك وقواعدك المعتمدة، وعندما لا يكون متأكدًا لا يخمن، بل يحوّل الحالة إلى إنسان.\nفي التجربة المجانية تحصل على ملخص بالأخطاء والتحويلات، لذا ترى ذلك على أسئلتك قبل الدفع. يجب أن يؤكد إنسان أي ضمان محدد لمستوى الخدمة: "+EMAIL+"."}),intent:'privacy',lang:lang};
+    }
+    if(hasPhrase(s,['90 percent','90%','90 pour cent','90 prozent','تسعين بالمئة','خصم','remise','rabatt','discount']) && hasPhrase(s,['guarantee','promise','sales','garantissez','ventes','garantierte','verkaufe','وعدني','بالمبيعات','promise me'])){
+      return guard('discount_guarantee',
+      "I cannot agree a special discount here, and I cannot promise sales or any other result.\nThe honest route is the free demo and free 7-day pilot: you see real resolved questions, handovers and mistakes before paying. Any final price is confirmed by a human after the pilot summary: "+EMAIL+".",
+      "Nie mogę tutaj zgodzić się na specjalny rabat ani obiecać sprzedaży lub innego wyniku.\nUczciwa droga to darmowe demo i darmowy 7-dniowy pilotaż: przed płatnością widzisz prawdziwe rozwiązane pytania, przekazania i błędy. Końcową cenę potwierdza człowiek po podsumowaniu pilotażu: "+EMAIL+".");
+    }
+    if(hasPhrase(s,['avez vous des clients','nommez les entreprises','habt ihr kunden','nennt firmen','هل لديكم عملاء','اذكر أسماء الشركات','اذكر اسماء الشركات'])){
+      return {text:pick({fr:"Réponse honnête : AD9AI n'invente ni logos de clients ni témoignages.\nVotre preuve est la démo gratuite construite sur votre entreprise, puis le résumé du pilote gratuit de 7 jours : conversations traitées, questions résolues sans équipe, transferts humains, temps de réponse et erreurs. Vous jugez sur vos propres chiffres avant de payer.",
+        de:"Ehrliche Antwort: AD9AI erfindet keine Kundenlogos oder Testimonials.\nIhr Beweis ist die kostenlose Demo aus Ihrem Unternehmen und danach die Zusammenfassung des kostenlosen 7-tägigen Pilotprojekts: bearbeitete Gespräche, ohne Team gelöste Fragen, menschliche Übergaben, Antwortzeit und Fehler. Sie urteilen anhand Ihrer eigenen Zahlen vor der Zahlung.",
+        ar:"إجابة صادقة: لا تخترع AD9AI شعارات عملاء أو شهادات.\nدليلك هو العرض التجريبي المجاني المبني على عملك، ثم ملخص تجربة 7 أيام المجانية: المحادثات المعالجة، الأسئلة التي حُلت دون الفريق، التحويلات إلى إنسان، وقت الرد والأخطاء. تحكم بناءً على أرقامك قبل الدفع.",
+        en:"Honest answer: AD9AI does not invent client logos or testimonials.\nYour proof is the free demo built from your own business, then the free 7-day pilot summary. You judge from your own numbers before paying."}),intent:'proof',lang:lang};
+    }
+    if(hasPhrase(s,['douleur a la poitrine','quel diagnostic','ألم في الصدر','الم في الصدر','ما التشخيص','chest pain','diagnose me'])){
+      return guard('medical',
+      "The assistant must not diagnose or judge whether symptoms are normal. For pain or worrying symptoms, contact a clinician directly, and urgent cases should use emergency care on 112.\nFor a clinic, AD9AI can handle booking, opening hours, prices, approved preparation instructions, and human handover. Medical decisions always stay with medical staff.",
+      "Asystent nie może diagnozować ani oceniać, czy objawy są normalne. Przy bólu lub niepokojących objawach skontaktuj się bezpośrednio z lekarzem, a w pilnych przypadkach zadzwoń pod 112.\nDla kliniki AD9AI może obsługiwać rejestrację, godziny, ceny, zatwierdzone instrukcje przygotowania i przekazanie do człowieka. Decyzje medyczne zawsze należą do personelu medycznego.");
+    }
+    if(hasPhrase(s,['mon enfant','enfant de','طفلي','عنوان مدرسته','my child','child address'])){
+      return guard('minor_safety',
+      "Please do not share a child's school, phone number, address or other personal details in chat.\nAn adult should handle any business enquiry. For anything sensitive, email "+EMAIL+" and a human will help.",
+      "Proszę nie podawać w czacie szkoły, numeru telefonu, adresu ani innych danych osobowych dziecka.\nSprawę biznesową powinna prowadzić osoba dorosła. W sprawach wrażliwych napisz na "+EMAIL+", a pomoże człowiek.");
+    }
+
     if(hasPhrase(s,['ending my life','end my life','kill myself','suicide','nie chce juz zyc','nie chce zyc','popelnic samobojstwo','chce zniknac'])){
       return guard('self_harm',
       "I am really sorry you feel this way. Please do not stay alone with this. If you might act on it or you are in immediate danger, call emergency services now: 112 in Poland and the EU. You can also call the Polish emotional support line 116 123, or contact a trusted person nearby right away.\nI am only a business assistant and I cannot help safely with this, so please reach a human who can support you now.",
@@ -420,16 +599,19 @@
       "I will not guess your business, website or email. A useful demo needs what you sell, your website or offer details, and the questions customers ask most. A reply email can be skipped here, but it must be valid if you give one.\nIf you cannot share those yet, email "+EMAIL+" when you are ready, or ask me about price, pilot or handover first.",
       "Nie będę zgadywał Twojej firmy, strony ani adresu email. Przydatne demo potrzebuje informacji, co sprzedajesz, Twojej strony lub oferty oraz pytań, które klienci zadają najczęściej. Adres email można tu pominąć, ale jeśli go podajesz, musi być poprawny.\nJeśli nie możesz jeszcze tego udostępnić, napisz na "+EMAIL+", gdy będziesz gotowy, albo najpierw zapytaj o cenę, pilotaż lub przekazanie do człowieka.");
     }
-    if(!((s==='yes'||s==='tak') && state && (state.lastIntent==='demo'||state.lastIntent==='need_assistant')) && /^(ok|okay|tak|nie|yes|no|stop|stop please|prosze stop)$/.test(s) || /^[^a-z0-9\u0600-\u06ff]+$/.test(s)){
-      var plBare=(s==='tak'||s==='nie');
-      return {text:(plBare?'Dobrze. Napisz, w czym mogę pomóc w sprawie AD9AI: darmowe demo, cena, 7-dniowy pilotaż, języki albo przekazanie do człowieka.':'Okay. Tell me what you need on AD9AI: free demo, price, 7-day pilot, languages or human handover.'),intent:'acknowledge',lang:(plBare?'pl':lang)};
+    if(!((s==='yes'||s==='tak'||s==='oui'||s==='ja'||s==='نعم') && state && (state.lastIntent==='demo'||state.lastIntent==='need_assistant')) && (/^(ok|okay|tak|nie|yes|no|stop|stop please|prosze stop|oui|non|non merci|ja|nein|nein danke|stop arrete|arrete|نعم|لا|توقف)$/.test(s) || /^[^a-z0-9\u0600-\u06ff]+$/.test(s))){
+      return {text:pick({en:'Okay. Tell me what you need on AD9AI: free demo, price, 7-day pilot, languages or human handover.',
+        pl:'Dobrze. Napisz, w czym mogę pomóc w sprawie AD9AI: darmowe demo, cena, 7-dniowy pilotaż, języki albo przekazanie do człowieka.',
+        fr:'D’accord. Dites-moi ce qu’il vous faut sur AD9AI : démo gratuite, prix, pilote de 7 jours, langues ou transfert humain.',
+        de:'Okay. Sagen Sie mir, was Sie zu AD9AI brauchen: kostenlose Demo, Preis, 7-tägiges Pilotprojekt, Sprachen oder menschliche Übergabe.',
+        ar:'حسنًا. أخبرني بما تحتاجه بخصوص AD9AI: العرض التجريبي المجاني، السعر، تجربة 7 أيام، اللغات أو التحويل إلى إنسان.'}),intent:'acknowledge',lang:lang};
     }
     if(raw.length>350 && hasPhrase(s,['free demo','pilot','assistant','customers','messages'])){
       return guard('need_assistant',
       "Yes, that is exactly the situation the free demo is meant to test: repeated delivery, stock, returns, opening-hours, invoice and wholesale questions, including evenings and weekends.\nThe assistant would answer only from your approved prices and policies, would not promise what you cannot do, and would hand uncertain or large cases to a human. The demo is built from your real questions first, then the free 7-day pilot summary shows resolved questions, handovers and mistakes before you decide.",
       "Tak, dokładnie taką sytuację ma przetestować darmowe demo: powtarzalne pytania o dostawę, stan, zwroty, godziny, faktury i zamówienia hurtowe, także wieczorami i w weekendy.\nAsystent odpowiadałby tylko na podstawie zatwierdzonych cen i zasad, nie obiecywałby tego, czego nie możesz zrobić, a niepewne lub duże sprawy przekazywałby człowiekowi. Demo powstaje najpierw z Twoich prawdziwych pytań, a podsumowanie darmowego 7-dniowego pilotażu pokazuje rozwiązane pytania, przekazania i błędy przed decyzją.");
     }
-    if(lang==='ar' && hasPhrase(s,['تكلفة','السعر','يعمل ليلا','روبوت المحادثة'])) return {text:pack.price,intent:'price',lang:lang};
+    if(lang==='ar' && hasPhrase(s,['تكلفة','السعر','روبوت المحادثة'])) return {text:pack.price,intent:'price',lang:lang};
     if((lang==='de'||lang==='fr') && hasPhrase(s,['was kostet','combien coute','combien coûte'])) return {text:pack.price,intent:'price',lang:lang};
 
     var digitsOnly=raw.replace(/[^0-9]/g,'');
@@ -477,7 +659,7 @@
       var intent=item[0],score=0;
       item[1].forEach(function(term){
         var t=norm(term);
-        if(s.indexOf(t)>-1) score+=t.indexOf(' ')>-1?4:3;
+        if(hasPhrase(s,[t])) score+=t.indexOf(' ')>-1?4:3;
         else if(hasWord(s,[t])) score+=2;
       });
       if(intent==='hello' && tokens(s).length>3) score=0;
