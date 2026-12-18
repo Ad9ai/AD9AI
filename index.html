@@ -461,12 +461,28 @@ nav{flex-wrap:wrap}
  {k:['hello','hi','hey','cześć','czesc','dzień dobry'],a:"Hello! I'm the Luna Skin assistant (fictional demo). Ask me about delivery, returns, products for your skin, or your order — or tap a question below."},
  {k:['thank','thanks','dzięk','dziek'],a:"You're very welcome! Anything else about delivery, returns or choosing a product?"}
  ];
- var FALLBACK="Good question — in a real store I'd answer that from your products and policies. In this fictional demo I know most about delivery, returns, sensitive-skin products and orders.\nIf I ever don't know, I don't guess: I take a message for a human. Want to try one of the questions below, or talk to a human?";
+ var FALLBACK="I'm restricted to this fictional Luna Skin demo, so I don't have permission to discuss subjects outside the shop's business needs.\nI can answer about delivery, returns, sensitive-skin products and orders. In a real store, I would answer from your approved products and policies, and hand over to a human when unsure.";
+ var GIBBERISH="I did not understand that message, so I will not guess.\nPlease ask in simple words about delivery, returns, sensitive-skin products or your order.";
+ function isGibberish(s){
+ var letters=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'');
+ if(letters.length<5) return false;
+ var known=['delivery','return','refund','order','product','cream','sensitive','skin','human','hello','price','discount','dostawa','zwrot','zamowienie','produkt','krem','czlowiek'];
+ if(known.some(function(w){return s.indexOf(w)>-1;})) return false;
+ var vowels=(letters.match(/[aeiouy]/g)||[]).length;
+ var words=s.split(/[^a-z]+/).filter(function(w){return w.length>2;});
+ var noVowel=words.filter(function(w){return !/[aeiouy]/.test(w);}).length;
+ return vowels/letters.length<0.2 || /(.)\1{3,}/.test(letters) || (words.length>=2 && noVowel===words.length);
+ }
+ function matches(s,k){
+ if(k.length<=3) return new RegExp('(^|[^a-z])'+k+'([^a-z]|$)').test(s);
+ return s.indexOf(k)>-1;
+ }
  function reply(q){
  var s=q.toLowerCase();
+ if(isGibberish(s)) return GIBBERISH;
  for(var i=0;i<RULES.length;i++){
  for(var j=0;j<RULES[i].k.length;j++){
- if(s.indexOf(RULES[i].k[j])!==-1) return RULES[i].a;
+ if(matches(s,RULES[i].k[j])) return RULES[i].a;
  }
  }
  return FALLBACK;
