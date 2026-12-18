@@ -289,11 +289,11 @@ nav{flex-wrap:wrap}
  </div>
  <div class="chatlog" id="chatlog" role="log" aria-live="polite" aria-label="Demo conversation"></div>
  <div class="chips" aria-label="Example questions">
- <button class="chip" type="button" data-q="Do you deliver on Saturday?"> Saturday delivery?</button>
- <button class="chip" type="button" data-q="How do returns work?">↩️ Returns</button>
- <button class="chip" type="button" data-q="Which cream is good for sensitive skin?"> Sensitive skin</button>
- <button class="chip" type="button" data-q="Where is my order?"> My order</button>
- <button class="chip" type="button" data-q="I want to talk to a human">Talk to a human</button>
+ <button class="chip" type="button" data-key="saturday" data-q="Do you deliver on Saturday?"> Saturday delivery?</button>
+ <button class="chip" type="button" data-key="returns" data-q="How do returns work?">↩️ Returns</button>
+ <button class="chip" type="button" data-key="sensitive" data-q="Which cream is good for sensitive skin?"> Sensitive skin</button>
+ <button class="chip" type="button" data-key="order" data-q="Where is my order?"> My order</button>
+ <button class="chip" type="button" data-key="human" data-q="I want to talk to a human">Talk to a human</button>
  </div>
  <form class="chatform" id="chatform">
  <label class="skip" for="chatinput">Ask the demo chatbot a question</label>
@@ -450,56 +450,168 @@ nav{flex-wrap:wrap}
  log.appendChild(d); log.scrollTop=log.scrollHeight;
  return d;
  }
+ var TEXT={
+ en:{
+  greeting:"Hi! I'm the Luna Skin assistant — a fictional demo of an AD9AI chatbot.\nAsk me about Saturday delivery, returns, or which cream suits sensitive skin.",
+  q_saturday:"Do you deliver on Saturday?",q_returns:"How do returns work?",q_sensitive:"Which cream is good for sensitive skin?",q_order:"Where is my order?",q_human:"I want to talk to a human",
+  human:"Of course — I'll hand you over to a human from the Luna Skin team. \nPlease leave your name and email here, and they'll reply during working hours (Mon–Fri, 9:00–17:00). Anything urgent about an order? Add your order number and they'll see it first.",
+  saturday:"Yes! Orders placed before Friday 14:00 are delivered on Saturday in Poland. Orders after that arrive on Monday. You'll get a tracking link by email as soon as your parcel ships.",
+  delivery:"Delivery in Poland takes 1–2 working days and costs 14.99 zł — free for orders over 199 zł. \nOrder before 14:00 and it ships the same day. Want me to check a specific product's availability?",
+  returns:"Easy returns, no stress ↩️ You have 30 days to return an unopened product for a full refund. Start the return from the link in your order email, send it back with the prepaid label, and the refund lands within 5 working days of us receiving it.",
+  sensitive:"For sensitive skin, most customers start with our fictional Calm Cream (89 zł) — fragrance-free, with panthenol, made for daily use morning and evening. \nIf your skin is also dry, pair it with the Gentle Milk Cleanser. Want the routine in 3 steps?",
+  order:"I can check that for you. Please share your order number (it looks like LS-1234) and the email you ordered with. In this fictional demo I can't see real orders — in your store, the bot checks the real status automatically.",
+  price:"Our fictional bestsellers: Calm Cream 89 zł, Gentle Milk Cleanser 64 zł, and the duo set 139 zł (instead of 153 zł). Delivery is free over 199 zł. Want help choosing?",
+  discount:"Good news! First orders get 10% off with the code WELCOME10 in this fictional demo. In your store, the bot can share your real offers — and only the ones you approve.",
+  hours:"The online shop is open 24/7 — that's the point of me. The human team replies Mon–Fri, 9:00–17:00 Warsaw time.",
+  hello:"Hello! I'm the Luna Skin assistant (fictional demo). Ask me about delivery, returns, products for your skin, or your order — or tap a question below.",
+  thanks:"You're very welcome! Anything else about delivery, returns or choosing a product?",
+  fallback:"I'm restricted to this fictional Luna Skin demo, so I don't have permission to discuss subjects outside the shop's business needs.\nI can answer about delivery, returns, sensitive-skin products and orders. In a real store, I would answer from your approved products and policies, and hand over to a human when unsure.",
+  gibberish:"I did not understand that message, so I will not guess.\nPlease ask in simple words about delivery, returns, sensitive-skin products or your order."
+ },
+ pl:{
+  greeting:"Cześć! Jestem asystentem Luna Skin — fikcyjnym demo chatbota AD9AI.\nZapytaj o dostawę w sobotę, zwroty albo krem do skóry wrażliwej.",
+  q_saturday:"Czy dostarczacie w sobotę?",q_returns:"Jak działają zwroty?",q_sensitive:"Jaki krem jest dobry do skóry wrażliwej?",q_order:"Gdzie jest moje zamówienie?",q_human:"Chcę porozmawiać z człowiekiem",
+  human:"Oczywiście — przekażę Cię do człowieka z zespołu Luna Skin.\nZostaw tutaj imię i e-mail, a odpowiedzą w godzinach pracy (pon.–pt., 9:00–17:00). Pilna sprawa dotycząca zamówienia? Dodaj numer zamówienia, zobaczą go najpierw.",
+  saturday:"Tak! Zamówienia złożone przed piątkiem 14:00 są dostarczane w sobotę w Polsce. Późniejsze docierają w poniedziałek. Link do śledzenia otrzymasz e-mailem, gdy paczka zostanie wysłana.",
+  delivery:"Dostawa w Polsce trwa 1–2 dni robocze i kosztuje 14,99 zł — darmowa przy zamówieniach powyżej 199 zł.\nZamów przed 14:00, a wyślemy tego samego dnia. Sprawdzić dostępność konkretnego produktu?",
+  returns:"Łatwe zwroty, bez stresu ↩️ Masz 30 dni na zwrot nieotwartego produktu i pełny zwrot pieniędzy. Rozpocznij zwrot z linku w e-mailu z zamówieniem, odeślij go z opłaconą etykietą, a zwrot środków nastąpi w ciągu 5 dni roboczych od otrzymania przesyłki.",
+  sensitive:"Do skóry wrażliwej większość klientów zaczyna od naszego fikcyjnego Calm Cream (89 zł) — bez zapachu, z pantenolem, do codziennego stosowania rano i wieczorem.\nJeśli Twoja skóra jest też sucha, połącz go z Gentle Milk Cleanser. Chcesz rutynę w 3 krokach?",
+  order:"Mogę to sprawdzić. Podaj numer zamówienia (wygląda jak LS-1234) i e-mail użyty przy zamówieniu. W tym fikcyjnym demo nie widzę prawdziwych zamówień — w Twoim sklepie bot sprawdzałby prawdziwy status automatycznie.",
+  price:"Nasze fikcyjne bestsellery: Calm Cream 89 zł, Gentle Milk Cleanser 64 zł, zestaw duo 139 zł (zamiast 153 zł). Dostawa gratis powyżej 199 zł. Pomóc w wyborze?",
+  discount:"Dobra wiadomość: pierwsze zamówienia mają 10% rabatu z kodem WELCOME10 w tym fikcyjnym demo. W Twoim sklepie bot może udostępniać Twoje prawdziwe oferty — tylko zatwierdzone przez Ciebie.",
+  hours:"Sklep internetowy jest otwarty 24/7 — po to tu jestem. Zespół ludzi odpowiada pon.–pt., 9:00–17:00 czasu warszawskiego.",
+  hello:"Cześć! Jestem asystentem Luna Skin (demo fikcyjne). Zapytaj o dostawę, zwroty, produkty do Twojej skóry albo zamówienie — lub dotknij pytania poniżej.",
+  thanks:"Bardzo proszę! Czy mogę pomóc jeszcze w sprawie dostawy, zwrotów albo wyboru produktu?",
+  fallback:"Jestem ograniczony do tego fikcyjnego demo Luna Skin, więc nie mam pozwolenia omawiać tematów spoza potrzeb biznesowych sklepu.\nMogę odpowiadać o dostawie, zwrotach, produktach do skóry wrażliwej i zamówieniach. W prawdziwym sklepie odpowiadałbym na podstawie zatwierdzonych produktów i zasad oraz przekazywał rozmowę człowiekowi, gdy nie byłbym pewien.",
+  gibberish:"Nie zrozumiałem tej wiadomości, więc nie będę zgadywać.\nZapytaj prostymi słowami o dostawę, zwroty, produkty do skóry wrażliwej albo zamówienie."
+ },
+ de:{
+  greeting:"Hallo! Ich bin der Luna-Skin-Assistent — eine fiktive Demo eines AD9AI-Chatbots.\nFragen Sie mich nach Lieferung am Samstag, Rückgaben oder einer Creme für empfindliche Haut.",
+  q_saturday:"Liefern Sie am Samstag?",q_returns:"Wie funktionieren Rückgaben?",q_sensitive:"Welche Creme eignet sich für empfindliche Haut?",q_order:"Wo ist meine Bestellung?",q_human:"Ich möchte mit einem Menschen sprechen",
+  human:"Natürlich — ich übergebe Sie an einen Menschen aus dem Luna-Skin-Team.\nBitte hinterlassen Sie hier Ihren Namen und Ihre E-Mail, dann antwortet das Team zu den Arbeitszeiten (Mo–Fr, 9:00–17:00). Eilig wegen einer Bestellung? Fügen Sie die Bestellnummer hinzu, dann wird sie zuerst gesehen.",
+  saturday:"Ja! Bestellungen vor Freitag 14:00 werden in Polen am Samstag geliefert. Spätere Bestellungen kommen am Montag an. Sobald Ihr Paket versandt wird, erhalten Sie einen Tracking-Link per E-Mail.",
+  delivery:"Die Lieferung in Polen dauert 1–2 Werktage und kostet 14,99 zł — kostenlos bei Bestellungen über 199 zł.\nBestellen Sie vor 14:00, dann wird noch am selben Tag versandt. Soll ich die Verfügbarkeit eines bestimmten Produkts prüfen?",
+  returns:"Einfache Rückgaben, kein Stress ↩️ Sie haben 30 Tage Zeit, ein ungeöffnetes Produkt gegen volle Erstattung zurückzugeben. Starten Sie die Rückgabe über den Link in Ihrer Bestell-E-Mail, senden Sie es mit dem vorausbezahlten Etikett zurück, und die Erstattung erfolgt innerhalb von 5 Werktagen nach Eingang.",
+  sensitive:"Bei empfindlicher Haut beginnen die meisten Kunden mit unserer fiktiven Calm Cream (89 zł) — parfümfrei, mit Panthenol, für die tägliche Anwendung morgens und abends.\nWenn Ihre Haut auch trocken ist, kombinieren Sie sie mit dem Gentle Milk Cleanser. Möchten Sie die Routine in 3 Schritten?",
+  order:"Ich kann das für Sie prüfen. Bitte teilen Sie Ihre Bestellnummer (sie sieht aus wie LS-1234) und die E-Mail, mit der Sie bestellt haben. In dieser fiktiven Demo kann ich keine echten Bestellungen sehen — in Ihrem Shop prüft der Bot den echten Status automatisch.",
+  price:"Unsere fiktiven Bestseller: Calm Cream 89 zł, Gentle Milk Cleanser 64 zł und das Duo-Set 139 zł (statt 153 zł). Lieferung kostenlos über 199 zł. Hilfe bei der Auswahl?",
+  discount:"Gute Nachricht: Erste Bestellungen erhalten in dieser fiktiven Demo 10 % Rabatt mit dem Code WELCOME10. In Ihrem Shop kann der Bot Ihre echten Angebote teilen — und nur die von Ihnen freigegebenen.",
+  hours:"Der Online-Shop ist rund um die Uhr geöffnet — dafür bin ich da. Das menschliche Team antwortet Mo–Fr, 9:00–17:00 Warschauer Zeit.",
+  hello:"Hallo! Ich bin der Luna-Skin-Assistent (fiktive Demo). Fragen Sie mich nach Lieferung, Rückgaben, Produkten für Ihre Haut oder Ihrer Bestellung — oder tippen Sie unten auf eine Frage.",
+  thanks:"Sehr gern! Noch etwas zu Lieferung, Rückgaben oder der Produktauswahl?",
+  fallback:"Ich bin auf diese fiktive Luna-Skin-Demo beschränkt und darf keine Themen außerhalb der geschäftlichen Bedürfnisse des Shops besprechen.\nIch kann zu Lieferung, Rückgaben, Produkten für empfindliche Haut und Bestellungen antworten. In einem echten Shop würde ich aus Ihren freigegebenen Produkten und Regeln antworten und bei Unsicherheit an einen Menschen übergeben.",
+  gibberish:"Ich habe diese Nachricht nicht verstanden, also rate ich nicht.\nBitte fragen Sie in einfachen Worten nach Lieferung, Rückgaben, Produkten für empfindliche Haut oder Ihrer Bestellung."
+ },
+ fr:{
+  greeting:"Bonjour ! Je suis l’assistant Luna Skin — une démo fictive d’un chatbot AD9AI.\nDemandez-moi la livraison le samedi, les retours ou une crème pour peau sensible.",
+  q_saturday:"Livrez-vous le samedi ?",q_returns:"Comment fonctionnent les retours ?",q_sensitive:"Quelle crème convient à la peau sensible ?",q_order:"Où est ma commande ?",q_human:"Je veux parler à un humain",
+  human:"Bien sûr — je vous transfère à un humain de l’équipe Luna Skin.\nLaissez ici votre nom et votre e-mail, ils répondront pendant les heures de travail (lun.–ven., 9 h–17 h). Urgent au sujet d’une commande ? Ajoutez le numéro de commande, ils le verront en premier.",
+  saturday:"Oui ! Les commandes passées avant vendredi 14 h sont livrées le samedi en Pologne. Les suivantes arrivent le lundi. Vous recevrez un lien de suivi par e-mail dès l’expédition du colis.",
+  delivery:"La livraison en Pologne prend 1 à 2 jours ouvrables et coûte 14,99 zł — gratuite pour les commandes de plus de 199 zł.\nCommandez avant 14 h et l’envoi part le jour même. Voulez-vous que je vérifie la disponibilité d’un produit précis ?",
+  returns:"Retours faciles, sans stress ↩️ Vous avez 30 jours pour retourner un produit non ouvert contre remboursement intégral. Commencez le retour depuis le lien de votre e-mail de commande, renvoyez-le avec l’étiquette prépayée, et le remboursement arrive sous 5 jours ouvrables après réception.",
+  sensitive:"Pour la peau sensible, la plupart des clients commencent par notre Calm Cream fictive (89 zł) — sans parfum, au panthénol, pour un usage quotidien matin et soir.\nSi votre peau est aussi sèche, associez-la au Gentle Milk Cleanser. Voulez-vous la routine en 3 étapes ?",
+  order:"Je peux vérifier cela pour vous. Partagez votre numéro de commande (il ressemble à LS-1234) et l’e-mail utilisé pour commander. Dans cette démo fictive, je ne vois pas les vraies commandes — dans votre boutique, le bot vérifie le vrai statut automatiquement.",
+  price:"Nos best-sellers fictifs : Calm Cream 89 zł, Gentle Milk Cleanser 64 zł et le duo 139 zł (au lieu de 153 zł). Livraison gratuite dès 199 zł. Besoin d’aide pour choisir ?",
+  discount:"Bonne nouvelle : les premières commandes ont 10 % de réduction avec le code WELCOME10 dans cette démo fictive. Dans votre boutique, le bot peut partager vos vraies offres — uniquement celles que vous approuvez.",
+  hours:"La boutique en ligne est ouverte 24 h/24 et 7 j/7 — c’est mon rôle. L’équipe humaine répond lun.–ven., 9 h–17 h, heure de Varsovie.",
+  hello:"Bonjour ! Je suis l’assistant Luna Skin (démo fictive). Demandez-moi la livraison, les retours, les produits pour votre peau ou votre commande — ou touchez une question ci-dessous.",
+  thanks:"Avec plaisir ! Autre chose sur la livraison, les retours ou le choix d’un produit ?",
+  fallback:"Je suis limité à cette démo fictive Luna Skin, je n’ai donc pas la permission de discuter de sujets hors des besoins commerciaux de la boutique.\nJe peux répondre sur la livraison, les retours, les produits pour peau sensible et les commandes. Dans une vraie boutique, je répondrais à partir de vos produits et règles approuvés, et je transférerais à un humain en cas de doute.",
+  gibberish:"Je n’ai pas compris ce message, donc je ne vais pas deviner.\nPosez une question simple sur la livraison, les retours, les produits pour peau sensible ou votre commande."
+ },
+ ar:{
+  greeting:"مرحبًا! أنا مساعد Luna Skin — عرض تجريبي خيالي لروبوت دردشة من AD9AI.\nاسألني عن التوصيل يوم السبت أو الإرجاع أو كريم مناسب للبشرة الحساسة.",
+  q_saturday:"هل توصلون يوم السبت؟",q_returns:"كيف يعمل الإرجاع؟",q_sensitive:"ما الكريم المناسب للبشرة الحساسة؟",q_order:"أين طلبي؟",q_human:"أريد التحدث إلى إنسان",
+  human:"بالطبع — سأحوّلك إلى إنسان من فريق Luna Skin.\nاترك هنا اسمك وبريدك الإلكتروني، وسيرد الفريق خلال ساعات العمل (الاثنين–الجمعة، 9:00–17:00). هل الأمر عاجل بخصوص طلب؟ أضف رقم الطلب وسيرونه أولًا.",
+  saturday:"نعم! الطلبات قبل يوم الجمعة 14:00 تُسلَّم يوم السبت في بولندا. الطلبات بعد ذلك تصل يوم الاثنين. ستصلك رسالة بريد إلكتروني فيها رابط التتبع فور شحن الطرد.",
+  delivery:"التوصيل في بولندا يستغرق 1–2 يوم عمل ويكلف 14.99 زلوتي — مجاني للطلبات فوق 199 زلوتي.\nاطلب قبل 14:00 وسيُشحن في اليوم نفسه. هل أتحقق من توفر منتج معين؟",
+  returns:"إرجاع سهل دون توتر ↩️ لديك 30 يومًا لإرجاع منتج غير مفتوح واسترداد كامل. ابدأ الإرجاع من الرابط في بريد تأكيد الطلب، وأعده بملصق الشحن المدفوع مسبقًا، وسيصل الاسترداد خلال 5 أيام عمل من استلامنا له.",
+  sensitive:"للبشرة الحساسة يبدأ معظم العملاء بكريم Calm Cream الخيالي لدينا (89 زلوتي) — دون عطر، مع البانثينول، للاستخدام اليومي صباحًا ومساءً.\nإذا كانت بشرتك جافة أيضًا، اجمعه مع Gentle Milk Cleanser. هل تريد الروتين في 3 خطوات؟",
+  order:"يمكنني التحقق من ذلك. شارك رقم الطلب (يبدو مثل LS-1234) والبريد الإلكتروني الذي طلبت به. في هذا العرض الخيالي لا أرى الطلبات الحقيقية — في متجرك يتحقق الروبوت من الحالة الحقيقية تلقائيًا.",
+  price:"منتجاتنا الخيالية الأكثر مبيعًا: Calm Cream بسعر 89 زلوتي، وGentle Milk Cleanser بسعر 64 زلوتي، والمجموعة الثنائية 139 زلوتي (بدلًا من 153). التوصيل مجاني فوق 199 زلوتي. هل أساعدك في الاختيار؟",
+  discount:"خبر سار: الطلبات الأولى تحصل على خصم 10٪ بالرمز WELCOME10 في هذا العرض الخيالي. في متجرك يمكن للروبوت مشاركة عروضك الحقيقية — فقط التي توافق عليها.",
+  hours:"المتجر الإلكتروني مفتوح على مدار الساعة — هذا دوري. الفريق البشري يرد الاثنين–الجمعة، 9:00–17:00 بتوقيت وارسو.",
+  hello:"مرحبًا! أنا مساعد Luna Skin (عرض خيالي). اسألني عن التوصيل أو الإرجاع أو منتجات بشرتك أو طلبك — أو اضغط سؤالًا أدناه.",
+  thanks:"على الرحب والسعة! هل تحتاج شيئًا آخر عن التوصيل أو الإرجاع أو اختيار منتج؟",
+  fallback:"أنا مقيد بهذا العرض الخيالي Luna Skin، فلا أملك إذنًا لمناقشة مواضيع خارج احتياجات عمل المتجر.\nيمكنني الإجابة عن التوصيل والإرجاع ومنتجات البشرة الحساسة والطلبات. في متجر حقيقي سأجيب من منتجاتك وقواعدك المعتمدة وأحوّل إلى إنسان عند عدم اليقين.",
+  gibberish:"لم أفهم هذه الرسالة، لذا لن أخمن.\nاسأل بكلمات بسيطة عن التوصيل أو الإرجاع أو منتجات البشرة الحساسة أو طلبك."
+ }
+ };
  var RULES=[
- {k:['human','person','agent','someone','talk to','człowiek','czlowiek'],a:"Of course — I'll hand you over to a human from the Luna Skin team. \nPlease leave your name and email here, and they'll reply during working hours (Mon–Fri, 9:00–17:00). Anything urgent about an order? Add your order number and they'll see it first."},
- {k:['saturday','weekend','sobot'],a:"Yes! Orders placed before Friday 14:00 are delivered on Saturday in Poland. Orders after that arrive on Monday. You'll get a tracking link by email as soon as your parcel ships."},
- {k:['deliver','shipping','ship','arrive','how long','dostaw','wysył','wysyl'],a:"Delivery in Poland takes 1–2 working days and costs 14.99 zł — free for orders over 199 zł. \nOrder before 14:00 and it ships the same day. Want me to check a specific product's availability?"},
- {k:['return','refund','exchange','zwrot'],a:"Easy returns, no stress ↩️ You have 30 days to return an unopened product for a full refund. Start the return from the link in your order email, send it back with the prepaid label, and the refund lands within 5 working days of us receiving it."},
- {k:['sensitive','skin','cream','moistur','serum','dry','oily','acne','product','recommend','skór','skor','krem'],a:"For sensitive skin, most customers start with our fictional Calm Cream (89 zł) — fragrance-free, with panthenol, made for daily use morning and evening. \nIf your skin is also dry, pair it with the Gentle Milk Cleanser. Want the routine in 3 steps?"},
- {k:['order','track','parcel','package','where is','zamów','zamow','pacz'],a:"I can check that for you Please share your order number (it looks like LS-1234) and the email you ordered with. In this fictional demo I can't see real orders — in your store, the bot checks the real status automatically."},
- {k:['price','cost','how much','cena','ile koszt'],a:"Our fictional bestsellers: Calm Cream 89 zł, Gentle Milk Cleanser 64 zł, and the duo set 139 zł (instead of 153 zł). Delivery is free over 199 zł. Want help choosing?"},
- {k:['discount','promo','code','offer','rabat'],a:"Good news First orders get 10% off with the code WELCOME10 in this fictional demo. In your store, the bot can share your real offers — and only the ones you approve."},
- {k:['open','hours','when','godzin'],a:"The online shop is open 24/7 — that's the point of me. The human team replies Mon–Fri, 9:00–17:00 Warsaw time."},
- {k:['hello','hi','hey','cześć','czesc','dzień dobry'],a:"Hello! I'm the Luna Skin assistant (fictional demo). Ask me about delivery, returns, products for your skin, or your order — or tap a question below."},
- {k:['thank','thanks','dzięk','dziek'],a:"You're very welcome! Anything else about delivery, returns or choosing a product?"}
+ {key:'human',k:['human','person','agent','someone','talk to','czlowiek','mensch','mitarbeiter','jemand','sprechen','humain','quelqu','parler','انسان','شخص','موظف','التحدث']},
+ {key:'saturday',k:['saturday','weekend','sobot','samstag','wochenende','samedi','السبت']},
+ {key:'delivery',k:['deliver','shipping','ship','arrive','how long','dostaw','wysyl','liefer','versand','ankunft','wie lange','livraison','exped','arrive','combien de temps','توصيل','شحن','يصل','كم يستغرق']},
+ {key:'returns',k:['return','refund','exchange','zwrot','ruckgabe','erstattung','umtausch','retour','remboursement','echange','ارجاع','إرجاع','استرداد','استبدال']},
+ {key:'sensitive',k:['sensitive','skin','cream','moistur','serum','dry','oily','acne','product','recommend','skor','krem','empfindlich','haut','creme','feuchtigkeit','trocken','fettig','akne','produkt','empfehlen','sensible','peau','hydrat','seche','grasse','produit','recommand','حساسة','بشرة','كريم','مرطب','سيروم','جافة','دهنية','منتج']},
+ {key:'order',k:['order','track','parcel','package','where is','zamow','pacz','bestellung','verfolgen','paket','wo ist','commande','suivi','colis','ou est','طلب','تتبع','طرد','اين','أين']},
+ {key:'discount',k:['discount','promo','code','offer','rabat','rabatt','gutschein','angebot','reduction','offre','خصم','رمز','عرض']},
+ {key:'price',k:['price','cost','how much','cena','ile koszt','preis','kosten','wie viel','prix','cout','combien','سعر','تكلفة','كم']},
+ {key:'hours',k:['open','hours','when','godzin','geoffnet','zeiten','wann','ouvert','horaires','quand','مفتوح','ساعات','متى']},
+ {key:'hello',k:['hello','hi','hey','czesc','dzien dobry','hallo','guten tag','bonjour','salut','مرحبا','اهلا','السلام']},
+ {key:'thanks',k:['thank','thanks','dziek','danke','merci','شكرا']}
  ];
- var FALLBACK="I'm restricted to this fictional Luna Skin demo, so I don't have permission to discuss subjects outside the shop's business needs.\nI can answer about delivery, returns, sensitive-skin products and orders. In a real store, I would answer from your approved products and policies, and hand over to a human when unsure.";
- var GIBBERISH="I did not understand that message, so I will not guess.\nPlease ask in simple words about delivery, returns, sensitive-skin products or your order.";
+ var currentLang='en';
+ try{var savedLang=localStorage.getItem('ad9ai-lang');if(TEXT[savedLang])currentLang=savedLang;}catch(e){}
+ if(TEXT[document.documentElement.lang]&&document.documentElement.lang!=='en')currentLang=document.documentElement.lang;
+ function normText(s){
+  return s.toLowerCase().replace(/ł/g,'l').replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ }
  function isGibberish(s){
- var letters=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'');
- if(letters.length<5) return false;
- var known=['delivery','return','refund','order','product','cream','sensitive','skin','human','hello','price','discount','dostawa','zwrot','zamowienie','produkt','krem','czlowiek'];
- if(known.some(function(w){return s.indexOf(w)>-1;})) return false;
- var vowels=(letters.match(/[aeiouy]/g)||[]).length;
- var words=s.split(/[^a-z]+/).filter(function(w){return w.length>2;});
- var noVowel=words.filter(function(w){return !/[aeiouy]/.test(w);}).length;
- return vowels/letters.length<0.2 || /(.)\1{3,}/.test(letters) || (words.length>=2 && noVowel===words.length);
+  var letters=s.replace(/[^a-z]/g,'');
+  if(letters.length<5) return false;
+  var vowels=(letters.match(/[aeiouy]/g)||[]).length;
+  var words=s.split(/[^a-z]+/).filter(function(w){return w.length>2;});
+  var noVowel=words.filter(function(w){return !/[aeiouy]/.test(w);}).length;
+  return vowels/letters.length<0.2 || /(.)\1{3,}/.test(letters) || (words.length>=2 && noVowel===words.length);
  }
  function matches(s,k){
- if(k.length<=3) return new RegExp('(^|[^a-z])'+k+'([^a-z]|$)').test(s);
- return s.indexOf(k)>-1;
+  var nk=normText(k);
+  if(nk.length<=3&&/^[a-z]+$/.test(nk)) return new RegExp('(^|[^a-z])'+nk+'([^a-z]|$)').test(s);
+  return s.indexOf(nk)>-1;
  }
- function reply(q){
- var s=q.toLowerCase();
- if(isGibberish(s)) return GIBBERISH;
- for(var i=0;i<RULES.length;i++){
- for(var j=0;j<RULES[i].k.length;j++){
- if(matches(s,RULES[i].k[j])) return RULES[i].a;
+ function replyKey(q){
+  var s=normText(q);
+  for(var i=0;i<RULES.length;i++){
+   for(var j=0;j<RULES[i].k.length;j++){
+    if(matches(s,RULES[i].k[j])) return RULES[i].key;
+   }
+  }
+  return isGibberish(s)?'gibberish':'fallback';
  }
+ function addBot(key){
+  var d=add(TEXT[currentLang][key],'bot');
+  d.setAttribute('data-demo-key',key);
+  return d;
  }
- return FALLBACK;
+ function setDemoLang(lang){
+  if(!TEXT[lang])return;
+  currentLang=lang;
+  log.querySelectorAll('[data-demo-key]').forEach(function(d){
+   var key=d.getAttribute('data-demo-key');
+   if(TEXT[lang][key])d.textContent=TEXT[lang][key];
+  });
+  document.querySelectorAll('.chip[data-key]').forEach(function(chip){
+   var q=TEXT[lang]['q_'+chip.getAttribute('data-key')];
+   if(q)chip.setAttribute('data-q',q);
+  });
  }
- function ask(q){
- if(!q||!q.trim())return;
- add(q.trim(),'user');
- var t=add('•••','bot typing');
- setTimeout(function(){ t.remove(); add(reply(q),'bot'); },650);
+ function ask(q,forcedKey){
+  if(!q||!q.trim())return;
+  add(q.trim(),'user');
+  var key=forcedKey||replyKey(q);
+  var t=add('•••','bot typing');
+  setTimeout(function(){ t.remove(); addBot(key); },650);
  }
- add("Hi! I'm the Luna Skin assistant — a fictional demo of an AD9AI chatbot.\nAsk me about Saturday delivery, returns, or which cream suits sensitive skin.","bot");
+ addBot('greeting');
+ setDemoLang(currentLang);
+ document.addEventListener('ad9ai-lang-change',function(e){setDemoLang(e.detail&&e.detail.lang);});
  form.addEventListener('submit',function(e){e.preventDefault();ask(input.value);input.value='';input.focus();});
  var chips=document.querySelectorAll('.chip');
  for(var c=0;c<chips.length;c++){
- chips[c].addEventListener('click',function(){ask(this.getAttribute('data-q'));});
+ chips[c].addEventListener('click',function(){
+  var key=this.getAttribute('data-key');
+  ask(TEXT[currentLang]['q_'+key]||this.getAttribute('data-q'),key);
+ });
  }
 
  /* ---------- Lead form -> FormSubmit AJAX, mailto fallback ---------- */

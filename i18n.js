@@ -2,7 +2,8 @@
    Translates visible text nodes + placeholders + aria-labels + page title
    via dictionary keyed by the original English string. Unmapped strings
    stay in English. Choice persists in localStorage "ad9ai-lang".
-   Demo-chat answers (#chatlog) intentionally stay English; its UI labels translate. */
+   Luna Skin demo greeting, chips and scripted answers localize in index.html
+   via the ad9ai-lang-change event; typed visitor text stays as typed. */
 (function () {
   "use strict";
   var LANGS = [
