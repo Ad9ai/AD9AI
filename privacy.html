@@ -42,11 +42,11 @@ nav{flex-wrap:wrap}
   "use strict";
   var KEY="ad9ai-analytics-consent", GA_ID="G-YMJH37CNSV", loaded=false;
   var T={
-    en:{msg:"We use Google Analytics cookies only if you accept. Reject and no analytics cookies are set; the site works the same.",accept:"Accept",reject:"Reject",privacy:"Privacy",cookies:"Cookies",label:"Cookie consent"},
-    pl:{msg:"Używamy plików cookie Google Analytics tylko za Twoją zgodą. Po odrzuceniu nie ustawiamy plików cookie analitycznych, a strona działa tak samo.",accept:"Akceptuję",reject:"Odrzucam",privacy:"Prywatność",cookies:"Pliki cookie",label:"Zgoda na pliki cookie"},
-    de:{msg:"Wir verwenden Google-Analytics-Cookies nur mit Ihrer Zustimmung. Bei Ablehnung werden keine Analyse-Cookies gesetzt; die Website funktioniert genauso.",accept:"Akzeptieren",reject:"Ablehnen",privacy:"Datenschutz",cookies:"Cookies",label:"Cookie-Einwilligung"},
-    fr:{msg:"Nous utilisons les cookies Google Analytics uniquement avec votre accord. En cas de refus, aucun cookie d'analyse n'est déposé et le site fonctionne de la même façon.",accept:"Accepter",reject:"Refuser",privacy:"Confidentialité",cookies:"Cookies",label:"Consentement aux cookies"},
-    ar:{msg:"نستخدم ملفات تعريف ارتباط Google Analytics فقط بموافقتك. عند الرفض لا يتم تعيين أي ملفات تحليلات ويعمل الموقع بالطريقة نفسها.",accept:"قبول",reject:"رفض",privacy:"الخصوصية",cookies:"ملفات تعريف الارتباط",label:"الموافقة على ملفات تعريف الارتباط"}
+    en:{msg:"We use Google Analytics and our own anonymous aggregate analytics only if you accept. Reject and no analytics cookies are set and no analytics events are sent; the site works the same.",accept:"Accept",reject:"Reject",privacy:"Privacy",cookies:"Cookies",label:"Cookie consent"},
+    pl:{msg:"Używamy Google Analytics i własnej anonimowej analityki zagregowanej tylko za Twoją zgodą. Po odrzuceniu nie ustawiamy plików cookie analitycznych i nie wysyłamy zdarzeń analitycznych, a strona działa tak samo.",accept:"Akceptuję",reject:"Odrzucam",privacy:"Prywatność",cookies:"Pliki cookie",label:"Zgoda na pliki cookie"},
+    de:{msg:"Wir verwenden Google Analytics und unsere eigene anonyme aggregierte Analyse nur mit Ihrer Zustimmung. Bei Ablehnung werden keine Analyse-Cookies gesetzt und keine Analyse-Ereignisse gesendet; die Website funktioniert genauso.",accept:"Akzeptieren",reject:"Ablehnen",privacy:"Datenschutz",cookies:"Cookies",label:"Cookie-Einwilligung"},
+    fr:{msg:"Nous utilisons Google Analytics et notre propre analyse agrégée anonyme uniquement avec votre accord. En cas de refus, aucun cookie d'analyse n'est déposé et aucun événement d'analyse n'est envoyé ; le site fonctionne de la même façon.",accept:"Accepter",reject:"Refuser",privacy:"Confidentialité",cookies:"Cookies",label:"Consentement aux cookies"},
+    ar:{msg:"نستخدم Google Analytics وتحليلاتنا المجمعة المجهولة فقط بموافقتك. عند الرفض لا يتم تعيين أي ملفات تحليلات ولا تُرسل أي أحداث تحليلية، ويعمل الموقع بالطريقة نفسها.",accept:"قبول",reject:"رفض",privacy:"الخصوصية",cookies:"ملفات تعريف الارتباط",label:"الموافقة على ملفات تعريف الارتباط"}
   };
   function lang(){var l=(document.documentElement.lang||"en").slice(0,2);return T[l]?l:"en";}
   function getChoice(){var m=document.cookie.match(new RegExp("(?:^|; )"+KEY+"=(accepted|rejected)"));return m?m[1]:null;}
@@ -122,7 +122,7 @@ nav{flex-wrap:wrap}
   <nav aria-label="Main"><a class="logo" href="./" aria-label="AD9AI home">AD<b>9</b>AI</a></nav>
   <main>
     <h1>Privacy note</h1>
-    <p>Last updated: 17 December 2026. AD9AI is based in Warsaw, Poland. This page explains, in plain language, what personal data we handle and why. Contact for anything privacy-related: <a href="mailto:aatif.ad9ai@gmail.com">aatif.ad9ai@gmail.com</a>.</p>
+    <p>Last updated: 19 December 2026. AD9AI is based in Warsaw, Poland. This page explains, in plain language, what personal data we handle and why. Contact for anything privacy-related: <a href="mailto:aatif.ad9ai@gmail.com">aatif.ad9ai@gmail.com</a>.</p>
 
     <h2>Contact form and demo requests</h2>
     <p>When you use the form on our home page (or email us), we receive what you send: your business link, what you sell, your biggest customer-question pain, and optionally your name and email address. The form is delivered to our inbox through FormSubmit, a form-delivery service; if that fails, your email app opens instead.</p>
@@ -130,13 +130,14 @@ nav{flex-wrap:wrap}
     <p><b>Retention:</b> enquiry emails are kept while we are in contact and for a reasonable period afterwards (normally up to 24 months), then deleted. Ask us any time and we will delete them sooner.</p>
 
     <h2>The demo chatbot and AD9AI assistant on this site</h2>
-    <p>The “Luna Skin” demo is fictional and runs entirely in your browser. The “Ask AD9AI” assistant is AD9AI’s own website assistant and also runs in your browser from approved AD9AI offer information. Neither collects, sends, or stores chat text. If you use the assistant to prepare a demo request, nothing is sent unless you choose to open and send the prepared email yourself. Please don't type passwords or sensitive personal data into either chat.</p>
+    <p>The “Luna Skin” demo is fictional and runs entirely in your browser. The “Ask AD9AI” assistant is AD9AI’s own website assistant and also runs in your browser from approved AD9AI offer information. Neither collects, sends, or stores chat text. With your analytics consent, we count only aggregate assistant events (for example assistant opened, question category such as pricing or demo, and demo step reached); your chat wording is never sent to analytics. If you use the assistant to prepare a demo request, nothing is sent unless you choose to open and send the prepared email yourself. Please don't type passwords or sensitive personal data into either chat.</p>
 
     <h2>Chatbot pilots for stores</h2>
     <p>If we run a chatbot pilot for a store, the bot may process that store's customers' questions and, when a human handover is needed, contact details the customer chooses to share. That processing happens on the store's behalf, only to answer customers and summarise the pilot, with details agreed with the store before the pilot starts.</p>
 
     <h2>Cookies and analytics</h2>
-    <p>We use Google Analytics 4 to understand, in aggregate, which pages visitors read and where they came from, so we can improve the site. Analytics cookies are set only if you accept them in the cookie banner; if you reject, no analytics cookies are set and the site works exactly the same. We use no advertising trackers and we do not sell visitor data. Your cookie choice is stored in a first-party cookie so we remember it; you can change it any time with the Cookies button on this site or by clearing this site's cookies in your browser. Pages also load a 3D library from a public CDN (cdnjs) for the background effect; your browser requests that file directly from the CDN.</p>
+    <p>With your consent, we count anonymous website and assistant events in aggregate, for example page viewed, pricing viewed, demo or contact clicked, assistant opened, question category such as pricing or demo, and demo step reached. We use Google Analytics 4 and our own aggregate analytics (Cloudflare) for this. The fields counted are event type, page path, referrer host, campaign tags (UTM), language, device class, country in aggregate, and a random session ID that rotates per browser session. We do not store your IP address, name, email, form contents or chat text in analytics, and we never use analytics to identify anonymous visitors. Raw aggregate events are kept for 90 days. Analytics runs only if you accept in the cookie banner; if you reject, no analytics cookies are set, no analytics events are sent, and the site works exactly the same. We use no advertising trackers and we do not sell visitor data. Your cookie choice is stored in a first-party cookie so we remember it; you can withdraw consent any time with the Cookies button on this site or by clearing this site's cookies in your browser. If you voluntarily submit a form or email, we use that information only to reply to your enquiry. Pages also load a 3D library from a public CDN (cdnjs) for the background effect; your browser requests that file directly from the CDN.</p>
+    <p lang="pl">Za Twoją zgodą liczymy anonimowe zdarzenia na stronie i w asystencie wyłącznie w formie zagregowanej, na przykład otwarcie asystenta, kategorię pytania taką jak cena lub demo oraz osiągnięty krok demo. Nie wysyłamy ani nie przechowujemy treści czatu w analityce. Jeśli dobrowolnie wyślesz formularz lub e-mail, użyjemy tych danych wyłącznie do odpowiedzi na zapytanie.</p>
 
     <h2>Newsletter and promo codes</h2>
     <p>If you subscribe to our newsletter popup, we receive your email address and your explicit consent to receive AD9AI tips, updates and offers (maximum 2 emails a month). Signups are delivered to our inbox through FormSubmit. We confirm your subscription by email before adding you to the list or sending any promo code. Every marketing email identifies AD9AI (Warsaw, Poland; contact aatif.ad9ai@gmail.com), explains why you received it, and lets you unsubscribe at any time by replying or emailing us; we then delete you from the list. We never buy, scrape or import email lists, and we never email anonymous website visitors.</p>
@@ -150,6 +151,6 @@ nav{flex-wrap:wrap}
   </footer>
 </div>
 <script src="i18n.js?v=consent20261217" defer></script>
-<script src="assistant.js" defer></script>
+<script src="tracker.js?v=20261219" defer></script><script src="assistant.js" defer></script>
 </body>
 </html>

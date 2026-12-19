@@ -783,6 +783,8 @@ var GUARD_I18N={
   var form=box.querySelector('form');
   var input=box.querySelector('input');
   var state={lastIntent:null,lang:siteLang(),leadStep:0,lead:{}};
+  function track(fn,arg){try{if(window.AD9AI&&typeof AD9AI[fn]==='function')AD9AI[fn](arg);}catch(e){}}
+  function questionCategory(intent){if(['price','expensive','discount','budget'].indexOf(intent)>-1)return 'pricing';if(['demo','start_lead','need_assistant','timeline'].indexOf(intent)>-1)return 'demo';if(['pilot','contract'].indexOf(intent)>-1)return 'pilot';if(intent==='languages')return 'languages';if(['handover','human','contact'].indexOf(intent)>-1)return 'handover';return 'other';}
 
   function add(text,who){
     var d=document.createElement('div');d.className='ad9ai-msg '+who;d.textContent=text;
@@ -793,6 +795,7 @@ var GUARD_I18N={
     a.className='ad9ai-assistant-action';
     a.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('AD9AI free demo request')+'&body='+encodeURIComponent(summary);
     a.textContent=ui().emailBtn;
+    a.addEventListener('click',function(){track('demoSubmitClick');});
     log.appendChild(a);log.scrollTop=log.scrollHeight;
   }
   function setChips(labels){
@@ -805,11 +808,12 @@ var GUARD_I18N={
   }
   function defaultChips(){setChips(chipLabels(['demo','price','pilot','languages','handover','warehouse']));}
   function openBox(){
+    if(!box.classList.contains('open'))track('assistantOpen');
     box.classList.add('open');launch.style.display='none';
     applyUi();if(!log.children.length){add((T[siteLang()]||T.en).hello,'bot');defaultChips();}
     setTimeout(function(){input.focus();},50);
   }
-  function closeBox(){box.classList.remove('open');launch.style.display='';}
+  function closeBox(){if(box.classList.contains('open')&&state.leadStep>0)track('demoDropStep',state.leadStep);box.classList.remove('open');launch.style.display='';}
   function applyUi(){
     var u=ui(), span=launch.querySelector('span');
     if(span) span.textContent=u.ask;
@@ -836,6 +840,7 @@ var GUARD_I18N={
   function startLead(lang){
     state.lang=lang||state.lang||'en';
     state.leadStep=1;state.lead={};state.lastIntent='lead';
+    track('assistantDemoStart');track('demoStep',1);
     setChips([]);
     var intro={pl:'Dobrze. Przygotuję zgłoszenie darmowego demo tutaj. Nic nie wyślę automatycznie — na końcu sam zdecydujesz, czy wysłać email.\n',
       de:'Gut. Ich bereite Ihre kostenlose Demo-Anfrage hier vor. Ich sende nichts automatisch — am Ende entscheiden Sie, ob Sie sie per E-Mail senden.\n',
@@ -857,7 +862,7 @@ var GUARD_I18N={
     }
     state.lead[key]=q.trim();
     if(state.leadStep<4){
-      state.leadStep+=1;
+      state.leadStep+=1;track('demoStep',state.leadStep);
       return prompts[state.leadStep-1];
     }
     state.leadStep=0;state.lastIntent='lead_done';
@@ -874,13 +879,14 @@ var GUARD_I18N={
   function respond(q){
     if(state.leadStep>0){
       if(/^(cancel|stop|anuluj|abbruch|annuler)$/i.test(q.trim())){
-        state.leadStep=0;defaultChips();
+        track('demoDropStep',state.leadStep);state.leadStep=0;defaultChips();
         var cx={pl:'Anulowałem przygotowanie zgłoszenia. Możesz zapytać o cenę, pilotaż albo przekazanie do człowieka.',de:'Ich habe die Vorbereitung der Demo-Anfrage abgebrochen. Sie können nach Preis, Pilotprojekt oder menschlicher Übergabe fragen.',fr:'J’ai annulé la préparation de la demande de démo. Vous pouvez demander le prix, le pilote ou le transfert humain.',ar:'ألغيت تحضير طلب العرض التجريبي. يمكنك السؤال عن السعر أو التجربة أو التحويل إلى إنسان.'};return cx[state.lang]||'I cancelled the demo request preparation. You can ask about price, the pilot or human handover.';
       }
       return leadAnswer(q);
     }
     var result=answer(q,state);
     state.lang=result.lang;state.lastIntent=result.intent;
+    track('questionCategory',questionCategory(result.intent));
     if(result.intent==='start_lead') return startLead(result.lang);
     if(result.intent==='demo') setChips(chipLabels(['yes','price','pilot','handover']));
     else if(result.intent==='price') setChips(chipLabels(['demo','pilot','contract','handover']));
@@ -901,4 +907,5 @@ var GUARD_I18N={
     },420);
   }
   form.addEventListener('submit',function(e){e.preventDefault();ask(input.value);});
+  window.addEventListener('pagehide',function(){if(state.leadStep>0)track('demoDropStep',state.leadStep);});
 })();

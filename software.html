@@ -57,11 +57,11 @@ nav{flex-wrap:wrap}
   "use strict";
   var KEY="ad9ai-analytics-consent", GA_ID="G-YMJH37CNSV", loaded=false;
   var T={
-    en:{msg:"We use Google Analytics cookies only if you accept. Reject and no analytics cookies are set; the site works the same.",accept:"Accept",reject:"Reject",privacy:"Privacy",cookies:"Cookies",label:"Cookie consent"},
-    pl:{msg:"Używamy plików cookie Google Analytics tylko za Twoją zgodą. Po odrzuceniu nie ustawiamy plików cookie analitycznych, a strona działa tak samo.",accept:"Akceptuję",reject:"Odrzucam",privacy:"Prywatność",cookies:"Pliki cookie",label:"Zgoda na pliki cookie"},
-    de:{msg:"Wir verwenden Google-Analytics-Cookies nur mit Ihrer Zustimmung. Bei Ablehnung werden keine Analyse-Cookies gesetzt; die Website funktioniert genauso.",accept:"Akzeptieren",reject:"Ablehnen",privacy:"Datenschutz",cookies:"Cookies",label:"Cookie-Einwilligung"},
-    fr:{msg:"Nous utilisons les cookies Google Analytics uniquement avec votre accord. En cas de refus, aucun cookie d'analyse n'est déposé et le site fonctionne de la même façon.",accept:"Accepter",reject:"Refuser",privacy:"Confidentialité",cookies:"Cookies",label:"Consentement aux cookies"},
-    ar:{msg:"نستخدم ملفات تعريف ارتباط Google Analytics فقط بموافقتك. عند الرفض لا يتم تعيين أي ملفات تحليلات ويعمل الموقع بالطريقة نفسها.",accept:"قبول",reject:"رفض",privacy:"الخصوصية",cookies:"ملفات تعريف الارتباط",label:"الموافقة على ملفات تعريف الارتباط"}
+    en:{msg:"We use Google Analytics and our own anonymous aggregate analytics only if you accept. Reject and no analytics cookies are set and no analytics events are sent; the site works the same.",accept:"Accept",reject:"Reject",privacy:"Privacy",cookies:"Cookies",label:"Cookie consent"},
+    pl:{msg:"Używamy Google Analytics i własnej anonimowej analityki zagregowanej tylko za Twoją zgodą. Po odrzuceniu nie ustawiamy plików cookie analitycznych i nie wysyłamy zdarzeń analitycznych, a strona działa tak samo.",accept:"Akceptuję",reject:"Odrzucam",privacy:"Prywatność",cookies:"Pliki cookie",label:"Zgoda na pliki cookie"},
+    de:{msg:"Wir verwenden Google Analytics und unsere eigene anonyme aggregierte Analyse nur mit Ihrer Zustimmung. Bei Ablehnung werden keine Analyse-Cookies gesetzt und keine Analyse-Ereignisse gesendet; die Website funktioniert genauso.",accept:"Akzeptieren",reject:"Ablehnen",privacy:"Datenschutz",cookies:"Cookies",label:"Cookie-Einwilligung"},
+    fr:{msg:"Nous utilisons Google Analytics et notre propre analyse agrégée anonyme uniquement avec votre accord. En cas de refus, aucun cookie d'analyse n'est déposé et aucun événement d'analyse n'est envoyé ; le site fonctionne de la même façon.",accept:"Accepter",reject:"Refuser",privacy:"Confidentialité",cookies:"Cookies",label:"Consentement aux cookies"},
+    ar:{msg:"نستخدم Google Analytics وتحليلاتنا المجمعة المجهولة فقط بموافقتك. عند الرفض لا يتم تعيين أي ملفات تحليلات ولا تُرسل أي أحداث تحليلية، ويعمل الموقع بالطريقة نفسها.",accept:"قبول",reject:"رفض",privacy:"الخصوصية",cookies:"ملفات تعريف الارتباط",label:"الموافقة على ملفات تعريف الارتباط"}
   };
   function lang(){var l=(document.documentElement.lang||"en").slice(0,2);return T[l]?l:"en";}
   function getChoice(){var m=document.cookie.match(new RegExp("(?:^|; )"+KEY+"=(accepted|rejected)"));return m?m[1]:null;}
@@ -173,5 +173,5 @@ fetch('https://formsubmit.co/ajax/aatif.ad9ai@gmail.com',{method:'POST',headers:
 });
 </script><script src="i18n.js?v=consent20261217" defer></script>
 <script src="newsletter.js?v=20261217" defer></script>
-<script src="assistant.js" defer></script>
+<script src="tracker.js?v=20261219" defer></script><script src="assistant.js" defer></script>
 </body></html>

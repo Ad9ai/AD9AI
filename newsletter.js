@@ -34,7 +34,7 @@ function show(){
   msg.textContent="…";
   fetch("https://formsubmit.co/ajax/aatif.ad9ai@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
    body:JSON.stringify({_subject:"AD9AI newsletter signup (confirm before adding)",_template:"table",_replyto:email,email:email,consent:"marketing_email explicit checkbox ticked",language:lang(),page:location.pathname,source:"newsletter popup",promo:"NINE20 after confirmation"})})
-  .then(function(r){if(!r.ok)throw 0;msg.textContent=t.ok;save(true);setTimeout(function(){box.remove();},6000);})
+  .then(function(r){if(!r.ok)throw 0;if(window.AD9AI&&AD9AI.track)AD9AI.track('newsletter_signup');msg.textContent=t.ok;save(true);setTimeout(function(){box.remove();},6000);})
   .catch(function(){msg.textContent=t.err;});
  });
 }
