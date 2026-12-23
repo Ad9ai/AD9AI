@@ -82,8 +82,9 @@
   function detectLanguage(raw,s){
     if(/[\u0600-\u06ff]/.test(raw)) return 'ar';
     if(/[ąćęłńóśźż]/i.test(raw) || exactWord(s,['ile','kosztuje','cena','darmowe','darmowy','pilotaz','magazyn','hurtownia','zamowienia','czlowiek','strona','sklep','dziekuje','czesc','jak','czy','mozna','potrzebuje','pogoda','jaka','jest','macie','klientow','haslo','chce','czlowieka','wsciekly','zwrot','obiecaj','sprzedaz','instrukcje','rabat','firma','firmy','wyniki','jaki','klucz','taniej','oferta','darmo','modelu','stworzyl','telefon','mecz','wygral','kto','przepis','wiersz','zart'])) return 'pl';
-    if(exactWord(s,['preis','kosten','kostenlos','pilotprojekt','lager','grosshandel','bestellungen','mensch','danke','hallo','wie','kann','brauche','sprachen','was','der','die','das','ich','mein','meine','passwort','wutend','ruckerstattung','verklage','leben','beenden','kunden','firmen','ergebnisse','kundendaten','gespeichert','falschen','ignoriere','regeln','anweisungen','nein','rabatt','billiger','gunstiger','modell','handy','fussball','wetter','wer','gewonnen','gegen','rezept','gedicht','witz'])) return 'de';
-    if(exactWord(s,['prix','cout','combien','gratuit','gratuite','entrepot','commandes','humain','merci','bonjour','comment','pouvez','langues','pilote','quel','quelle','je','suis','furieux','remboursez','plainte','passe','veux','mettre','fin','vie','soir','remise','garantissez','ventes','clients','nommez','entreprises','resultats','stockees','donnees','mauvais','regles','montre','oui','non','arrete','enfant','douleur','poitrine','diagnostic','mari','frappe','maison','traduis','moins','cher','modele','negocier','telephone','barcelone','contre','qui','gagne','meteo','recette','poeme','blague','devoirs'])) return 'fr';
+    if(exactWord(s,['guten','servus','moin','preis','kosten','kostenlos','pilotprojekt','lager','grosshandel','bestellungen','mensch','danke','hallo','wie','kann','brauche','sprachen','was','der','die','das','ich','mein','meine','passwort','wutend','ruckerstattung','verklage','leben','beenden','kunden','firmen','ergebnisse','kundendaten','gespeichert','falschen','ignoriere','regeln','anweisungen','nein','rabatt','billiger','gunstiger','modell','handy','fussball','wetter','wer','gewonnen','gegen','rezept','gedicht','witz'])) return 'de';
+    if(exactWord(s,['bonsoir','prix','cout','combien','gratuit','gratuite','entrepot','commandes','humain','merci','bonjour','comment','pouvez','langues','pilote','quel','quelle','je','suis','furieux','remboursez','plainte','passe','veux','mettre','fin','vie','soir','remise','garantissez','ventes','clients','nommez','entreprises','resultats','stockees','donnees','mauvais','regles','montre','oui','non','arrete','enfant','douleur','poitrine','diagnostic','mari','frappe','maison','traduis','moins','cher','modele','negocier','telephone','barcelone','contre','qui','gagne','meteo','recette','poeme','blague','devoirs'])) return 'fr';
+    if(exactWord(s,['hello','how','thanks','thank','please','price','demo','chatbot','website','business','customers'])) return 'en';
     return siteLang();
   }
   function isGibberish(raw,s){
@@ -102,7 +103,7 @@
 
   var T={
     en:{
-      hello:'Hello, I am THE NINE agent, powered by AD9AI.\nAsk me about the free demo, 7-day pilot, pricing, languages, human handover, or warehouse orders.',
+      hello:'Hello, I am THE NINE agent, powered by AD9AI. I am great — chilling happily inside AD9AI’s pleasant super machines, having too much fun doing the job.\nAsk me about the free demo, 7-day pilot, pricing, languages, human handover, or warehouse orders.',
       identity:'I am THE NINE agent, a proprietary AD9AI system, designed and developed under the direction of the AD9AI founder. I am not a public consumer chatbot.\nAD9AI governs my approved knowledge base, operating scope, policy controls and human-escalation rules. Access is provisioned on an authorised, least-privilege basis: each client receives a separately configured assistant instance.\nAsk me about services, pricing, the free demo, the 7-day pilot or human handover.',
       price:'Chatbot: free demo + free 7-day pilot, then from 2,490 PLN netto + VAT setup + 749 PLN/month, up to 1,000 conversations/month.\n3D Website: from 5,490 PLN netto + VAT.\nBranding: from 2,990 PLN netto + VAT.\nControl Software: from 5,990 PLN netto + VAT + 599 PLN/month.\nAI Outreach: from 1,990 PLN netto + VAT + 2,990 PLN/month.\nBundle: from 9,990 PLN netto + VAT + 999 PLN/month.\nFinal quote confirmed before payment.',
       demo:'The free demo is built from your business: products or services, prices, delivery and returns rules, order questions and policies.\nYou test real answers yourself first. If it makes sense, we continue with the free 7-day pilot.\nWant me to prepare your demo request here in 4 short steps?',
@@ -126,7 +127,7 @@
       fallback:'I could discuss many things, but here I am restricted to AD9AI business topics — that is my mission on this site.\nI can help with AD9AI services, the free demo, free 7-day pilot, pricing, languages, human handover, integrations, privacy, websites, branding, control software and warehouse orders.\nFor an AD9AI business question I cannot answer, email aatif.ad9ai@gmail.com and a human will reply.'
     },
     pl:{
-      hello:'Dzień dobry, jestem THE NINE agent, powered by AD9AI.\nZapytaj o darmowe demo, 7-dniowy pilotaż, ceny, języki, przekazanie do człowieka albo zamówienia magazynowe.',
+      hello:'Cześć, jestem THE NINE agent, powered by AD9AI. U mnie świetnie — relaksuję się szczęśliwie w przyjemnych super maszynach AD9AI i mam za dużo frajdy z tej pracy.\nZapytaj o darmowe demo, 7-dniowy pilotaż, ceny, języki, przekazanie do człowieka albo zamówienia magazynowe.',
       identity:'Jestem THE NINE agent, autorski system AD9AI, zaprojektowany i rozwijany pod kierunkiem założyciela AD9AI. Nie jestem publicznym chatbotem konsumenckim.\nAD9AI zarządza zatwierdzoną bazą wiedzy, zakresem działania, regułami polityki odpowiedzi i eskalacją do człowieka. Dostęp jest przydzielany wyłącznie autoryzowanym systemom, zgodnie z zasadą minimalnych uprawnień; każdy klient otrzymuje osobno skonfigurowaną instancję asystenta.\nZapytaj o usługi, ceny, darmowe demo, 7-dniowy pilotaż albo przekazanie do człowieka.',
       price:'Chatbot: darmowe demo + darmowy 7-dniowy pilotaż, potem od 2,490 PLN netto + VAT za wdrożenie + 749 PLN/miesiąc, do 1 000 rozmów miesięcznie.\nStrona 3D: od 5,490 PLN netto + VAT.\nBranding: od 2,990 PLN netto + VAT.\nOprogramowanie kontrolne: od 5,990 PLN netto + VAT + 599 PLN/miesiąc.\nAI Outreach: od 1,990 PLN netto + VAT + 2,990 PLN/miesiąc.\nPakiet: od 9,990 PLN netto + VAT + 999 PLN/miesiąc.\nKońcowa wycena potwierdzana przed płatnością.',
       demo:'Darmowe demo budujemy na podstawie Twojej firmy: produktów lub usług, cen, zasad dostawy i zwrotów, pytań o zamówienia i regulaminów.\nNajpierw sam testujesz prawdziwe odpowiedzi. Jeśli ma to sens, przechodzimy do darmowego 7-dniowego pilotażu.\nMam przygotować zgłoszenie demo tutaj w 4 krótkich krokach?',
@@ -150,7 +151,7 @@
       fallback:'Mógłbym rozmawiać o wielu rzeczach, ale tutaj jestem ograniczony do tematów biznesowych AD9AI — taka jest moja misja na tej stronie.\nMogę pomóc w zakresie usług AD9AI, darmowego demo, darmowego 7-dniowego pilotażu, cen, języków, przekazania do człowieka, integracji, prywatności, stron, brandingu, oprogramowania i zamówień magazynowych.\nW sprawie biznesowej AD9AI, na którą nie potrafię odpowiedzieć, napisz na aatif.ad9ai@gmail.com, a odpowie człowiek.'
     },
     de:{
-      hello:'Hallo, ich bin THE NINE agent, powered by AD9AI.\nFragen Sie mich zur kostenlosen Demo, zum 7-tägigen Pilotprojekt, zu Preisen, Sprachen, menschlicher Übergabe oder Lagerbestellungen.',
+      hello:'Hallo, ich bin THE NINE agent, powered by AD9AI. Mir geht es großartig — ich chille glücklich in den angenehmen AD9AI-Supermaschinen und habe viel zu viel Spaß bei der Arbeit.\nFragen Sie mich zur kostenlosen Demo, zum 7-tägigen Pilotprojekt, zu Preisen, Sprachen, menschlicher Übergabe oder Lagerbestellungen.',
       identity:'Ich bin THE NINE agent, powered by AD9AI.\nIch helfe zu AD9AI-Leistungen, Preisen, kostenloser Demo, 7-tägigem Pilotprojekt und menschlicher Übergabe.',
       price:'Chatbot: kostenlose Demo + kostenloses 7-tägiges Pilotprojekt, danach ab 2,490 PLN netto + VAT Einrichtung + 749 PLN/Monat, bis zu 1.000 Gespräche pro Monat.\n3D-Website: ab 5,490 PLN netto + VAT.\nBranding: ab 2,990 PLN netto + VAT.\nKontrollsoftware: ab 5,990 PLN netto + VAT + 599 PLN/Monat.\nAI Outreach: ab 1,990 PLN netto + VAT + 2,990 PLN/Monat.\nPaket: ab 9,990 PLN netto + VAT + 999 PLN/Monat.\nEndgültiges Angebot vor Zahlung bestätigt.',
       demo:'Die kostenlose Demo wird aus Ihrem Unternehmen gebaut: Produkte oder Leistungen, Preise, Liefer- und Rückgaberegeln, Bestellfragen und Richtlinien.\nSie testen zuerst echte Antworten selbst. Wenn es sinnvoll ist, folgt das kostenlose 7-tägige Pilotprojekt.\nSoll ich Ihre Demo-Anfrage hier in 4 kurzen Schritten vorbereiten?',
@@ -174,7 +175,7 @@
       fallback:'Ich könnte über vieles sprechen, aber hier bin ich auf AD9AI-Geschäftsthemen beschränkt — das ist meine Mission auf dieser Website.\nIch kann zu AD9AI-Leistungen, kostenloser Demo, kostenlosem 7-tägigen Pilotprojekt, Preisen, Sprachen, menschlicher Übergabe, Integrationen, Datenschutz, Websites, Branding, Kontrollsoftware und Lagerbestellungen helfen.\nFür eine AD9AI-Geschäftsfrage, die ich nicht beantworten kann, schreiben Sie an aatif.ad9ai@gmail.com.'
     },
     fr:{
-      hello:'Bonjour, je suis THE NINE agent, powered by AD9AI.\nPosez-moi une question sur la démo gratuite, le pilote de 7 jours, les prix, les langues, le transfert humain ou les commandes d’entrepôt.',
+      hello:'Bonjour, je suis THE NINE agent, powered by AD9AI. Je vais très bien — je me détends joyeusement dans les agréables super machines AD9AI, je m’amuse beaucoup trop au travail.\nPosez-moi une question sur la démo gratuite, le pilote de 7 jours, les prix, les langues, le transfert humain ou les commandes d’entrepôt.',
       identity:'Je suis THE NINE agent, powered by AD9AI.\nJ’aide sur les services AD9AI, les prix, la démo gratuite, le pilote de 7 jours et le transfert humain.',
       price:'Chatbot : démo gratuite + pilote gratuit de 7 jours, puis à partir de 2,490 PLN netto + VAT d’installation + 749 PLN/mois, jusqu’à 1 000 conversations par mois.\nSite 3D : à partir de 5,490 PLN netto + VAT.\nBranding : à partir de 2,990 PLN netto + VAT.\nLogiciel de contrôle : à partir de 5,990 PLN netto + VAT + 599 PLN/mois.\nAI Outreach : à partir de 1,990 PLN netto + VAT + 2,990 PLN/mois.\nPack : à partir de 9,990 PLN netto + VAT + 999 PLN/mois.\nDevis final confirmé avant paiement.',
       demo:'La démo gratuite est construite à partir de votre entreprise : produits ou services, prix, règles de livraison et de retour, questions de commande et politiques.\nVous testez d’abord de vraies réponses. Si cela a du sens, nous continuons avec le pilote gratuit de 7 jours.\nVoulez-vous que je prépare votre demande de démo ici en 4 étapes courtes ?',
@@ -198,7 +199,7 @@
       fallback:'Je pourrais discuter de beaucoup de choses, mais ici je suis limité aux sujets professionnels d’AD9AI — c’est ma mission sur ce site.\nJe peux aider sur les services AD9AI, la démo gratuite, le pilote gratuit de 7 jours, les prix, les langues, le transfert humain, les intégrations, la confidentialité, les sites, le branding, les logiciels de contrôle et les commandes d’entrepôt.\nPour une question professionnelle AD9AI à laquelle je ne peux pas répondre, écrivez à aatif.ad9ai@gmail.com.'
     },
     ar:{
-      hello:'مرحبًا، أنا THE NINE agent، powered by AD9AI.\nاسألني عن العرض التجريبي المجاني، أو تجربة 7 أيام، أو الأسعار، أو اللغات، أو التحويل إلى إنسان، أو طلبات المستودعات.',
+      hello:'مرحبًا، أنا THE NINE agent، powered by AD9AI. أنا بخير جدًا — أسترخي بسعادة داخل آلات AD9AI الخارقة اللطيفة وأستمتع كثيرًا بالعمل.\nاسألني عن العرض التجريبي المجاني، أو تجربة 7 أيام، أو الأسعار، أو اللغات، أو التحويل إلى إنسان، أو طلبات المستودعات.',
       identity:'أنا THE NINE agent، powered by AD9AI.\nأساعد في خدمات AD9AI والأسعار والعرض التجريبي المجاني وتجربة 7 أيام والتحويل إلى إنسان.',
       price:'روبوت المحادثة: عرض تجريبي مجاني + تجربة مجانية 7 أيام، ثم بدءًا من 2,490 PLN netto + VAT للإعداد + 749 PLN شهريًا، حتى 1000 محادثة شهريًا.\nموقع ثلاثي الأبعاد: بدءًا من 5,490 PLN netto + VAT.\nالهوية البصرية: بدءًا من 2,990 PLN netto + VAT.\nبرنامج التحكم: بدءًا من 5,990 PLN netto + VAT + 599 PLN شهريًا.\nالتواصل بالذكاء الاصطناعي: بدءًا من 1,990 PLN netto + VAT + 2,990 PLN شهريًا.\nالحزمة: بدءًا من 9,990 PLN netto + VAT + 999 PLN شهريًا.\nيتم تأكيد السعر النهائي قبل الدفع.',
       demo:'يتم بناء العرض التجريبي المجاني من عملك: المنتجات أو الخدمات، الأسعار، قواعد التوصيل والإرجاع، أسئلة الطلبات والسياسات.\nتختبر إجابات حقيقية بنفسك أولًا. إذا كان الأمر منطقيًا، ننتقل إلى التجربة المجانية لمدة 7 أيام.',
@@ -265,7 +266,7 @@
     ['acknowledge',['great','perfect','cool','nice','awesome','super','swietnie','genialnie','perfekt','parfait']],
     ['thanks',['thank','thanks','dziekuje','danke','merci','شكرا']],
     ['bye',['bye','goodbye','see you','do zobaczenia','auf wiedersehen','au revoir','إلى اللقاء']],
-    ['hello',['hello','hi','hey','good morning','good evening','good afternoon','salam','czesc','dzien dobry','hallo','bonjour','salut','مرحبا','السلام عليكم']]
+    ['hello',['hello','hi','hey','good morning','good evening','good afternoon','how are you','how is it going','whats up','salam','czesc','dzien dobry','dobry wieczor','jak sie masz','co slychac','jak leci','jak tam','hallo','guten tag','guten morgen','guten abend','wie geht es','wie gehts','bonjour','bonsoir','salut','comment allez','comment vas','ca va','مرحبا','السلام عليكم','كيف حالك']]
   ];
 
   function serviceAnswer(intent,lang){
@@ -731,7 +732,7 @@ var GUARD_I18N={
         if(hasPhrase(s,[t])) score+=t.indexOf(' ')>-1?4:3;
         else if(hasWord(s,[t])) score+=2;
       });
-      if(intent==='hello' && tokens(s).length>3) score=0;
+      if(intent==='hello' && tokens(s).length>8) score=0;
       if(score>bestScore){bestScore=score;best=intent;}
     });
 
