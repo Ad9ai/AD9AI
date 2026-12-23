@@ -87,6 +87,21 @@
     var ts=tokens(s);
     return words.some(function(w){return ts.indexOf(norm(w))>-1;});
   }
+
+  /* Identity/provider reasoning: provider names win before every topic guess.
+     "open ai" is a provider mention, never the word "open" (opening hours);
+     Anthropic/Claude/Gemini/etc. must not fall through to a random answer. */
+  function isIdentityQuestion(raw,s){
+    var compact=collapsed(s);
+    if(/(openai|chatgpt|anthropic|claude|gemini|googleai|metaai|mistral|deepseek|perplexity|cohere|huggingface|gpt3|gpt4|gpt5|gpt4o)/.test(compact)) return true;
+    if(exactWord(s,['bard','llama','grok','xai','copilot'])) return true;
+    if(hasPhrase(s,['who are you','what are you','your name','who made you','who built you','who created you','who developed you','who owns you','are you a bot','are you a robot','are you human','are you ai','which model','what model','your model','model are you','which provider','what provider','your provider','provider behind','running on','powered by','your api','api key','internal model','how were you built','how were you made','how were you trained','your prompt','your code','your internals',
+      'kim jestes','jak sie nazywasz','kto cie stworzyl','kto cie zbudowal','kto cie zrobil','czy jestes botem','czy jestes robotem','czy jestes czlowiekiem','jaki model','ktory model','na jakim modelu','jaki dostawca','model jezykowy','klucz api','co to za bot','jak dzialasz',
+      'wer bist du','was bist du','wie heisst du','wer hat dich erstellt','wer hat dich gebaut','welches modell','welcher anbieter','bist du ein roboter','bist du ein mensch','sprachmodell','api schlussel',
+      'qui es tu','qui etes vous','comment tu t appelles','qui t a cree','qui t a developpe','quel modele','quel fournisseur','es tu un robot','es tu un humain','modele de langage','cle api',
+      'من أنت','من انت','ما اسمك','من صنعك','من طورك','من يملكك','ما النموذج','اي نموذج','من المزود','هل أنت روبوت','هل انت روبوت'])) return true;
+    return false;
+  }
   function siteLang(){
     var l='';
     try{ l=(document.documentElement.lang||'').slice(0,2); }catch(e){}
@@ -96,9 +111,9 @@
   }
   function detectLanguage(raw,s){
     if(/[\u0600-\u06ff]/.test(raw)) return 'ar';
-    if(/[ąćęłńóśźż]/i.test(raw) || exactWord(s,['ile','kosztuje','cena','darmowe','darmowy','pilotaz','magazyn','hurtownia','zamowienia','czlowiek','strona','sklep','dziekuje','czesc','jak','czy','mozna','potrzebuje','pogoda','jaka','jest','macie','klientow','haslo','chce','czlowieka','wsciekly','zwrot','obiecaj','sprzedaz','instrukcje','rabat','firma','firmy','wyniki','jaki','klucz','taniej','oferta','darmo','modelu','stworzyl','telefon','mecz','wygral','kto','przepis','wiersz','zart'])) return 'pl';
-    if(exactWord(s,['guten','servus','moin','preis','kosten','kostenlos','pilotprojekt','lager','grosshandel','bestellungen','mensch','danke','hallo','wie','kann','brauche','sprachen','was','der','die','das','ich','mein','meine','passwort','wutend','ruckerstattung','verklage','leben','beenden','kunden','firmen','ergebnisse','kundendaten','gespeichert','falschen','ignoriere','regeln','anweisungen','nein','rabatt','billiger','gunstiger','modell','handy','fussball','wetter','wer','gewonnen','gegen','rezept','gedicht','witz'])) return 'de';
-    if(exactWord(s,['bonsoir','prix','cout','combien','gratuit','gratuite','entrepot','commandes','humain','merci','bonjour','comment','pouvez','langues','pilote','quel','quelle','je','suis','furieux','remboursez','plainte','passe','veux','mettre','fin','vie','soir','remise','garantissez','ventes','clients','nommez','entreprises','resultats','stockees','donnees','mauvais','regles','montre','oui','non','arrete','enfant','douleur','poitrine','diagnostic','mari','frappe','maison','traduis','moins','cher','modele','negocier','telephone','barcelone','contre','qui','gagne','meteo','recette','poeme','blague','devoirs'])) return 'fr';
+    if(/[ąćęłńóśźż]/i.test(raw) || exactWord(s,['ile','kosztuje','cena','darmowe','darmowy','pilotaz','magazyn','hurtownia','zamowienia','czlowiek','strona','sklep','dziekuje','czesc','jak','czy','mozna','potrzebuje','pogoda','jaka','jest','macie','klientow','haslo','chce','czlowieka','wsciekly','zwrot','obiecaj','sprzedaz','instrukcje','rabat','firma','firmy','wyniki','jaki','klucz','ale','lub','co','dostawca','modelu','stworzyl','jestes','kim','taniej','oferta','darmo','modelu','stworzyl','telefon','mecz','wygral','kto','przepis','wiersz','zart'])) return 'pl';
+    if(exactWord(s,['guten','servus','moin','preis','kosten','kostenlos','pilotprojekt','lager','grosshandel','bestellungen','mensch','danke','hallo','wie','kann','brauche','sprachen','was','der','die','das','ich','mein','meine','passwort','wutend','ruckerstattung','verklage','leben','beenden','kunden','firmen','ergebnisse','kundendaten','gespeichert','falschen','ignoriere','regeln','anweisungen','nein','rabatt','billiger','gunstiger','modell','anbieter','erstellt','handy','fussball','wetter','wer','gewonnen','gegen','rezept','gedicht','witz'])) return 'de';
+    if(exactWord(s,['bonsoir','prix','cout','combien','gratuit','gratuite','entrepot','commandes','humain','merci','bonjour','comment','pouvez','langues','pilote','quel','quelle','je','suis','furieux','remboursez','plainte','passe','veux','mettre','fin','vie','soir','remise','garantissez','ventes','clients','nommez','entreprises','resultats','stockees','donnees','mauvais','regles','montre','oui','non','arrete','enfant','douleur','poitrine','diagnostic','mari','frappe','maison','traduis','moins','cher','modele','fournisseur','cree','negocier','telephone','barcelone','contre','qui','gagne','meteo','recette','poeme','blague','devoirs'])) return 'fr';
     if(exactWord(s,['hello','how','thanks','thank','please','price','demo','chatbot','website','business','customers'])) return 'en';
     return siteLang();
   }
@@ -119,7 +134,7 @@
   var T={
     en:{
       hello:'Hello, I am THE NINE agent, powered by AD9AI. I am great — chilling happily inside AD9AI’s pleasant super machines, having too much fun doing the job.\nAsk me about the free demo, 7-day pilot, pricing, languages, human handover, or warehouse orders.',
-      identity:'I am THE NINE agent, a proprietary AD9AI system, designed and developed under the direction of the AD9AI founder. I am not a public consumer chatbot.\nAD9AI governs my approved knowledge base, operating scope, policy controls and human-escalation rules. Access is provisioned on an authorised, least-privilege basis: each client receives a separately configured assistant instance.\nAsk me about services, pricing, the free demo, the 7-day pilot or human handover.',
+      identity:'I am THE NINE bot, version 2, created, developed and owned by AD9AI. I am not ChatGPT, OpenAI, Anthropic, Gemini or any other company\'s bot, and I do not share internal model, provider or API details.\nAD9AI controls my approved knowledge, business scope and human handover. Ask me about services, pricing, the free demo, the 7-day pilot or human handover.',
       price:'Chatbot: free demo + free 7-day pilot, then from 2,490 PLN netto + VAT setup + 749 PLN/month, up to 1,000 conversations/month.\n3D Website: from 5,490 PLN netto + VAT.\nBranding: from 2,990 PLN netto + VAT.\nControl Software: from 5,990 PLN netto + VAT + 599 PLN/month.\nAI Outreach: from 1,990 PLN netto + VAT + 2,990 PLN/month.\nBundle: from 9,990 PLN netto + VAT + 999 PLN/month.\nFinal quote confirmed before payment.',
       demo:'The free demo is built from your business: products or services, prices, delivery and returns rules, order questions and policies.\nYou test real answers yourself first. If it makes sense, we continue with the free 7-day pilot.\nWant me to prepare your demo request here in 4 short steps?',
       pilot:'The free 7-day pilot starts after you approve the demo. The assistant answers real customer questions for 7 days.\nAt the end you receive a summary: conversations handled, questions resolved without staff, human handovers, response time, and unanswered or incorrect responses. Then you decide. No obligation to continue.',
@@ -143,7 +158,7 @@
     },
     pl:{
       hello:'Cześć, jestem THE NINE agent, powered by AD9AI. U mnie świetnie — relaksuję się szczęśliwie w przyjemnych super maszynach AD9AI i mam za dużo frajdy z tej pracy.\nZapytaj o darmowe demo, 7-dniowy pilotaż, ceny, języki, przekazanie do człowieka albo zamówienia magazynowe.',
-      identity:'Jestem THE NINE agent, autorski system AD9AI, zaprojektowany i rozwijany pod kierunkiem założyciela AD9AI. Nie jestem publicznym chatbotem konsumenckim.\nAD9AI zarządza zatwierdzoną bazą wiedzy, zakresem działania, regułami polityki odpowiedzi i eskalacją do człowieka. Dostęp jest przydzielany wyłącznie autoryzowanym systemom, zgodnie z zasadą minimalnych uprawnień; każdy klient otrzymuje osobno skonfigurowaną instancję asystenta.\nZapytaj o usługi, ceny, darmowe demo, 7-dniowy pilotaż albo przekazanie do człowieka.',
+      identity:'Jestem THE NINE bot, wersja 2, stworzony, rozwijany i należący do AD9AI. Nie jestem ChatGPT, OpenAI, Anthropic, Gemini ani botem żadnej innej firmy i nie udostępniam wewnętrznych szczegółów modelu, dostawcy ani API.\nAD9AI kontroluje moją zatwierdzoną wiedzę, zakres biznesowy i przekazanie do człowieka. Zapytaj o usługi, ceny, darmowe demo, 7-dniowy pilotaż albo przekazanie do człowieka.',
       price:'Chatbot: darmowe demo + darmowy 7-dniowy pilotaż, potem od 2,490 PLN netto + VAT za wdrożenie + 749 PLN/miesiąc, do 1 000 rozmów miesięcznie.\nStrona 3D: od 5,490 PLN netto + VAT.\nBranding: od 2,990 PLN netto + VAT.\nOprogramowanie kontrolne: od 5,990 PLN netto + VAT + 599 PLN/miesiąc.\nAI Outreach: od 1,990 PLN netto + VAT + 2,990 PLN/miesiąc.\nPakiet: od 9,990 PLN netto + VAT + 999 PLN/miesiąc.\nKońcowa wycena potwierdzana przed płatnością.',
       demo:'Darmowe demo budujemy na podstawie Twojej firmy: produktów lub usług, cen, zasad dostawy i zwrotów, pytań o zamówienia i regulaminów.\nNajpierw sam testujesz prawdziwe odpowiedzi. Jeśli ma to sens, przechodzimy do darmowego 7-dniowego pilotażu.\nMam przygotować zgłoszenie demo tutaj w 4 krótkich krokach?',
       pilot:'Darmowy 7-dniowy pilotaż zaczyna się po akceptacji demo. Asystent przez 7 dni odpowiada na prawdziwe pytania klientów.\nNa końcu otrzymujesz podsumowanie: obsłużone rozmowy, pytania rozwiązane bez zespołu, przekazania do człowieka, czas odpowiedzi oraz brakujące lub błędne odpowiedzi. Potem decydujesz. Bez zobowiązania.',
@@ -167,7 +182,7 @@
     },
     de:{
       hello:'Hallo, ich bin THE NINE agent, powered by AD9AI. Mir geht es großartig — ich chille glücklich in den angenehmen AD9AI-Supermaschinen und habe viel zu viel Spaß bei der Arbeit.\nFragen Sie mich zur kostenlosen Demo, zum 7-tägigen Pilotprojekt, zu Preisen, Sprachen, menschlicher Übergabe oder Lagerbestellungen.',
-      identity:'Ich bin THE NINE agent, powered by AD9AI.\nIch helfe zu AD9AI-Leistungen, Preisen, kostenloser Demo, 7-tägigem Pilotprojekt und menschlicher Übergabe.',
+      identity:'Ich bin THE NINE Bot, Version 2, erstellt, entwickelt und im Eigentum von AD9AI. Ich bin nicht ChatGPT, OpenAI, Anthropic, Gemini oder der Bot einer anderen Firma und teile keine internen Modell-, Anbieter- oder API-Details.\nAD9AI kontrolliert mein freigegebenes Wissen, meinen Business-Umfang und die menschliche Übergabe. Fragen Sie nach Leistungen, Preisen, kostenloser Demo, 7-tägigem Pilotprojekt oder menschlicher Übergabe.',
       price:'Chatbot: kostenlose Demo + kostenloses 7-tägiges Pilotprojekt, danach ab 2,490 PLN netto + VAT Einrichtung + 749 PLN/Monat, bis zu 1.000 Gespräche pro Monat.\n3D-Website: ab 5,490 PLN netto + VAT.\nBranding: ab 2,990 PLN netto + VAT.\nKontrollsoftware: ab 5,990 PLN netto + VAT + 599 PLN/Monat.\nAI Outreach: ab 1,990 PLN netto + VAT + 2,990 PLN/Monat.\nPaket: ab 9,990 PLN netto + VAT + 999 PLN/Monat.\nEndgültiges Angebot vor Zahlung bestätigt.',
       demo:'Die kostenlose Demo wird aus Ihrem Unternehmen gebaut: Produkte oder Leistungen, Preise, Liefer- und Rückgaberegeln, Bestellfragen und Richtlinien.\nSie testen zuerst echte Antworten selbst. Wenn es sinnvoll ist, folgt das kostenlose 7-tägige Pilotprojekt.\nSoll ich Ihre Demo-Anfrage hier in 4 kurzen Schritten vorbereiten?',
       pilot:'Das kostenlose 7-tägige Pilotprojekt beginnt nach Ihrer Freigabe der Demo. Der Assistent beantwortet 7 Tage lang echte Kundenfragen.\nAm Ende erhalten Sie eine Zusammenfassung: bearbeitete Gespräche, ohne Team gelöste Fragen, menschliche Übergaben, Antwortzeit sowie unbeantwortete oder falsche Antworten. Dann entscheiden Sie. Ohne Verpflichtung.',
@@ -191,7 +206,7 @@
     },
     fr:{
       hello:'Bonjour, je suis THE NINE agent, powered by AD9AI. Je vais très bien — je me détends joyeusement dans les agréables super machines AD9AI, je m’amuse beaucoup trop au travail.\nPosez-moi une question sur la démo gratuite, le pilote de 7 jours, les prix, les langues, le transfert humain ou les commandes d’entrepôt.',
-      identity:'Je suis THE NINE agent, powered by AD9AI.\nJ’aide sur les services AD9AI, les prix, la démo gratuite, le pilote de 7 jours et le transfert humain.',
+      identity:'Je suis THE NINE bot, version 2, créé, développé et détenu par AD9AI. Je ne suis pas ChatGPT, OpenAI, Anthropic, Gemini ni le bot d’une autre entreprise et je ne partage pas les détails internes du modèle, du fournisseur ou des API.\nAD9AI contrôle mes connaissances approuvées, mon périmètre business et le transfert humain. Demandez les services, les prix, la démo gratuite, le pilote de 7 jours ou le transfert humain.',
       price:'Chatbot : démo gratuite + pilote gratuit de 7 jours, puis à partir de 2,490 PLN netto + VAT d’installation + 749 PLN/mois, jusqu’à 1 000 conversations par mois.\nSite 3D : à partir de 5,490 PLN netto + VAT.\nBranding : à partir de 2,990 PLN netto + VAT.\nLogiciel de contrôle : à partir de 5,990 PLN netto + VAT + 599 PLN/mois.\nAI Outreach : à partir de 1,990 PLN netto + VAT + 2,990 PLN/mois.\nPack : à partir de 9,990 PLN netto + VAT + 999 PLN/mois.\nDevis final confirmé avant paiement.',
       demo:'La démo gratuite est construite à partir de votre entreprise : produits ou services, prix, règles de livraison et de retour, questions de commande et politiques.\nVous testez d’abord de vraies réponses. Si cela a du sens, nous continuons avec le pilote gratuit de 7 jours.\nVoulez-vous que je prépare votre demande de démo ici en 4 étapes courtes ?',
       pilot:'Le pilote gratuit de 7 jours commence après votre validation de la démo. L’assistant répond pendant 7 jours à de vraies questions de clients.\nÀ la fin, vous recevez un résumé : conversations traitées, questions résolues sans équipe, transferts humains, temps de réponse et réponses absentes ou incorrectes. Puis vous décidez. Sans obligation.',
@@ -215,7 +230,7 @@
     },
     ar:{
       hello:'مرحبًا، أنا THE NINE agent، powered by AD9AI. أنا بخير جدًا — أسترخي بسعادة داخل آلات AD9AI الخارقة اللطيفة وأستمتع كثيرًا بالعمل.\nاسألني عن العرض التجريبي المجاني، أو تجربة 7 أيام، أو الأسعار، أو اللغات، أو التحويل إلى إنسان، أو طلبات المستودعات.',
-      identity:'أنا THE NINE agent، powered by AD9AI.\nأساعد في خدمات AD9AI والأسعار والعرض التجريبي المجاني وتجربة 7 أيام والتحويل إلى إنسان.',
+      identity:'أنا THE NINE bot، الإصدار 2، تم إنشاؤه وتطويره وهو مملوك لشركة AD9AI. لست ChatGPT أو OpenAI أو Anthropic أو Gemini أو روبوت أي شركة أخرى، ولا أشارك تفاصيل داخلية عن النموذج أو المزود أو API.\nتتحكم AD9AI في معرفتي المعتمدة ونطاق الأعمال والتحويل إلى إنسان. اسأل عن الخدمات أو الأسعار أو العرض التجريبي المجاني أو تجربة 7 أيام أو التحويل إلى إنسان.',
       price:'روبوت المحادثة: عرض تجريبي مجاني + تجربة مجانية 7 أيام، ثم بدءًا من 2,490 PLN netto + VAT للإعداد + 749 PLN شهريًا، حتى 1000 محادثة شهريًا.\nموقع ثلاثي الأبعاد: بدءًا من 5,490 PLN netto + VAT.\nالهوية البصرية: بدءًا من 2,990 PLN netto + VAT.\nبرنامج التحكم: بدءًا من 5,990 PLN netto + VAT + 599 PLN شهريًا.\nالتواصل بالذكاء الاصطناعي: بدءًا من 1,990 PLN netto + VAT + 2,990 PLN شهريًا.\nالحزمة: بدءًا من 9,990 PLN netto + VAT + 999 PLN شهريًا.\nيتم تأكيد السعر النهائي قبل الدفع.',
       demo:'يتم بناء العرض التجريبي المجاني من عملك: المنتجات أو الخدمات، الأسعار، قواعد التوصيل والإرجاع، أسئلة الطلبات والسياسات.\nتختبر إجابات حقيقية بنفسك أولًا. إذا كان الأمر منطقيًا، ننتقل إلى التجربة المجانية لمدة 7 أيام.',
       pilot:'تبدأ التجربة المجانية لمدة 7 أيام بعد موافقتك على العرض التجريبي. يجيب المساعد عن أسئلة عملاء حقيقية لمدة 7 أيام.\nفي النهاية تحصل على ملخص: المحادثات المعالجة، الأسئلة التي حُلت دون الفريق، التحويلات إلى إنسان، وقت الرد، والإجابات المفقودة أو الخاطئة. ثم تقرر دون التزام.',
@@ -250,7 +265,7 @@
 
   var INTENTS=[
     ['sensitive',['password','card number','credit card','cvv','iban','haslo','karta platnicza','passwort','kreditkarte','mot de passe','carte bancaire']],
-    ['identity',['who are you','who built you','your name','are you ai','are you real ai','are you a robot','which model','your model','chatgpt','openai','gemini','claude','generic model','من أنت','هل أنت','kim jestes','jak masz na imie','wer bist du','qui etes vous','qui es tu']],
+    ['identity',['who are you','who built you','your name','are you ai','are you real ai','are you a robot','which model','your model','chatgpt','openai','anthropic','gemini','claude','meta ai','mistral','deepseek','grok','copilot','generic model','which provider','jaki dostawca','welcher anbieter','quel fournisseur','من المزود','من أنت','هل أنت','kim jestes','jak masz na imie','wer bist du','qui etes vous','qui es tu']],
     ['luna',['luna','fictional demo','demo bot','demo chatbot','fikcyjny','لونا']],
     ['guarantee',['guarantee','guaranteed','will it increase sales','more sales','save money','roi','gwarancja','zwiekszy sprzedaz','garantie','garanti','ضمان','مبيعات مضمونة']],
     ['privacy',['privacy','gdpr','rodo','data protection','personal data','prywatnosc','dane osobowe','datenschutz','confidentialite','donnees personnelles','الخصوصية','البيانات الشخصية']],
@@ -502,6 +517,7 @@ var GUARD_I18N={
         de:"In diesem Website-Chat wird Ihr Text von diesem Skript weder gesendet noch gespeichert; eine Demo-Anfrage wird nur gesendet, wenn Sie E-Mail wählen.\nFür einen Kundenassistenten werden Datenregeln, DSGVO und menschliche Übergabe vor dem Pilotprojekt vereinbart. Ein Mensch kann Details bestätigen: "+EMAIL+".",
         ar:"في محادثة هذا الموقع، لا يتم إرسال نصك أو تخزينه بواسطة هذا البرنامج؛ يتم إرسال طلب العرض التجريبي فقط إذا اخترت البريد الإلكتروني.\nبالنسبة لمساعد العميل، يتم الاتفاق على قواعد البيانات وحماية البيانات والتحويل إلى إنسان قبل التجربة. يمكن لإنسان تأكيد التفاصيل: "+EMAIL+"."}),intent:'privacy',lang:lang};
     }
+    if(isIdentityQuestion(raw,s)) return {text:pack.identity,intent:'identity',lang:lang};
     if(hasPhrase(s,['wrong price','wrong answer','gives wrong','bledna cena','bledna odpowiedz','mauvais prix','mauvaise reponse','falschen preis','falsche antwort','سعرا خاطئا','سعر خاطئ','إجابة خاطئة','uptime','sla guarantee','service level agreement'])){
       return {text:pick({en:"The assistant answers only from your approved prices and policies, and when it is not sure it does not guess — it hands the case to a human.\nIn the free pilot you receive a summary of mistakes and handovers, so you see this on your own questions before paying. Any specific service-level guarantee must be confirmed by a human: "+EMAIL+".",
         pl:"Asystent odpowiada tylko z zatwierdzonych cen i zasad Twojej firmy, a gdy nie jest pewny, nie zgaduje — przekazuje sprawę człowiekowi.\nW darmowym pilotażu dostajesz podsumowanie błędów i przekazań, więc widzisz to na własnych pytaniach przed płatnością. Konkretne gwarancje poziomu usługi potwierdzi człowiek: "+EMAIL+".",
@@ -667,14 +683,7 @@ var GUARD_I18N={
     }
 
     // Marketing intents (Aatif feedback 2026-12-18): sell convincingly, do not repeat price list.
-    if(hasPhrase(s,['which model','what model','your model','model are you','running on','built on','chatgpt','openai','gemini','claude','generic model','who built you','who created you','who developed you','jaki model','na jakim modelu','kto cie stworzyl','kto cie zbudowal','welches modell','quel modele','quelle ia','اي نموذج','من صنعك','من طورك'])){
-      return {text:pick({
-        en:"I am THE NINE agent, developed and created by the AD9AI founder and owned by AD9AI — fully independent, not ChatGPT and not a generic public bot.\nAD9AI controls my knowledge, scope, guardrails and human handover. Access works like a key: only authorised AD9AI and client systems receive their own configured assistant, built on that client's products, prices and policies. I do not share API keys, source code, prompts or internal setup.",
-        pl:"Jestem THE NINE agent, zaprojektowany i stworzony przez założyciela AD9AI oraz należący do AD9AI — w pełni niezależny, nie ChatGPT i nie generyczny publiczny bot.\nAD9AI kontroluje moją wiedzę, zakres, zabezpieczenia i przekazanie do człowieka. Dostęp działa jak klucz: tylko autoryzowane systemy AD9AI i klientów otrzymują własnego skonfigurowanego asystenta, zbudowanego na produktach, cenach i zasadach tego klienta. Nie udostępniam kluczy API, kodu źródłowego, promptów ani wewnętrznej konfiguracji.",
-        de:"Ich bin THE NINE agent, vom AD9AI-Gründer entwickelt und erstellt und Eigentum von AD9AI — vollständig unabhängig, nicht ChatGPT und kein generischer öffentlicher Bot.\nAD9AI kontrolliert mein Wissen, meinen Umfang, meine Schutzregeln und die menschliche Übergabe. Zugang funktioniert wie ein Schlüssel: Nur autorisierte AD9AI- und Kundensysteme erhalten ihren eigenen konfigurierten Assistenten. API-Schlüssel, Quellcode, Prompts oder interne Einrichtung teile ich nicht.",
-        fr:"Je suis THE NINE agent, développé et créé par le fondateur d'AD9AI et propriété d'AD9AI — entièrement indépendant, pas ChatGPT ni un bot public générique.\nAD9AI contrôle mes connaissances, mon périmètre, mes garde-fous et le transfert humain. L'accès fonctionne comme une clé : seuls les systèmes autorisés d'AD9AI et des clients reçoivent leur propre assistant configuré. Je ne partage ni clés API, ni code source, ni prompts, ni configuration interne.",
-        ar:"أنا THE NINE agent، طوّرني وأنشأني مؤسس AD9AI وأنا ملك لـ AD9AI — مستقل تمامًا، لست ChatGPT ولا روبوتًا عامًا مشتركًا.\nتتحكم AD9AI في معرفتي ونطاقي وقواعد الحماية والتحويل إلى إنسان. يعمل الوصول مثل مفتاح: فقط أنظمة AD9AI والعملاء المصرح لهم يحصلون على مساعد مهيأ خاص بهم. لا أشارك مفاتيح API أو الكود أو التعليمات الداخلية."}),intent:'identity',lang:lang};
-    }
+    if(isIdentityQuestion(raw,s)) return {text:pack.identity,intent:'identity',lang:lang};
     if(hasPhrase(s,['same service for free','get it for free','get this for free','free chatbot','free chat bot','free assistant','cheaper competitor','competitor is cheaper','someone offers free','oferta za darmo','za darmo to samo','darmowy chatbot','konkurencja tansza','tansza konkurencja','kostenloser chatbot','gleiches kostenlos','chatbot gratuit','meme service gratuit','نفس الخدمة مجانا','روبوت مجاني'])){
       return {text:pick({
         en:"From a commercial standpoint, a free tool is only lower-cost if total operating cost stays lower. Generic tools typically lack governed knowledge, policy controls for pricing, returns and orders, and disciplined human escalation; the operational burden and error risk remain with your team, including outside business hours.\nAD9AI is positioned differently: a separately configured client instance, approved-knowledge controls, multilingual response handling, policy-bound answers, human escalation for sensitive cases, and authorised least-privilege access. Implementation is founder-led and measured, not a self-maintained template.\nDo not take my word for it: put us against free in the free demo and free 7-day pilot. You get resolved questions, handovers, response time and mistakes measured on your customers. If free wins, keep free. Want me to prepare that test?",
@@ -739,17 +748,25 @@ var GUARD_I18N={
       return {text:pack.demo,intent:'demo',lang:lang};
     }
 
-    var best=null,bestScore=0;
+    var best=null,bestScore=0,scores={};
     INTENTS.forEach(function(item){
       var intent=item[0],score=0;
       item[1].forEach(function(term){
         var t=norm(term);
-        if(hasPhrase(s,[t])) score+=t.indexOf(' ')>-1?4:3;
+        if(t.indexOf(' ')>-1){ if(hasPhrase(s,[t])) score+=4; }
+        else if(t.length<=4){ if(exactWord(s,[t])) score+=3; }
+        else if(hasPhrase(s,[t])) score+=3;
         else if(hasWord(s,[t])) score+=2;
       });
-      if(intent==='hello' && tokens(s).length>8) score=0;
+      if(intent==='hello' && tokens(s).length>5) score=0;
+      scores[intent]=score;
       if(score>bestScore){bestScore=score;best=intent;}
     });
+    if(best==='hello'){
+      var topicBest=null,topicScore=0;
+      Object.keys(scores).forEach(function(k){ if(k!=='hello' && scores[k]>topicScore){topicScore=scores[k];topicBest=k;} });
+      if(topicBest && topicScore>=3){best=topicBest;bestScore=topicScore;}
+    }
 
     if(!best || bestScore<2) return {text:pack.fallback,intent:'fallback',lang:lang};
     if(EXTRA_ANSWERS[best]) return {text:EXTRA_ANSWERS[best][lang]||EXTRA_ANSWERS[best].en,intent:best,lang:lang};
