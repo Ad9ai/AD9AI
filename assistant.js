@@ -7,11 +7,13 @@
      Text, buttons, links and form fields stay fully usable. */
   if(typeof document!=='undefined'){
     var mediaCss=document.createElement('style');
-    mediaCss.textContent='img,picture,video,canvas,svg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;user-drag:none}';
+    mediaCss.textContent='img,picture,video,canvas,svg{-webkit-touch-callout:none!important;-webkit-user-select:none!important;user-select:none!important;-webkit-user-drag:none!important;user-drag:none!important;pointer-events:none!important}';
     (document.head||document.documentElement).appendChild(mediaCss);
     var isMedia=function(t){return t&&t.closest&&t.closest('img,picture,video,canvas,svg');};
-    document.addEventListener('contextmenu',function(e){if(isMedia(e.target))e.preventDefault();});
-    document.addEventListener('dragstart',function(e){if(isMedia(e.target))e.preventDefault();});
+    var isField=function(t){return t&&t.closest&&t.closest('input,textarea,select,[contenteditable]');};
+    document.addEventListener('contextmenu',function(e){if(!isField(e.target))e.preventDefault();},true);
+    document.addEventListener('dragstart',function(e){if(!isField(e.target))e.preventDefault();},true);
+    document.addEventListener('selectstart',function(e){if(isMedia(e.target))e.preventDefault();},true);
     document.addEventListener('DOMContentLoaded',function(){
       document.querySelectorAll('img').forEach(function(im){im.draggable=false;});
     });
