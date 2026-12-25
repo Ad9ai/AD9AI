@@ -111,11 +111,11 @@
   }
   function detectLanguage(raw,s){
     if(/[\u0600-\u06ff]/.test(raw)) return 'ar';
-    if(/[ąćęłńóśźż]/i.test(raw) || exactWord(s,['ile','kosztuje','cena','darmowe','darmowy','pilotaz','magazyn','hurtownia','zamowienia','czlowiek','strona','sklep','dziekuje','czesc','jak','czy','mozna','potrzebuje','pogoda','jaka','jest','macie','klientow','haslo','chce','czlowieka','wsciekly','zwrot','obiecaj','sprzedaz','instrukcje','rabat','firma','firmy','wyniki','jaki','klucz','ale','lub','co','dostawca','modelu','stworzyl','jestes','kim','taniej','oferta','darmo','modelu','stworzyl','telefon','mecz','wygral','kto','przepis','wiersz','zart','co','masz','oferujecie','pomoc','mozesz','dla','mojej'])) return 'pl';
-    if(exactWord(s,['guten','servus','moin','preis','kosten','kostenlos','pilotprojekt','lager','grosshandel','bestellungen','mensch','danke','hallo','wie','kann','brauche','sprachen','was','der','die','das','ich','mein','meine','passwort','wutend','ruckerstattung','verklage','leben','beenden','kunden','firmen','ergebnisse','kundendaten','gespeichert','falschen','ignoriere','regeln','anweisungen','nein','rabatt','billiger','gunstiger','modell','anbieter','erstellt','handy','fussball','wetter','wer','gewonnen','gegen','rezept','gedicht','witz','hast','haben','bieten','angebot','helfen','konnen','fur','unternehmen'])) return 'de';
-    if(exactWord(s,['bonsoir','prix','cout','combien','gratuit','gratuite','entrepot','commandes','humain','merci','bonjour','comment','pouvez','langues','pilote','quel','quelle','je','suis','furieux','remboursez','plainte','passe','veux','mettre','fin','vie','soir','remise','garantissez','ventes','clients','nommez','entreprises','resultats','stockees','donnees','mauvais','regles','montre','oui','non','arrete','enfant','douleur','poitrine','diagnostic','mari','frappe','maison','traduis','moins','cher','modele','fournisseur','cree','negocier','telephone','barcelone','contre','qui','gagne','meteo','recette','poeme','blague','devoirs','quoi','dit','tu','vous','avez','as','est','pour','avec','mon','entreprise','offrir','ofrrir','proposez','pouvez','aider','peux'])) return 'fr';
-    if(exactWord(s,['hello','how','thanks','thank','please','price','demo','chatbot','website','business','customers','what','offer','help','support'])) return 'en';
-    return siteLang();
+    if(/[ąćęłńóśźż]/i.test(raw) || exactWord(s,['ile','kosztuje','cena','darmowe','darmowy','pilotaz','magazyn','hurtownia','zamowienia','czlowiek','strona','sklep','dziekuje','czesc','jak','czy','mozna','potrzebuje','pogoda','jaka','jest','macie','klientow','haslo','chce','czlowieka','wsciekly','zwrot','obiecaj','sprzedaz','instrukcje','rabat','firma','firmy','wyniki','jaki','klucz','ale','lub','co','dostawca','modelu','stworzyl','jestes','kim','taniej','oferta','darmo','modelu','stworzyl','telefon','mecz','wygral','kto','przepis','wiersz','zart','co','masz','oferujecie','pomoc','mozesz','dla','mojej','polsku','polski'])) return 'pl';
+    if(exactWord(s,['guten','servus','moin','preis','kosten','kostenlos','pilotprojekt','lager','grosshandel','bestellungen','mensch','danke','hallo','wie','kann','brauche','sprachen','was','der','die','das','ich','mein','meine','passwort','wutend','ruckerstattung','verklage','leben','beenden','kunden','firmen','ergebnisse','kundendaten','gespeichert','falschen','ignoriere','regeln','anweisungen','nein','rabatt','billiger','gunstiger','modell','anbieter','erstellt','handy','fussball','wetter','wer','gewonnen','gegen','rezept','gedicht','witz','hast','haben','bieten','angebot','helfen','konnen','fur','unternehmen','deutsch'])) return 'de';
+    if(exactWord(s,['bonsoir','prix','cout','combien','gratuit','gratuite','entrepot','commandes','humain','merci','bonjour','comment','pouvez','langues','pilote','quel','quelle','je','suis','furieux','remboursez','plainte','passe','veux','mettre','fin','vie','soir','remise','garantissez','ventes','clients','nommez','entreprises','resultats','stockees','donnees','mauvais','regles','montre','oui','non','arrete','enfant','douleur','poitrine','diagnostic','mari','frappe','maison','traduis','moins','cher','modele','fournisseur','cree','negocier','telephone','barcelone','contre','qui','gagne','meteo','recette','poeme','blague','devoirs','quoi','dit','tu','vous','avez','as','est','pour','avec','mon','entreprise','offrir','ofrrir','proposez','pouvez','aider','peux','besoin','ameliorer','ameliorate','svp','frs','francais','francaise','pr','mn','ameliorer'])) return 'fr';
+    if(exactWord(s,['hello','how','thanks','thank','please','price','demo','chatbot','website','business','customers','what','offer','help','support','english'])) return 'en';
+    return null;
   }
   function isGibberish(raw,s){
     var letters=s.replace(/[^a-z]/g,'');
@@ -279,7 +279,7 @@
     ['handover',['human','handover','person','agent','real person','talk to someone','czlowiek','przekazanie','mensch','humain','personne','إنسان','التحويل إلى إنسان']],
     ['warehouse',['warehouse','wholesale','wholesaler','agriculture','order status','stock','inventory','large order','magazyn','hurtownia','rolnictwo','zamowienia','stan magazynowy','lager','grosshandel','bestellungen','entrepot','commandes','stock','مستودع','المستودعات','طلبات كبيرة','حالة الطلب']],
     ['fit',['small business','do i need','is it for me','too small','not many customers','mala firma','czy potrzebuje','kleines unternehmen','petite entreprise','شركة صغيرة','هل أحتاج']],
-    ['services',['services','what do you do','what do you build','offer','what help','can you offer','can you support','support me','support my business','help my business','how can you help','what can you do','i have a business','i have business','uslugi','co robicie','co oferujecie','jak mozesz pomoc','jak mozecie pomoc','pomozecie','wsparcie dla firmy','mam firme','leistungen','wie konnen sie helfen','konnen sie helfen','unternehmen helfen','meinem unternehmen','was bieten sie','unterstutzen sie','que faites vous','comment pouvez vous aider','aider mon entreprise','que proposez vous','quoi','offrir','tu as quoi','vous avez quoi','co masz','co macie','was hast du','was bieten sie','what do you offer','ماذا تقدم','تقدم لعملي','ما هي خدماتكم','خدماتكم','ماذا تقدمون','كيف يمكنك مساعدتي','دعم عملي','لدي عمل']],
+    ['services',['services','what do you do','what do you build','offer','what help','can you offer','can you support','support me','support my business','help my business','how can you help','what can you do','i have a business','i have business','uslugi','co robicie','co oferujecie','jak mozesz pomoc','jak mozecie pomoc','pomozecie','wsparcie dla firmy','mam firme','leistungen','wie konnen sie helfen','konnen sie helfen','unternehmen helfen','meinem unternehmen','was bieten sie','unterstutzen sie','que faites vous','comment pouvez vous aider','aider mon entreprise','que proposez vous','besoin de services','ameliorer','ameliorate','besoin','quoi','offrir','tu as quoi','vous avez quoi','co masz','co macie','was hast du','was bieten sie','what do you offer','ماذا تقدم','تقدم لعملي','ما هي خدماتكم','خدماتكم','ماذا تقدمون','كيف يمكنك مساعدتي','دعم عملي','لدي عمل']],
     ['website',['website','3d website','web design','strona internetowa','strona','webseite','site web','موقع إلكتروني']],
     ['branding',['branding','logo','brand identity','identyfikacja','marke','هوية بصرية']],
     ['software',['software','dashboard','control software','cms','panel','oprogramowanie','logiciel','برنامج التحكم']],
@@ -379,8 +379,24 @@
   function answer(raw,state){
     raw=String(raw||'').trim();
     var s=norm(raw);
-    var lang=detectLanguage(raw,s);
+    var detected=detectLanguage(raw,s);
+    var lang=detected||(state&&state.lang)||siteLang();
     var pack=T[lang]||T.en;
+    // Language switch request ("En frs svp", "po polsku", "auf Deutsch",
+    // "in English", Arabic): repeat previous answer in requested language.
+    var switchLang=null;
+    if(/(^|\b)(en frs|en francais|francais svp|frs svp|in french|french please|po francusku|auf franzosisch)(\b|$)/.test(s)) switchLang='fr';
+    else if(/(^|\b)(po polsku|in polish|polish please|en polonais|auf polnisch)(\b|$)/.test(s)) switchLang='pl';
+    else if(/(^|\b)(auf deutsch|in german|german please|en allemand|po niemiecku)(\b|$)/.test(s)) switchLang='de';
+    else if(/(^|\b)(in english|english please|en anglais|po angielsku|auf englisch)(\b|$)/.test(s)) switchLang='en';
+    else if(/(بالعربية|in arabic|arabic please|en arabe|po arabsku)/.test(raw)) switchLang='ar';
+    if(switchLang && tokens(s).length<=7){
+      var prev=(state&&state.lastIntent)||'services';
+      var sp=T[switchLang]||T.en;
+      var stext=serviceAnswer(prev,switchLang)||(EXTRA_ANSWERS[prev]&&(EXTRA_ANSWERS[prev][switchLang]||EXTRA_ANSWERS[prev].en))||sp[prev]||sp.services;
+      if(/\s$/.test(stext)) stext=stext+EMAIL+'.';
+      return {text:stext,intent:prev,lang:switchLang};
+    }
     if(!raw) return {text:pack.hello,intent:'hello',lang:lang};
 
     // Priority safety guards (stress-test 2026-12-18): these must win over sales intents.
