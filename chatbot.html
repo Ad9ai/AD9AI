@@ -178,10 +178,10 @@ var urls=["https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js","h
 <input type="text" id="honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;padding:0;margin:-1px">
 <div class="form-actions"><button class="btn" type="submit" id="sendbtn">Send enquiry</button></div></form>
 <p id="formstatus" role="status" aria-live="polite" style="font-weight:700"></p>
-<p class="micro">Prefer email? Write to <b>aatif.ad9ai@gmail.com</b></p></div></section>
+<p class="micro">Prefer email? Write to <b>ad9ai.support@gmail.com</b></p></div></section>
 </main><footer><span>© 2026 AD9AI · Warsaw, Poland. AD9AI™, The Nine characters, logo and content are owned by AD9AI. No reuse without permission.</span>
 <span><a href="chatbot.html">AI Chatbot</a> · <a href="websites.html">3D Websites</a> · <a href="branding.html">Branding</a> · <a href="software.html">Control Software</a> · <a href="outreach.html">AI Outreach</a> · <a href="call-assistant.html">Call Assistant</a> · <a href="privacy.html">Privacy</a></span>
-<span>AI Crafters: <a href="https://www.youtube.com/@ad9ai_official" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/ad9ai.official/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@aicraftersai" target="_blank" rel="noopener">TikTok</a></span><span><a href="mailto:aatif.ad9ai@gmail.com">aatif.ad9ai@gmail.com</a></span></footer></div>
+<span>AI Crafters: <a href="https://www.youtube.com/@ad9ai_official" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/ad9ai.official/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@aicraftersai" target="_blank" rel="noopener">TikTok</a></span><span><a href="mailto:ad9ai.support@gmail.com">ad9ai.support@gmail.com</a></span></footer></div>
 <script>
 document.querySelector('form.lead').addEventListener('submit',function(e){e.preventDefault();
 var f=e.target,service=f.getAttribute('data-service');
@@ -190,11 +190,11 @@ if(v('honey')){document.getElementById('formstatus').textContent='Thanks! We wil
 var body='Hi AD9AI,\n\nI am interested in: '+service+'\nMy website/store: '+(v('store')||'(not given)')+'\nWhat I sell/do: '+(v('sell')||'(not given)')+'\nWhat I need: '+(v('pain')||'(optional)')+'\nName: '+(v('name')||'(not given)')+'\nReply email: '+(v('email')||'(not given)')+'\n\nPlease reply with next steps and a confirmed quote.\n\nThanks!';
 var btn=document.getElementById('sendbtn'),status=document.getElementById('formstatus');
 btn.disabled=true;btn.textContent='Sending…';
-fetch('https://formsubmit.co/ajax/aatif.ad9ai@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'AD9AI enquiry: '+service,_template:'table',_replyto:v('email')||undefined,service:service,store:v('store'),sells:v('sell'),need:v('pain'),name:v('name'),email:v('email'),message:body})})
+fetch('https://formsubmit.co/ajax/ad9ai.support@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'AD9AI enquiry: '+service,_template:'table',_replyto:v('email')||undefined,service:service,store:v('store'),sells:v('sell'),need:v('pain'),name:v('name'),email:v('email'),message:body})})
 .then(function(r){if(!r.ok)throw 0;status.textContent='Sent! We will reply with next steps. Check your inbox (and spam folder).';btn.textContent='Sent';f.reset()})
-.catch(function(){btn.disabled=false;btn.textContent='Send enquiry';status.textContent='Sending in the browser did not work — opening your email app instead.';window.location.href='mailto:aatif.ad9ai@gmail.com?subject='+encodeURIComponent('AD9AI enquiry: '+service)+'&body='+encodeURIComponent(body)});
+.catch(function(){btn.disabled=false;btn.textContent='Send enquiry';status.textContent='Sending in the browser did not work — opening your email app instead.';window.location.href='mailto:ad9ai.support@gmail.com?subject='+encodeURIComponent('AD9AI enquiry: '+service)+'&body='+encodeURIComponent(body)});
 });
-</script><script src="i18n.js?v=20261225v38" defer></script>
-<script src="newsletter.js?v=20261217" defer></script>
-<script src="tracker.js?v=20261219" defer></script><script src="assistant.js" defer></script>
+</script><script src="i18n.js?v=20261225v42" defer></script>
+<script src="newsletter.js?v=20261225v42" defer></script>
+<script src="tracker.js?v=20261219" defer></script><script src="assistant.js?v=20261225v42" defer></script>
 </body></html>
