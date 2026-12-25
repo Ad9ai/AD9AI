@@ -15,6 +15,13 @@
   ];
 var DICT = {
  "pl": {
+  "Call Assistant": "Asystent telefoniczny",
+  "Six AD9AI services, one fire view": "Sześć usług AD9AI, jeden ognisty widok",
+  "Voice answers after hours": "Odpowiedzi głosowe po godzinach",
+  "Your clients call after hours.": "Klienci dzwonią po godzinach.",
+  "We answer.": "My odpowiadamy.",
+  "Free 3-minute voice test": "Bezpłatny 3-minutowy test głosowy",
+  "Ask about AD9AI Call Assistant": "Zapytaj o AD9AI Call Assistant",
   "For warehouses, wholesalers and agriculture": "Dla magazynów, hurtowni i rolnictwa",
   "When orders are large, manual status calls and messy email threads cost real money. AD9AI can build an order-control assistant and dashboard around your routine: order status, delivery, stock and document questions answered around the clock, structured order intake, and immediate human handover for large or complex orders.": "Przy dużych zamówieniach telefony o status i chaotyczne wątki e-mail kosztują prawdziwe pieniądze. AD9AI może zbudować asystenta kontroli zamówień i panel dopasowany do Twojej pracy: odpowiedzi o statusie zamówienia, dostawie, stanie magazynowym i dokumentach przez całą dobę, uporządkowane przyjmowanie zamówień oraz natychmiastowe przekazanie dużych lub złożonych zamówień człowiekowi.",
   "Order status without phone queues": "Status zamówienia bez kolejek telefonicznych",
@@ -444,6 +451,13 @@ var DICT = {
   "Sending in the browser did not work — opening your email app instead.": "Wysyłanie w przeglądarce nie zadziałało — otwieramy Twoją aplikację e-mail."
  },
  "de": {
+  "Call Assistant": "Telefonassistent",
+  "Six AD9AI services, one fire view": "Sechs AD9AI-Services, ein Fire-Look",
+  "Voice answers after hours": "Sprachantworten nach Feierabend",
+  "Your clients call after hours.": "Ihre Kunden rufen nach Feierabend an.",
+  "We answer.": "Wir antworten.",
+  "Free 3-minute voice test": "Kostenloser 3-Minuten-Sprachtest",
+  "Ask about AD9AI Call Assistant": "AD9AI Call Assistant anfragen",
   "Branding — logo & visual identity — AD9AI": "Branding — Logo & visuelle Identität — AD9AI",
   "Chatbots & more for e-commerce": "Chatbots & mehr für E-Commerce",
   "3D Websites": "3D-Websites",
@@ -877,6 +891,13 @@ var DICT = {
   "Sending in the browser did not work — opening your email app instead.": "Das Senden im Browser hat nicht funktioniert — wir öffnen stattdessen Ihre E-Mail-App."
  },
  "fr": {
+  "Call Assistant": "Assistant téléphonique",
+  "Six AD9AI services, one fire view": "Six services AD9AI, un seul style fire",
+  "Voice answers after hours": "Réponses vocales après les heures",
+  "Your clients call after hours.": "Vos clients appellent après les heures.",
+  "We answer.": "Nous répondons.",
+  "Free 3-minute voice test": "Test vocal gratuit de 3 minutes",
+  "Ask about AD9AI Call Assistant": "Demander AD9AI Call Assistant",
   "Branding — logo & visual identity — AD9AI": "Branding — logo et identité visuelle — AD9AI",
   "Chatbots & more for e-commerce": "Chatbots et plus pour l'e-commerce",
   "3D Websites": "Sites web 3D",
@@ -1309,6 +1330,13 @@ var DICT = {
   "Sending in the browser did not work — opening your email app instead.": "L’envoi dans le navigateur n’a pas fonctionné — nous ouvrons votre application e-mail à la place."
  },
  "ar": {
+  "Call Assistant": "مساعد المكالمات",
+  "Six AD9AI services, one fire view": "ست خدمات من AD9AI بمظهر ناري واحد",
+  "Voice answers after hours": "ردود صوتية بعد ساعات العمل",
+  "Your clients call after hours.": "عملاؤك يتصلون بعد ساعات العمل.",
+  "We answer.": "نحن نرد.",
+  "Free 3-minute voice test": "اختبار صوتي مجاني لمدة 3 دقائق",
+  "Ask about AD9AI Call Assistant": "اسأل عن AD9AI Call Assistant",
   "Branding — logo & visual identity — AD9AI": "الهوية البصرية — الشعار والهوية المرئية — AD9AI",
   "Chatbots & more for e-commerce": "روبوتات دردشة وأكثر للتجارة الإلكترونية",
   "Chatbot": "روبوت محادثة",
