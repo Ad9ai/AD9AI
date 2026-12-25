@@ -1977,10 +1977,12 @@ var DICT = {
   function initServiceBg() {
     var page = (location.pathname.split("/").pop() || "").replace(/\.html$/, "");
     var themes = {
-      websites: { nine: 0x818cf8, emissive: 0x3b1470, shell: 0xe879f9, ring: 0x67e8f9, light: 0xe879f9 },
-      branding: { nine: 0xcbd5e1, emissive: 0x57400a, shell: 0xf59e0b, ring: 0xf8fafc, light: 0xf59e0b },
-      software: { nine: 0x60a5fa, emissive: 0x0b2a6b, shell: 0x57e6a9, ring: 0x60a5fa, light: 0x57e6a9 },
-      outreach: { nine: 0xfb923c, emissive: 0x6b1503, shell: 0xfb923c, ring: 0xfef3c7, light: 0xdc2626 }
+      chatbot: { nine: 0xa855f7, emissive: 0x3b0764, shell: 0x7c3aed, ring: 0xc084fc, light: 0x8b5cf6 },
+      websites: { nine: 0x22d3ee, emissive: 0x083344, shell: 0x06b6d4, ring: 0x67e8f9, light: 0x38bdf8 },
+      branding: { nine: 0xf5c542, emissive: 0x57400a, shell: 0xd4a017, ring: 0xfde68a, light: 0xf59e0b },
+      software: { nine: 0x57e6a9, emissive: 0x052e22, shell: 0x34d399, ring: 0xa7f3d0, light: 0x57e6a9 },
+      outreach: { nine: 0xef4444, emissive: 0x450a0a, shell: 0xdc2626, ring: 0xfca5a5, light: 0xef4444 },
+      "call-assistant": { nine: 0xe91e8c, emissive: 0x4a0e2e, shell: 0xf97316, ring: 0xfb923c, light: 0xe91e8c }
     };
     var th = themes[page];
     if (!th || document.getElementById("bg")) return;
